@@ -1,0 +1,24 @@
+{
+  "experiment_id": "a1_expanded_evaluation_v0_1",
+  "purpose": "Broader matched development-set evaluation of the completed A1 pilot adapters",
+  "source_experiment": "outputs/experiments/scale_four_operations_v0_1/data",
+  "pilot_experiment": "outputs/experiments/a1_pilot_v0_1",
+  "base_model": "models/base/qwen3_1_7b",
+  "output_dir": "outputs/experiments/a1_expanded_evaluation_v0_1",
+  "operations": ["produce", "judge", "choose", "change"],
+  "methods": ["BASE", "BASE_GUIDED", "BASE_SKILL", "F0", "A1", "F1T", "A1G"],
+  "eval_batch_size": 4,
+  "eval_max_new_tokens": 255,
+  "bootstrap_seed": 20261116,
+  "bootstrap_replicates": 2000,
+  "primary_pair": ["F0", "A1"],
+  "secondary_pairs": [["F1T", "A1G"], ["BASE", "BASE_GUIDED"], ["BASE_GUIDED", "BASE_SKILL"], ["BASE", "F0"]],
+  "limitations": [
+    "Exploratory reused candidate validation; not a final independent test.",
+    "Adapters were trained in the small single-seed pilot, not on a larger dataset.",
+    "Cluster bootstrap quantifies only development-sample variation conditional on the model and observed source groups, not training-seed or dataset-shift uncertainty.",
+    "Proxy success includes strict format rules and cannot verify the semantic correctness of all explanations.",
+    "Language and source strata with few groups are descriptive; supported-claim accuracy is not established by a nonempty rationale.",
+    "BASE_SKILL uses public-input or public-test verifiers and up to one retry, which require additional tools and compute."
+  ]
+}

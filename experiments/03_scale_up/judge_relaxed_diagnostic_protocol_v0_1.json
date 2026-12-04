@@ -1,0 +1,7 @@
+{
+  "protocol_id": "judge_relaxed_diagnostic_v0_1",
+  "purpose": "Supplement the original strict-format Judge score with per-item label and citation diagnostics tolerant of Markdown tables, column whitespace and unrelated header lines.",
+  "selection": "Use every Judge prediction on the same frozen validation or final-test input. Parse at most one matching row per expected item; treat duplicate or invalid rows as unparsed.",
+  "outputs": "Report parsed items, source-label agreement, nonempty rationale count, and where applicable exact source-reference citation agreement. Keep the primary strict-contract score unchanged.",
+  "limitations": "Relaxed parsing does not establish whether an explanation is logically correct, whether a source label is true, or whether a cited passage supports the claim. Results remain dependent on unreviewed references and the public-data contamination limits."
+}

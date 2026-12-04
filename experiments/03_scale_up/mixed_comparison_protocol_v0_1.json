@@ -1,0 +1,9 @@
+{
+  "protocol_id": "scale_four_operations_mixed_sft_v0_1",
+  "created_before_final_scoring": true,
+  "purpose": "Compare one shared multi-operation LoRA with four separately trained operation LoRAs using the same frozen training samples and epoch count.",
+  "training": "Union all four candidate-train views, train one rank-8 q_proj/v_proj LoRA for two epochs using the same base and training configuration as specialist SFT. Seed and training examples are fixed; mixed and separate sample order and parameter capacity differ.",
+  "evaluation": "Use each operation's unchanged frozen validation and final-test view, scoring contract and generation configuration. Evaluate mixed_sft and mixed_sft_skill; compare against the respective specialist sft and sft_skill on matching IDs.",
+  "cost": "Report combined specialist training compute, total adapter storage, shared adapter compute/storage, and per-condition inference tokens and calls. One shared adapter has one quarter of the adapter parameters of four specialists when their individual architectures are identical.",
+  "limits": "Single model seed and no random-group or domain-group controls; this contrast cannot by itself establish the superiority or uniqueness of the four-part taxonomy. Prior assistant review of a small test-reference sample is recorded in the parent protocol."
+}

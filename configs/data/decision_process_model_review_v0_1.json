@@ -1,0 +1,14 @@
+{
+  "source_directory": "data/processed/gradient_process_candidates/v0.7_natural_decision_review",
+  "source_status": "unreviewed_keyword_routed_decision_candidates",
+  "source_file": "candidate_train.jsonl.gz",
+  "model_directory": "models/base/qwen3_8b_judge",
+  "output_directory": "outputs/data_audits/decision_process_model_review_v0_1",
+  "batch_size": 2,
+  "max_prompt_tokens": 4096,
+  "max_new_tokens": 224,
+  "gpu_max_memory_fraction": 0.45,
+  "gpu_min_free_gib": 15.5,
+  "disk_min_remaining_gib": 35,
+  "review_policy": "Weak model screening only; no record is made training-ready, no reference is generated, and no final test is read."
+}

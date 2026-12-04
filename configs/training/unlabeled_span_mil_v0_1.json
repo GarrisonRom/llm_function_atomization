@@ -1,0 +1,34 @@
+{
+  "experiment_id": "unlabeled_span_mil_v0_1",
+  "capture_directory": "outputs/experiments/research_reset_v0_1/overlapping_span_sft_scaled_v0_2",
+  "analysis_directory": "outputs/experiments/research_reset_v0_1/overlapping_span_analysis_scaled_v0_2",
+  "output_directory": "outputs/experiments/research_reset_v0_1/unlabeled_span_mil_v0_1",
+  "minimum_span_tokens": 5,
+  "maximum_span_tokens": 15,
+  "expected_spans": 180147,
+  "expected_answers": 256,
+  "sketch_dimensions": 512,
+  "split_seed": 20261121,
+  "split_percentages": {"discovery": 60, "development": 20, "holdout": 20},
+  "cluster_settings": [
+    {"k": 8, "seed": 20261121, "primary": true},
+    {"k": 8, "seed": 20261122, "primary": false},
+    {"k": 4, "seed": 20261121, "primary": false},
+    {"k": 16, "seed": 20261121, "primary": false}
+  ],
+  "cluster_max_iterations": 60,
+  "cluster_convergence_fraction": 0.0001,
+  "representatives_per_cluster": 8,
+  "maximum_representative_overlap_tokens": 2,
+  "gpu_max_memory_fraction": 0.4,
+  "gpu_min_free_gib": 14.0,
+  "disk_min_remaining_gib": 35.0,
+  "limitations": [
+    "The 256 answers were part of the original SFT trajectory; grouped analysis holdout is not model-unseen data.",
+    "Only Q/V LoRA coordinates were captured; gradients span eight changing model checkpoints.",
+    "CountSketch cosine similarity is approximate and must be compared with original-coordinate gradients.",
+    "Operations, source task, prompt, format and sometimes language are confounded in the existing capture.",
+    "Overlapping windows within an answer are dependent; individual windows are not independent samples.",
+    "Cross-source SFT span gradients are not available in this existing capture."
+  ]
+}

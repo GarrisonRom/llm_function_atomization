@@ -1,0 +1,25 @@
+{
+  "experiment_id": "bounded_span_function_signal_pilot_v0_1",
+  "bounded_span_dir": "outputs/experiments/research_reset_v0_1/natural_bounded_gradient_spans_v0_1",
+  "bounded_config": "configs/training/natural_bounded_gradient_spans_v0_1.json",
+  "source_feature_dir": "outputs/experiments/research_reset_v0_1/natural_gradient_span_pilot_v0_1",
+  "capture_dir": "outputs/experiments/research_reset_v0_1/natural_sft_online_gradients_pilot_v0_1",
+  "output_dir": "outputs/experiments/research_reset_v0_1/bounded_span_function_signal_pilot_v0_1",
+  "analysis_layers": [9, 24],
+  "expected_recorded_coordinates": 229376,
+  "expected_samples": 16,
+  "random_partitions_per_sample": 16,
+  "max_random_draws_per_sample": 8192,
+  "random_seed": "bounded-span-function-signal-pilot-20261119-v1",
+  "operations": ["produce", "judge", "choose", "change"],
+  "notes": [
+    "This is a tiny, supervised similarity diagnostic on previously captured SFT gradients, not a training experiment or an unsupervised span classifier.",
+    "Within each sample, exact token gradients are summed per span in layers 9 and 24, each nonzero span gradient is normalized, then span vectors are averaged; span order is discarded.",
+    "The analysis layers were not used to propose the 5–15-token boundaries but are coordinates in the same model and SFT trajectory, not an independently trained model.",
+    "For each held-out sample, class scores are averaged across other samples of each class from the same training step. A held-out class has one reference sample; other classes have two.",
+    "The random-boundary controls keep each sample's multiset of 5–15 token lengths, cover the same token sequence and enforce the same boundary-layer reliable-token requirement.",
+    "Operation labels are used in similarity evaluation after span boundaries were selected, not during the segmentation algorithm.",
+    "The 16 samples differ in task, source, language, length, format and dropout; any observed separation can reflect these confounds.",
+    "No full-model gradient, independent test, causal conclusion, model capability improvement, or semantic reasoning-step claim follows from this pilot."
+  ]
+}

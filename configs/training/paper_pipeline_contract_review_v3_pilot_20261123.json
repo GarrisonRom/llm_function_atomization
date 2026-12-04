@@ -1,0 +1,18 @@
+{
+  "run_id": "paper_pipeline_contract_review_v3_pilot_20261123",
+  "review_model": "models/base/qwen3_8b_judge",
+  "generation_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/task_development_generation",
+  "data_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/data_manifest",
+  "selection_file": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/ai_review_v2_paired_calibration_v0_1/selection.json",
+  "output_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/ai_review_v3_contract_calibration_v0_1",
+  "modes": ["raw_base", "shared", "expert", "shared_skill", "expert_skill"],
+  "criteria": ["completion", "format", "conclusion", "evidence", "reasoning", "preservation"],
+  "shuffle_seed": "v3-contract-blind-order-20261123",
+  "unicode_characters_per_segment": 240,
+  "max_input_tokens": 4096,
+  "output_token_caps": [384, 768],
+  "gpu_max_memory_fraction": 0.40,
+  "gpu_min_free_gib": 12,
+  "disk_min_remaining_gib": 35,
+  "note": "Development calibration only; two prompts share the same Qwen3-8B model and are not independent evaluators. No method-quality claim is supported without held-out semantic review."
+}

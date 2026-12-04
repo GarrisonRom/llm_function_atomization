@@ -1,0 +1,21 @@
+{
+  "run_id": "paper_pipeline_ari06_posthoc_20261123",
+  "gradient_output_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/gradient_capture",
+  "capture_name": "capture_fp32_v0_2",
+  "structure_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/blind_structure_ari06_posthoc_v0_2",
+  "output_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/weak_supervision_ari06_posthoc_v0_2",
+  "operations": ["produce", "judge", "choose", "change"],
+  "training_partition": "gradient_discovery",
+  "development_partition": "gradient_development",
+  "confirmation_partition": "gradient_confirmation",
+  "learning_rate": 0.1,
+  "l2": 0.01,
+  "max_steps": 2000,
+  "loss_tolerance": 1e-7,
+  "patience": 10,
+  "text_hash_dimensions": 2048,
+  "bootstrap_seed": 20261122,
+  "bootstrap_iterations": 2000,
+  "ece_bins": 10,
+  "note": "Post hoc 0.6 ARI structure. Answer labels supervise answer-level predictions only. The bag representation counts fixed anonymous structures; it is not span-level ground truth."
+}

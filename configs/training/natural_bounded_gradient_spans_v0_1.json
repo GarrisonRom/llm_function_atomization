@@ -1,0 +1,27 @@
+{
+  "experiment_id": "natural_bounded_gradient_spans_v0_1",
+  "source_feature_dir": "outputs/experiments/research_reset_v0_1/natural_gradient_span_pilot_v0_1",
+  "source_capture_dir": "outputs/experiments/research_reset_v0_1/natural_sft_online_gradients_pilot_v0_1",
+  "output_directory": "outputs/experiments/research_reset_v0_1/natural_bounded_gradient_spans_v0_1",
+  "tokenizer": "models/base/qwen3_1_7b",
+  "min_tokens_inclusive": 5,
+  "max_tokens_inclusive": 15,
+  "minimum_reliable_gradient_tokens_per_span": 2,
+  "relative_gradient_norm_floor": 0.00001,
+  "absolute_gradient_norm_floor": 1e-12,
+  "boundary_penalty": 1.0,
+  "random_control_target_unique": 128,
+  "random_control_max_draws": 4096,
+  "random_seed": "natural-bounded-gradient-span-5-15-20261119-v1",
+  "exclude_terminal_eos": true,
+  "notes": [
+    "Each span covers 5 to 15 actual non-EOS output tokens, including low-norm tokens, not 5 to 15 filtered gradient vectors.",
+    "Boundaries are selected only from recorded SFT token gradient directions and hard length constraints, without text, function or semantic role labels.",
+    "Every segment requires at least two boundary-layer token gradients above the norm threshold; unsegmentable sequences are reported instead of fabricating a result.",
+    "The reused boundary penalty is a baseline from a previous exploration, not tuned or claimed optimal for 5 to 15 tokens.",
+    "The random control permutes the observed actual-token segment lengths and must satisfy the same gradient-signal constraint; unchanged partitions are excluded.",
+    "Boundary layer holdout uses different coordinates from the same model, not independent models or independent data.",
+    "Length constraints are a user-chosen prior, not evidence that a span is a complete reasoning step.",
+    "This analyzes a 16-sequence SFT capture pilot only; no model is retrained or evaluated for task capability."
+  ]
+}

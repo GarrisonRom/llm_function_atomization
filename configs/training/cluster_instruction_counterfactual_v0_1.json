@@ -1,0 +1,10 @@
+{
+  "experiment_id": "cluster_instruction_counterfactual_v0_1",
+  "base_experiment_config": "configs/training/cluster_guided_sft_v0_1.json",
+  "observation_config": "configs/training/neuron_channel_gradient_v0_1.json",
+  "output_directory": "outputs/experiments/research_reset_v0_1/cluster_guided_sft_v0_1/instruction_counterfactual",
+  "expected_development_samples": 100,
+  "gpu_min_free_gib": 14.0,
+  "gpu_max_memory_fraction": 0.3,
+  "note": "Post-hoc exploratory intervention: swap only the task instruction text for each same material and reference; keep fixed initial LoRA, projection and trained cluster centers."
+}

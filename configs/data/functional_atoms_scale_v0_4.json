@@ -1,0 +1,37 @@
+{
+  "dataset_id": "functional_atoms_scale",
+  "version": "v0.4",
+  "seed": "functional-atoms-scale-2026-11-14",
+  "review_status": "not_reviewed",
+  "purpose": "English-majority, multilingual functional-task candidates for provenance-aware review and subsequent method comparisons.",
+  "selection": {
+    "method": "stable SHA-256 order after source-specific eligibility and exact-input/known-group split quarantine",
+    "caps_are_upper_bounds": true,
+    "per_source": {
+      "dolly_15k": {"candidate_train": 10000, "candidate_validation": 2000},
+      "scifact": {"candidate_train": 10000, "candidate_validation": 2000},
+      "snli": {"candidate_train": 100000, "candidate_validation": 10000},
+      "anli": {"candidate_train": 170000, "candidate_validation": 4000},
+      "squad": {"candidate_train": 90000, "candidate_validation": 11000},
+      "tydiqa_primary": {"candidate_train": 150000, "candidate_validation": 20000},
+      "ai2_arc": {"candidate_train": 10000, "candidate_validation": 2000},
+      "ceval": {"candidate_train": 0, "candidate_validation": 2000},
+      "mmlu_all": {"candidate_train": 100000, "candidate_validation": 2000},
+      "ultrafeedback": {"candidate_train": 62000, "candidate_validation": 7000},
+      "coedit": {"candidate_train": 70000, "candidate_validation": 2000},
+      "commitpackft_python": {"candidate_train": 60000, "candidate_validation": 10000},
+      "wikipedia_zh_20231101": {"candidate_train": 10000, "candidate_validation": 1500}
+    },
+    "wikipedia_first_shard_article_fraction": 0.20
+  },
+  "split_policy": {
+    "declared_train_validation": "retain official train/dev or validation where applicable",
+    "unassigned_source": "stable 90/10 hash by source material, prompt, article or connected repository component",
+    "source_test": "held out; question/input may be read only to detect exact overlap",
+    "mmlu_dev": "held out for demonstrations; no dev or test targets exported",
+    "ceval": "validation only; dev/test held out",
+    "auxiliary_aya": "unclassified separate pool; no operation family assigned; official test excluded",
+    "limitation": "exact overlaps and known groups do not cover paraphrases, all cross-source relations or pretraining contamination"
+  },
+  "distribution": "Internal research candidates only; non-commercial and share-alike terms remain attached. Review source rights and labels before use or redistribution."
+}

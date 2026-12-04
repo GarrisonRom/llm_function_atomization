@@ -1,0 +1,26 @@
+{
+  "experiment_id": "supervised_random_span_cross_source_v0_1",
+  "primary_directory": "outputs/experiments/research_reset_v0_1/supervised_random_span_sft_v0_1",
+  "primary_control_directory": "outputs/experiments/research_reset_v0_1/supervised_random_span_sft_v0_1_control",
+  "dataset_path": "data/processed/functional_atoms/v0.9.1/master/candidate_validation.jsonl",
+  "expected_dataset_sha256": "3ff0325f606b70119324e8c86559ed5eb1c7ff7e283a5cc01a24bc470d9b22a3",
+  "output_directory": "outputs/experiments/research_reset_v0_1/supervised_random_span_cross_source_v0_1",
+  "model": "models/base/qwen3_1_7b",
+  "operations": ["produce", "judge", "choose", "change"],
+  "arms": ["random_span_direction"],
+  "samples_per_operation": 32,
+  "generation_samples": {"produce": 8, "judge": 32, "choose": 32, "change": 8},
+  "max_total_tokens": 1536,
+  "max_new_tokens": 128,
+  "seed": 20261120,
+  "gpu_max_memory_fraction": 0.4,
+  "gpu_min_free_gib": 14.0,
+  "disk_min_remaining_gib": 35.0,
+  "limitations": [
+    "The evaluation uses existing source-disjoint candidate development data, not the final independent test.",
+    "Changes of source also change task and prompt, so source is not isolated.",
+    "Judge and Choose source labels and reasons are not independently verified.",
+    "Strict Choose parsing records @A and @B as unparsed; a separate tolerant parser reports both views.",
+    "Only 32 examples per function and one random selection of windows are used."
+  ]
+}

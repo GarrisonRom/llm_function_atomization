@@ -1,0 +1,18 @@
+{
+  "protocol_id": "scale_four_operations_v0_2_frozen_test",
+  "dataset_version": "v0.10.2",
+  "selection": "Include every convertible test sample whose input and reference target satisfy the recorded 768-token prompt, 255-token target and 1024-token total limits. Do not select samples based on model results.",
+  "conditions": ["base", "base_skill", "sft", "sft_skill", "pair_sft", "pair_dpo", "nlft_matched_sft", "nlft_auto", "rule_rl_sft", "rule_rl"],
+  "conditional_condition": {
+    "name": "ai_rl",
+    "per_operation_rule": "Include this condition only when the AI reward diagnostic gate was passed, policy training completed, and candidate-validation predictions were recorded before final scoring. Otherwise document a failed gate and omit this condition for that operation.",
+    "reward_diagnostic_gate": {"minimum_heldout_pairs": 10, "minimum_heldout_pair_accuracy": 0.6, "minimum_heldout_ai_verdict_rule_agreement": 0.7},
+    "feedback_source": "Local Qwen3-1.7B judges sampled training responses with source references visible; a linear reward head is fitted to derived source-reference/AI pairs. These are AI, not human, judgments."
+  },
+  "adapter_choice": "Evaluate all mandatory conditions and every conditional condition meeting the above rule; do not select from final scores.",
+  "post_test_policy": "Do not change models, prompts, verifiers, sampling or rewards based on final scores. Any later use for method selection requires a newly reserved test set.",
+  "prior_test_access": "Earlier dataset work included assistant review of 28 test references and preparation of a test human-review queue; project test references have therefore been accessed before this protocol. Model comparison and this protocol use development results rather than final model scores.",
+  "independence": "Check known source group overlap against the frozen development views; public benchmark pretraining exposure, unmeasured paraphrases, and all prior dataset design exposure cannot be excluded.",
+  "reference_status": "Source and synthetic reference labels have not received comprehensive independent human review.",
+  "generated_feedback": "Only candidate-train model outputs may be used for NLFT, preference modeling or reinforcement updates."
+}

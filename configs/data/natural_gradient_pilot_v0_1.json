@@ -1,0 +1,31 @@
+{
+  "experiment_data_id": "natural_gradient_pilot_v0_1",
+  "reviewer": "assistant_model_single_pass_not_human_or_expert_review",
+  "review_scope": "A bounded reading of the prompt and existing source answer for task relevance, obvious internal contradictions, and whether a comparison is identifiable. This is not a factual, safety, license or independent quality audit.",
+  "examples": {
+    "produce": [
+      {"id": "helpsteer3:preference/train:14978:choose:produce", "review": "Creative descriptive paragraph follows the requested muddy but playable rugby pitch. Its factual details are imagined."},
+      {"id": "helpsteer3:preference/train:15712:choose:produce", "review": "Drafts a professional LinkedIn introduction from the user's role. The profile states typical role activities, not verified personal experience."},
+      {"id": "helpsteer3:preference/train:20106:choose:produce", "review": "Provides alternatives for a short phrase. Boundary with editing is ambiguous."},
+      {"id": "helpsteer3:preference/train:20894:choose:produce", "review": "Requests the missing passage before simplifying; clarification is a small produce subtask."}
+    ],
+    "judge": [
+      {"id": "helpsteer3:feedback/train:20600:judge_response2", "review": "Evaluates whether the assessed response follows a multi-turn grammar query; the interpretation is plausible but not independently adjudicated."},
+      {"id": "helpsteer3:feedback/train:22664:judge_response2", "review": "Identifies role reversal and an incoherent reply to a supplied email; the intended user task remains ambiguous."},
+      {"id": "helpsteer3:feedback/train:38320:judge_response1", "review": "Points out the incorrect membership premise in a Chinese-language dialogue; this depends on external factual knowledge."},
+      {"id": "helpsteer3:feedback/train:11515:judge_response2", "review": "Explains why a comment adds unsupported details and may miss the requested tone; this is a subjective quality judgment."}
+    ],
+    "choose": [
+      {"id_prefix": "ultrachat:train_sft:4347c6214ce8a5220400dba65583d90f", "review": "Selects an option stated to be most economical in supplied product text; the reference is short and does not explicitly discuss all alternatives."},
+      {"id_prefix": "ultrachat:train_sft:c3218d29ab01a8d816ca96cf50690b6f", "review": "Compares compression fidelity and size, and gives conditional recommendations. Source is model generated and technical claims are not independently checked."},
+      {"id_prefix": "ultrachat:train_sft:41d4c0ae0798709c0979a54c97d34839", "review": "Summarizes contrasting product-review claims; the text provides subjective source opinions rather than verified market comparisons, and does not make a specific final choice."},
+      {"id_prefix": "ultrachat:train_sft:9b61fd289750bcb6fc0e7be7ad9450e", "review": "Compares in-person and virtual meetings on multiple criteria. This is comparison without a final decision; several claims are generalizations."}
+    ],
+    "change": [
+      {"id": "helpsteer3:edit/train:5338:change", "review": "Edits an email and removes an unsolicited explanation. The 'minimize confusion' interpretation is a source choice, not independently verified."},
+      {"id": "helpsteer3:edit/train:7355:change", "review": "Condenses an ambiguity-handling response while retaining the core clarification."},
+      {"id": "helpsteer3:edit/train:10188:change", "review": "Adds the requested stock-risk caution to a Chinese response; it is a general notice and not financial validation."},
+      {"id": "helpsteer3:edit/train:9828:change", "review": "Changes wording of a Chinese planning explanation. It does not fully satisfy all disparate source feedback and mixes writing variants."}
+    ]
+  }
+}

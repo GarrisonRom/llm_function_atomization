@@ -1,0 +1,39 @@
+{
+  "experiment_id": "scm_method_factorial_v0_1",
+  "purpose": "exploratory randomized-seed training-method interventions, not a final causal mechanism claim",
+  "model": "models/base/qwen3_1_7b",
+  "location_config": "configs/training/lora_location_corrected_v0_2.json",
+  "data_directory": "outputs/experiments/research_reset_v0_1/lora_location_corrected_v0_2/data",
+  "seeds": [20261117, 20261118, 20261119],
+  "target_modules": ["q_proj", "v_proj"],
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.05,
+  "train_epochs": 2,
+  "micro_batch_size": 2,
+  "gradient_accumulation_steps": 4,
+  "learning_rate": 0.0002,
+  "weight_decay": 0.01,
+  "clip_threshold": 1.0,
+  "telemetry_interval_steps": 32,
+  "checkpoint_steps_for_token_clip": [0, 256, 512, 768, 1024],
+  "conditions": {
+    "token_clip": {"reduction": "token_mean", "clip": true},
+    "token_no_clip": {"reduction": "token_mean", "clip": false},
+    "sample_clip": {"reduction": "sample_mean", "clip": true},
+    "sample_no_clip": {"reduction": "sample_mean", "clip": false}
+  },
+  "limits": {
+    "max_prompt_tokens": 768,
+    "max_target_tokens": 255,
+    "max_total_tokens": 1024
+  },
+  "limitations": [
+    "The development outputs and data were previously inspected; this is exploratory.",
+    "ANLI is label-only; source references and many natural-language reasons remain unreviewed.",
+    "Q+V r8 is a practical fixed choice based on one previous seed, not a proven optimum.",
+    "Full effective-batch token mean differs from the older implementation's mean of microbatch means.",
+    "Multiple seed training interventions estimate condition effects under these settings; gradient mediation is not automatically identified.",
+    "No final test is opened, and no automatic scorer establishes explanation correctness."
+  ]
+}

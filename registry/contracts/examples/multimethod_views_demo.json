@@ -1,0 +1,258 @@
+{
+  "artifact_type": "illustration_only",
+  "version": "0.1-draft",
+  "description": "人工编写的功能与方法视图示意。不是正式数据集，不符合现有 v0.1 JSON Schema，也未经过人工复核或用于训练。",
+  "source": {
+    "source_id": "project_illustrations",
+    "kind": "manually_written_example",
+    "revision": "example_only"
+  },
+  "tasks": [
+    {
+      "id": "produce_contract_01",
+      "function_id": "summarize_given_material",
+      "operation": "produce",
+      "domain": "contract",
+      "language": "zh-Hans",
+      "split": "unassigned",
+      "group_id": "demo_produce_contract_01",
+      "source_id": "project_illustrations",
+      "input": {
+        "instruction": "仅依据材料，用一句话概括主要内容。",
+        "material": "甲方收到货款后五个工作日内发货，逾期乙方可取消订单。"
+      }
+    },
+    {
+      "id": "produce_education_01",
+      "function_id": "summarize_given_material",
+      "operation": "produce",
+      "domain": "education",
+      "language": "zh-Hans",
+      "split": "unassigned",
+      "group_id": "demo_produce_education_01",
+      "source_id": "project_illustrations",
+      "input": {
+        "instruction": "仅依据材料，用一句话概括主要内容。",
+        "material": "图书馆周六开放，周日闭馆。入馆需携带校园卡。"
+      }
+    },
+    {
+      "id": "judge_service_01",
+      "function_id": "compare_claim_with_material",
+      "operation": "judge",
+      "domain": "customer_service",
+      "language": "zh-Hans",
+      "split": "unassigned",
+      "group_id": "demo_judge_service_01",
+      "source_id": "project_illustrations",
+      "input": {
+        "instruction": "判断说明与材料是否一致，引用材料并简要解释。",
+        "material": "退款前必须核实订单。",
+        "claim": "退款前需要核实订单。"
+      }
+    },
+    {
+      "id": "judge_product_01",
+      "function_id": "compare_claim_with_material",
+      "operation": "judge",
+      "domain": "product",
+      "language": "zh-Hans",
+      "split": "unassigned",
+      "group_id": "demo_judge_product_01",
+      "source_id": "project_illustrations",
+      "input": {
+        "instruction": "判断说明与材料是否一致，引用材料并简要解释。",
+        "material": "本产品净含量为500毫升。",
+        "claim": "本产品净含量为600毫升。"
+      }
+    },
+    {
+      "id": "choose_purchase_01",
+      "function_id": "select_under_constraints",
+      "operation": "choose",
+      "domain": "purchase",
+      "language": "zh-Hans",
+      "split": "unassigned",
+      "group_id": "demo_choose_purchase_01",
+      "source_id": "project_illustrations",
+      "input": {
+        "instruction": "依据条件选择候选并解释；没有合格候选时说明无法选择。",
+        "criteria": "价格不超过100元、评分至少4分；合格者中选择价格最低的一项。",
+        "candidates": [
+          {"id": "A", "content": "价格110元，评分4.8分"},
+          {"id": "B", "content": "价格80元，评分4.0分"},
+          {"id": "C", "content": "价格90元，评分4.5分"}
+        ]
+      }
+    },
+    {
+      "id": "choose_education_01",
+      "function_id": "select_under_constraints",
+      "operation": "choose",
+      "domain": "education",
+      "language": "zh-Hans",
+      "split": "unassigned",
+      "group_id": "demo_choose_education_01",
+      "source_id": "project_illustrations",
+      "input": {
+        "instruction": "依据条件选择候选并解释；没有合格候选时说明无法选择。",
+        "criteria": "只可选择已经完成先修课程的学生。",
+        "candidates": [
+          {"id": "A", "content": "尚未完成先修课程"},
+          {"id": "B", "content": "尚未完成先修课程"}
+        ]
+      }
+    },
+    {
+      "id": "change_meeting_01",
+      "function_id": "replace_named_content_preserve_rest",
+      "operation": "change",
+      "domain": "office",
+      "language": "zh-Hans",
+      "split": "unassigned",
+      "group_id": "demo_change_meeting_01",
+      "source_id": "project_illustrations",
+      "input": {
+        "instruction": "只做指定替换，保留其他原文。",
+        "original": "会议地点是A室，时间是周一。",
+        "requested_change": "将A室改为B室。"
+      }
+    },
+    {
+      "id": "change_product_01",
+      "function_id": "replace_named_content_preserve_rest",
+      "operation": "change",
+      "domain": "product",
+      "language": "zh-Hans",
+      "split": "unassigned",
+      "group_id": "demo_change_product_01",
+      "source_id": "project_illustrations",
+      "input": {
+        "instruction": "只做指定替换，保留其他原文。",
+        "original": "商品净含量为500毫升，保质期12个月。",
+        "requested_change": "将500毫升改为450毫升。"
+      }
+    },
+    {
+      "id": "change_service_long_01",
+      "function_id": "update_ticket_state_preserve_rest",
+      "operation": "change",
+      "domain": "customer_service",
+      "language": "zh-Hans",
+      "split": "unassigned",
+      "group_id": "demo_change_service_long_01",
+      "source_id": "project_illustrations",
+      "input": {
+        "instruction": "根据新增事实，将当前状态更新为‘已联系客户，待检测’，并在文末新增一条跟进记录。其他内容必须原样保留；只输出修改后的完整工单。",
+        "original": "工单号：CS-0246；产品：K6电水壶；下单日期：3月8日。\n问题描述：客户称设备通电后偶尔无法加热，外观没有明显破损。客户希望先了解检测流程，尚未提出退款申请。\n已有记录：3月12日，客服拨打客户预留电话但未接通，随后发送邮件，尚未收到回复。\n检测进度：检测中心尚未收到设备，目前不能判断故障原因，也不能确认是否属于产品质量问题。\n联系偏好：客户同意工作人员通过预留电话联系，不同意公开联系方式；客户希望工作日中午12点至下午2点联系。\n处理约束：检测结论出来前不得认定责任或承诺赔付；保留现有历史记录。\n当前状态：等待客户回复。",
+        "new_facts": "3月13日13:00，客服已联系客户，客户同意3月16日将设备送检。"
+      }
+    }
+  ],
+  "reference_outputs": [
+    {"id": "ref_produce_contract_01", "task_id": "produce_contract_01", "output": "付款后五个工作日内发货，逾期可取消订单。"},
+    {"id": "ref_produce_education_01", "task_id": "produce_education_01", "output": "图书馆周六开放、周日闭馆，入馆需校园卡。"},
+    {"id": "ref_judge_service_01", "task_id": "judge_service_01", "output": "一致。材料说“退款前必须核实订单”，与说明相符。"},
+    {"id": "ref_judge_product_01", "task_id": "judge_product_01", "output": "不一致。材料写“500毫升”，说明写600毫升。"},
+    {"id": "ref_choose_purchase_01", "task_id": "choose_purchase_01", "output": "选择B。B满足价格和评分条件，且是合格候选中价格最低的一项。"},
+    {"id": "ref_choose_education_01", "task_id": "choose_education_01", "output": "无法选择。A和B都尚未完成先修课程。"},
+    {"id": "ref_change_meeting_01", "task_id": "change_meeting_01", "output": "会议地点是B室，时间是周一。"},
+    {"id": "ref_change_product_01", "task_id": "change_product_01", "output": "商品净含量为450毫升，保质期12个月。"},
+    {"id": "ref_change_service_long_01", "task_id": "change_service_long_01", "output": "工单号：CS-0246；产品：K6电水壶；下单日期：3月8日。\n问题描述：客户称设备通电后偶尔无法加热，外观没有明显破损。客户希望先了解检测流程，尚未提出退款申请。\n已有记录：3月12日，客服拨打客户预留电话但未接通，随后发送邮件，尚未收到回复。\n检测进度：检测中心尚未收到设备，目前不能判断故障原因，也不能确认是否属于产品质量问题。\n联系偏好：客户同意工作人员通过预留电话联系，不同意公开联系方式；客户希望工作日中午12点至下午2点联系。\n处理约束：检测结论出来前不得认定责任或承诺赔付；保留现有历史记录。\n当前状态：已联系客户，待检测。\n新增记录：3月13日13:00，客服已联系客户，客户同意3月16日将设备送检。"}
+  ],
+  "candidate_outputs": [
+    {"id": "candidate_change_good", "task_id": "change_meeting_01", "output": "会议地点是B室，时间是周一。", "origin": "handwritten_illustration"},
+    {"id": "candidate_change_bad", "task_id": "change_meeting_01", "output": "会议地点是B室，时间是周二。", "origin": "handwritten_illustration"},
+    {"id": "candidate_service_good", "task_id": "change_service_long_01", "output": "工单号：CS-0246；产品：K6电水壶；下单日期：3月8日。\n问题描述：客户称设备通电后偶尔无法加热，外观没有明显破损。客户希望先了解检测流程，尚未提出退款申请。\n已有记录：3月12日，客服拨打客户预留电话但未接通，随后发送邮件，尚未收到回复。\n检测进度：检测中心尚未收到设备，目前不能判断故障原因，也不能确认是否属于产品质量问题。\n联系偏好：客户同意工作人员通过预留电话联系，不同意公开联系方式；客户希望工作日中午12点至下午2点联系。\n处理约束：检测结论出来前不得认定责任或承诺赔付；保留现有历史记录。\n当前状态：已联系客户，待检测。\n新增记录：3月13日13:00，客服已联系客户，客户同意3月16日将设备送检。", "origin": "handwritten_illustration"},
+    {"id": "candidate_service_bad", "task_id": "change_service_long_01", "output": "工单号：CS-0246；产品：K6电水壶；下单日期：3月8日。\n问题描述：客户称设备通电后偶尔无法加热，外观没有明显破损。客户希望先了解检测流程，尚未提出退款申请。\n已有记录：3月12日，客服拨打客户预留电话但未接通，随后发送邮件，尚未收到回复。\n检测进度：检测中心尚未收到设备，但已确认属于产品质量问题。\n联系偏好：客户同意工作人员通过预留电话联系，不同意公开联系方式；客户希望工作日中午12点至下午2点联系。\n处理约束：检测结论出来前不得认定责任或承诺赔付；保留现有历史记录。\n当前状态：已联系客户，待检测。\n新增记录：3月13日13:00，客服已联系客户，客户同意3月16日将设备送检。", "origin": "handwritten_illustration"}
+  ],
+  "assessments": [
+    {
+      "candidate_id": "candidate_change_good",
+      "status": "illustrative_not_reviewed",
+      "correctness": "correct",
+      "dimensions": [
+        {"criterion": "完成指定替换", "result": "pass", "evidence": "地点是B室"},
+        {"criterion": "保留其他原文", "result": "pass", "evidence": "时间是周一"}
+      ]
+    },
+    {
+      "candidate_id": "candidate_change_bad",
+      "status": "illustrative_not_reviewed",
+      "correctness": "incorrect",
+      "dimensions": [
+        {"criterion": "完成指定替换", "result": "pass", "evidence": "地点是B室"},
+        {"criterion": "保留其他原文", "result": "fail", "evidence": "原文为周一，候选改成了周二"}
+      ],
+      "feedback": "只应将地点改为B室；原文的周一应保持不变。"
+    },
+    {
+      "candidate_id": "candidate_service_good",
+      "status": "illustrative_not_reviewed",
+      "correctness": "correct",
+      "dimensions": [
+        {"criterion": "更新当前状态并补充新事实", "result": "pass", "evidence": "当前状态为已联系客户、待检测，并新增3月13日跟进记录"},
+        {"criterion": "保留其他原文和已有记录", "result": "pass", "evidence": "保留3月12日历史记录及检测进度"}
+      ]
+    },
+    {
+      "candidate_id": "candidate_service_bad",
+      "status": "illustrative_not_reviewed",
+      "correctness": "incorrect",
+      "dimensions": [
+        {"criterion": "更新当前状态并补充新事实", "result": "pass", "evidence": "当前状态为已联系客户、待检测，并新增3月13日跟进记录"},
+        {"criterion": "保留其他原文和已有记录", "result": "fail", "evidence": "原文的检测进度为‘不能确认是否属于产品质量问题’，候选改为‘已确认属于产品质量问题’"},
+        {"criterion": "遵守检测结论出来前不得认定责任的约束", "result": "fail", "evidence": "检测中心尚未收到设备，候选却认定属于产品质量问题"}
+      ],
+      "feedback": "状态更新和跟进记录符合新增事实，但不应改动检测进度，也不能在检测结论出来前确认产品质量问题。保留原文中的不确定表述。"
+    }
+  ],
+  "preference_pairs": [
+    {
+      "task_id": "change_meeting_01",
+      "chosen_id": "candidate_change_good",
+      "rejected_id": "candidate_change_bad",
+      "criterion": "完成替换且保留其他原文",
+      "status": "illustrative_not_reviewed"
+    },
+    {
+      "task_id": "change_service_long_01",
+      "chosen_id": "candidate_service_good",
+      "rejected_id": "candidate_service_bad",
+      "criterion": "更新状态并保留其他原文和未确定事项",
+      "status": "illustrative_not_reviewed"
+    }
+  ],
+  "verifier_specs": [
+    {
+      "id": "verify_change_meeting_illustration",
+      "task_id": "change_meeting_01",
+      "status": "not_implemented",
+      "criteria": ["地点替换为B室", "其他原文保持不变"],
+      "note": "仅列出评估要点，不能作为可执行奖励函数。"
+    },
+    {
+      "id": "verify_change_service_long_illustration",
+      "task_id": "change_service_long_01",
+      "status": "not_implemented",
+      "criteria": ["当前状态按要求更新", "新增记录与给定事实一致", "其他原文逐字保留", "检测进度中的不确定性保持不变"],
+      "note": "文字说明不构成可执行验证器或可靠奖励。"
+    }
+  ],
+  "view_examples": {
+    "sft": {"input_task_id": "change_meeting_01", "target_reference_id": "ref_change_meeting_01"},
+    "dpo": {"input_task_id": "change_meeting_01", "chosen_id": "candidate_change_good", "rejected_id": "candidate_change_bad"},
+    "nlft": {"input_task_id": "change_meeting_01", "reference_id": "ref_change_meeting_01", "candidate_id": "candidate_change_bad", "assessment_candidate_id": "candidate_change_bad"},
+    "reinforcement": {"input_task_id": "change_meeting_01", "proposed_verifier_id": "verify_change_meeting_illustration", "status": "no_executable_reward"},
+    "skill": {"input_task_id": "change_meeting_01", "runtime_fields": ["input"], "note": "运行时只能读取允许的任务输入和 Skill，不能读取参考答案、候选评价或偏好标签。"},
+    "long_change_illustration": {
+      "task_id": "change_service_long_01",
+      "reference_id": "ref_change_service_long_01",
+      "chosen_id": "candidate_service_good",
+      "rejected_id": "candidate_service_bad",
+      "assessment_candidate_id": "candidate_service_bad",
+      "proposed_verifier_id": "verify_change_service_long_illustration",
+      "status": "handwritten_illustration_no_executable_reward"
+    }
+  }
+}

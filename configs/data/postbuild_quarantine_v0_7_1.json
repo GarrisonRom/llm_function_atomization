@@ -1,0 +1,27 @@
+{
+  "source_dataset": "functional_atoms/v0.7",
+  "review_method": "assistant_manual_sample_inspection_not_human_validation",
+  "status": "conservative_quarantine_pending_independent_review",
+  "decisions": [
+    {
+      "sample_id": "coedit:train.jsonl:68852",
+      "decision": "exclude",
+      "reason": "The source contains an assertion that the agreement was not signed as well as a contradictory signed statement; the reference removes the former while asked only to improve readability."
+    },
+    {
+      "sample_id": "coedit:train.jsonl:68819",
+      "decision": "exclude",
+      "reason": "The purported readability edit duplicates the anonymous interview description and introduces an unmatched quotation mark."
+    },
+    {
+      "sample_id": "coedit:train.jsonl:68282",
+      "decision": "exclude",
+      "reason": "Both input and reference end with a truncated 'Dr.' without the referenced name, leaving the underlying sentence incomplete."
+    },
+    {
+      "sample_id": "coedit:train.jsonl:39407",
+      "decision": "exclude",
+      "reason": "The simplification adds a release-time assertion not present in the source and adds redundant wording."
+    }
+  ]
+}

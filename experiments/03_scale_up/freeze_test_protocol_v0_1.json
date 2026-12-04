@@ -1,0 +1,11 @@
+{
+  "protocol_id": "scale_four_operations_v0_1_frozen_test",
+  "dataset_version": "v0.10.2",
+  "selection": "Use every convertible sample whose reference target fits the recorded 1024-token input and 255-token output constraints; no reference-based sampling.",
+  "conditions": ["base", "base_skill", "sft", "sft_skill", "pair_sft", "pair_dpo", "nlft_matched_sft", "nlft_auto", "rule_rl_sft", "rule_rl"],
+  "adapter_choice": "All named predeclared methods are evaluated; no condition is selected by looking at test scores.",
+  "post_test_policy": "Do not change models, prompts, verifiers, sampling or reward based on test outputs. Any later use requires a newly reserved test set.",
+  "independence": "Test inputs were excluded from project training/validation using known source groups, but public benchmark pretraining exposure and unmeasured paraphrases are unknown.",
+  "reference_status": "Source and synthetic reference labels have not received comprehensive independent human review.",
+  "generated_feedback": "Only candidate-train model outputs can be used for NLFT or RL; no test feedback enters training."
+}

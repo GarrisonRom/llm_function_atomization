@@ -1,0 +1,14 @@
+{
+  "experiment_id": "unsupervised_gradient_clusters_v0_1",
+  "source_observation_config": "configs/training/neuron_channel_gradient_v0_1.json",
+  "output_directory": "outputs/experiments/research_reset_v0_1/neuron_channel_gradient_v0_1/unsupervised_clusters_v0_1",
+  "checkpoints": ["base_initial_lora", "shared_sft_step_0512"],
+  "feature": "whole_global_sketch",
+  "cluster_counts": [4, 8],
+  "initialization": "single kmeans++ initialization with a fixed seed",
+  "seed": 20261119,
+  "max_iterations": 40,
+  "convergence_fraction": 0.0001,
+  "permutation_repetitions": 200,
+  "note": "The grouping algorithm does not receive function, task-family, language, output-length or text labels. They are used only afterwards to audit the resulting groups."
+}

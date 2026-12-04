@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "datasets": [
+    {
+      "id": "cnn_dailymail_1_0",
+      "repo": "abisee/cnn_dailymail",
+      "revision": "96df5e686bee6baa90b8bee7c28b81fa3fa6223d",
+      "patterns": ["README.md", "1.0.0/*.parquet"],
+      "license": "Apache-2.0 (dataset card explicitly for version 1.0.0)",
+      "use": "English news summarization; long-material Produce candidates",
+      "note": "Dataset card identifies Apache-2.0 for version 1.0.0; underlying news article rights and reuse/redistribution must still be independently reviewed. The card describes 1.0.0 as anonymized, but sampled downloaded text contains recognizable names; treat it as not reliably anonymized. Source test split is held out."
+    }
+  ]
+}

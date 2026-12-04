@@ -1,0 +1,20 @@
+{
+  "experiment_id": "a1_pilot_v0_1",
+  "purpose": "Exploratory matched controls for original A1 score saturation and one-sided ranking errors",
+  "base_config_sha256": "fe9d8e2eaa9f841be6a8bb68b2a1bf3bbb7d4733540930ebc3a8c943bc1bd602",
+  "data_manifest_sha256": "c37bae4532e5a2bd49da2895296ecde84ead70f9b2781b3cab08e9830edc81ec",
+  "temperature": 10.0,
+  "multiply_loss_by_temperature": true,
+  "local_weight": 0.5,
+  "joint_weight": 0.5,
+  "method_labels": {
+    "F1T": "SFT plus temperature-scaled per-input ranking",
+    "A1T": "SFT plus temperature-scaled original joint matching",
+    "A1G": "SFT plus an equal-weight average of temperature-scaled per-input ranking and joint matching"
+  },
+  "limitations": [
+    "The temperature is an exploratory choice prompted by initial CPU diagnostics, not a proven optimum.",
+    "Temperature-scaled matching is a normalized score over the candidate set, not the original generation probability.",
+    "All comparisons remain development experiments; the project's independent test is not opened."
+  ]
+}

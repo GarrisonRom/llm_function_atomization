@@ -1,0 +1,26 @@
+{
+  "experiment_id": "bounded_span_sequence_signal_pilot_v0_1",
+  "bounded_span_dir": "outputs/experiments/research_reset_v0_1/natural_bounded_gradient_spans_v0_1",
+  "bounded_config": "configs/training/natural_bounded_gradient_spans_v0_1.json",
+  "source_feature_dir": "outputs/experiments/research_reset_v0_1/natural_gradient_span_pilot_v0_1",
+  "capture_dir": "outputs/experiments/research_reset_v0_1/natural_sft_online_gradients_pilot_v0_1",
+  "output_dir": "outputs/experiments/research_reset_v0_1/bounded_span_sequence_signal_pilot_v0_1",
+  "analysis_layers": [9, 24],
+  "expected_recorded_coordinates": 229376,
+  "expected_samples": 16,
+  "random_partitions_per_sample": 8,
+  "max_random_draws_per_sample": 8192,
+  "random_seed": "bounded-span-sequence-signal-pilot-20261119-v1",
+  "operations": ["produce", "judge", "choose", "change"],
+  "notes": [
+    "Exploratory, supervised same-step classification of saved gradient span sequences; no model training, capability evaluation, or unsupervised classifier.",
+    "For each span, sum saved token gradients in layers 9 and 24 and normalize the resulting vector; token gradients are unscaled training-loss gradients.",
+    "Sequence similarity is 1 minus the mean cosine distance along a minimum-cumulative-distance dynamic time warping path; it is an exploratory matching rule, not a proven measure of cognition.",
+    "The random-boundary control permutes each sample's span lengths while preserving coverage, 5–15 token bounds and the same minimum reliable-token rule.",
+    "The order-shuffled control permutes the original span vectors without changing their values, to examine sensitivity to their order.",
+    "For each held-out sample, average similarity to other samples in the same training step within each known function; the true class has one remaining reference sample and each other class has two.",
+    "Layers 9 and 24 did not select boundaries, but are coordinates of the same model and not independent models or independent datasets.",
+    "Only 16 examples from one training trajectory are present and content, source, language, answer length, format and dropout are confounded with function.",
+    "The resulting numbers are descriptive and do not establish causal effects, semantic process segments, model capability, or generalization."
+  ]
+}

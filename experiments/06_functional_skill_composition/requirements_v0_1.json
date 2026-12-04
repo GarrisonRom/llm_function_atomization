@@ -1,0 +1,15 @@
+{
+  "goal": "Compare the combination of a functional SFT adapter and an explicitly defined Skill to the corresponding base, guidance and adapter controls on paired candidate-development tasks.",
+  "scope": "Correct the known ambiguous Chinese Judge directive in a new immutable data version, retrain that specialist, reuse exactly matching unaffected specialists, generate six conditions, score separate metrics and report paired results and costs.",
+  "out_of_scope": "No final-test selection, no arbitrary execution of generated code, no claims that source references or natural-language explanations are human-verified, no implementation of an unvalidated B method.",
+  "inputs": "The existing 4 x 2500 matched training rows and 2600 candidate-development views, Qwen3-1.7B, completed matching ordinary adapters, and the existing restricted evaluation functions.",
+  "outputs": "New versioned dataset and provenance, corrected Judge adapter and telemetry, six prediction files, per-dimension candidate scores, paired comparisons, costs and explicit status/failure markers.",
+  "invariants": ["Same candidate-development items and output contracts in every condition", "No reference labels or held-out tests in prompts or public checks", "No overwrite of previous data, models, predictions or scores", "One project GPU process at a time, PyTorch memory fraction at most 0.45, free memory checked before each GPU child", "Stop on failed data audit, provenance mismatch or incomplete child"],
+  "failure_behavior": "Write a failure status and preserve partial artifacts; do not mark a stage complete or automatically resume a failed stage.",
+  "acceptance_cases": [
+    "Normal: an ambiguous Judge directive is changed to compare Proposed with Replacement while material, answer, source group and target token IDs remain the same.",
+    "Boundary: an unambiguous directive and all other operations retain their original source bytes and model training data.",
+    "Invalid: a wrong target verdict, overlapping edit span, missing answer, incomplete model or changed source digest stops the affected stage."
+  ],
+  "assumptions": ["The previous three unaffected specialist adapters may be reused only after their training data digest and original config are checked.", "Skill means the existing language-specific guidance plus a public format/test check and at most one retry; unsupported checks are recorded as unavailable.", "The development set was previously inspected, so results are exploratory and do not constitute an independent final test."]
+}

@@ -1,0 +1,28 @@
+{
+  "experiment_id": "supervised_guided_cross_source_v0_1",
+  "primary_directory": "outputs/experiments/research_reset_v0_1/supervised_guided_sft_v0_1",
+  "primary_control_directory": "outputs/experiments/research_reset_v0_1/supervised_guided_sft_v0_1_control",
+  "dataset_path": "data/processed/functional_atoms/v0.9.1/master/candidate_validation.jsonl",
+  "expected_dataset_sha256": "3ff0325f606b70119324e8c86559ed5eb1c7ff7e283a5cc01a24bc470d9b22a3",
+  "output_directory": "outputs/experiments/research_reset_v0_1/supervised_guided_cross_source_v0_1",
+  "model": "models/base/qwen3_1_7b",
+  "operations": ["produce", "judge", "choose", "change"],
+  "arms": ["ordinary_sft", "supervised_direction", "other_function_direction", "matched_random_direction"],
+  "samples_per_operation": 32,
+  "generation_samples": {"produce": 8, "judge": 32, "choose": 32, "change": 8},
+  "max_total_tokens": 1536,
+  "max_new_tokens": 128,
+  "seed": 20261120,
+  "gpu_max_memory_fraction": 0.4,
+  "gpu_min_free_gib": 14.0,
+  "disk_min_remaining_gib": 35.0,
+  "limitations": [
+    "This is an exploratory existing development split, not the final independent test and not guaranteed unseen in base model pretraining.",
+    "Cross-source also changes task and prompt format, so it does not isolate source alone.",
+    "HaluEval references use upstream generated candidate labels; factual accuracy, source-component rights and local evidence have not been independently reviewed.",
+    "OASST response rankings reflect source human preferences, not necessarily a unique correct decision or validated explanation.",
+    "Produce and Change have only one source reference; reference NLL penalizes alternative valid completions and is not a quality score.",
+    "Judge and Choose assess parsed verdicts only; explanations and evidence require independent review.",
+    "Only 32 examples per function, one seed, one rotation angle and one random control; examples are filtered by token length."
+  ]
+}

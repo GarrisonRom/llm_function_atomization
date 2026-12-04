@@ -1,0 +1,18 @@
+{
+  "run_id": "mil_coordinate_ablation_20261123_v0_1",
+  "experiment_root": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1",
+  "capture_name": "capture_fp32_v0_2",
+  "structure_name": "blind_structure_ari06_posthoc_v0_2",
+  "classifier_name": "span_mil_ari06_exploratory_v0_1",
+  "output_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/mil_coordinate_ablation_20261123_v0_1",
+  "partition": "gradient_confirmation",
+  "class_order": ["produce", "judge", "choose", "change"],
+  "random_seeds": [20261122, 20261123],
+  "bootstrap_seed": 20261123,
+  "bootstrap_iterations": 2000,
+  "window_batch_size": 256,
+  "gpu_max_memory_fraction": 0.30,
+  "gpu_min_free_gib": 8,
+  "disk_min_remaining_gib": 35,
+  "baseline_probability_tolerance": 0.00002
+}

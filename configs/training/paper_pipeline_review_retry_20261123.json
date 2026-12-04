@@ -1,0 +1,9 @@
+{
+  "original_review_config": "configs/training/paper_pipeline_ai_review_20261123.json",
+  "original_review_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/ai_development_review",
+  "output_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/ai_development_review_retry_cap_v0_1",
+  "retry_max_new_tokens": 1536,
+  "gpu_max_memory_fraction": 0.40,
+  "gpu_min_free_gib": 12,
+  "note": "Protocol amendment after observing truncated JSON in a partial development run; retry only failed parses that reached the original output cap. Preserve all original records and keep every still-unresolved outcome uncertain."
+}

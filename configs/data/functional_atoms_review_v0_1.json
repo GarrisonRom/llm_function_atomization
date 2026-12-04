@@ -1,0 +1,26 @@
+{
+  "dataset_id": "functional_atoms_review",
+  "version": "v0.1",
+  "seed": "functional-atoms-review-2026-11-14",
+  "purpose": "Review real-source functional task records before training; not a released or manually approved dataset.",
+  "split_policy": {
+    "source_train": "candidate_train",
+    "source_validation": "candidate_validation",
+    "unassigned_source": "candidate_train",
+    "source_test": "held_out_for_overlap_checks_only_not_exported",
+    "official_dev_policy": "C-Eval dev is held out as demonstrations; C-Eval validation remains validation; dev/test are read only for overlap checks.",
+    "conflict_policy": "quarantine every record in a known group spanning source train and source validation",
+    "test_policy": "No new final test set is declared. Existing test sets are not used in this build."
+  },
+  "sources": [
+    {"id": "dolly_15k", "operation": "produce", "cap_per_split": 200, "function": "summarization_given_material"},
+    {"id": "scifact", "operation": "judge", "cap_per_split": 200, "function": "evidence_relation_with_evidence"},
+    {"id": "snli", "operation": "judge", "cap_per_split": 200, "function": "nli_sentence_relation"},
+    {"id": "ai2_arc", "operation": "choose", "cap_per_split": 200, "function": "multiple_choice"},
+    {"id": "ceval", "operation": "choose", "cap_per_split": 300, "function": "multiple_choice"},
+    {"id": "coedit", "operation": "change", "cap_per_split": 300, "function": "instruction_text_editing"}
+  ],
+  "selection": "After validation, exact-duplicate and known-group quarantine, sort by sha256(seed + sample_id) within source and split; select up to cap. C-Eval balances subject queues round-robin.",
+  "review_status": "not_reviewed",
+  "distribution": "internal research review; non-commercial and share-alike source restrictions remain attached; do not redistribute without source-level review"
+}

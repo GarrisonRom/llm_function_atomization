@@ -1,0 +1,14 @@
+{
+  "dataset_id": "functional_atoms",
+  "version": "v0.8",
+  "parent": "data/processed/functional_atoms/v0.7.2",
+  "seed": "functional-atoms-vitamin-c-2026-11-15",
+  "new_source": {
+    "train": "vitaminc_train_subset/train.jsonl",
+    "validation": "vitaminc_eval_subset/dev.jsonl",
+    "test": "vitaminc_eval_subset/test.jsonl",
+    "test_max_per_label": 300,
+    "groups": ["case_id", "normalized_page", "normalized_claim", "normalized_evidence"]
+  },
+  "policy": "Quarantine source groups shared across source splits and known overlaps with inherited held-out data; add evidence relation labels without inventing evidence spans. Public test and foundation-model pretraining exposure remain unverified."
+}

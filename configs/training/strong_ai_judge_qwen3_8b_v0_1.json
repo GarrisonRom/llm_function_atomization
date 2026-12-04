@@ -1,0 +1,9 @@
+{
+  "experiment_id": "strong_ai_judge_qwen3_8b_v0_1",
+  "model": "models/base/qwen3_8b_judge",
+  "model_id": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "eval_batch_size": 2,
+  "eval_max_new_tokens": 96,
+  "note": "Only the judge uses this checkpoint. Reward features and policy updates use the separate Qwen3-1.7B v0.2 configuration."
+}

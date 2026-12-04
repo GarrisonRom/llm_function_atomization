@@ -1,0 +1,14 @@
+{
+  "source_directory": "data/processed/gradient_process_candidates/v0.7_natural_decision_review",
+  "previous_review": "outputs/data_audits/decision_process_model_review_v0_1",
+  "model_directory": "models/base/qwen3_8b_judge",
+  "output_directory": "outputs/data_audits/decision_review_calibration_v0_2",
+  "max_prompt_tokens": 4096,
+  "max_new_tokens": 256,
+  "gpu_max_memory_fraction": 0.45,
+  "gpu_min_free_gib": 15.5,
+  "minimum_positive_review_cases": 3,
+  "minimum_negative_review_cases": 10,
+  "maximum_negative_false_positive_rate": 0.10,
+  "rule": "Boundary-fit calibration only. No candidate becomes approved or training-ready; if either calibration class is insufficient, expansion is blocked."
+}

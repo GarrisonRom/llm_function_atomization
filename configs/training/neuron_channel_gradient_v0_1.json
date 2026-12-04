@@ -1,0 +1,39 @@
+{
+  "experiment_id": "neuron_channel_gradient_v0_1",
+  "purpose": "Matched-operation per-channel and LoRA-gradient observation at shared model states",
+  "model": "models/base/qwen3_1_7b",
+  "data_directory": "outputs/experiments/research_reset_v0_1/functional_skill_composition_v0_1/data",
+  "data_manifest_status": "complete_candidate_labels_unreviewed",
+  "output_directory": "outputs/experiments/research_reset_v0_1/neuron_channel_gradient_v0_1",
+  "checkpoints": [
+    {
+      "name": "shared_sft_step_0512",
+      "adapter": "outputs/experiments/research_reset_v0_1/scm_method_factorial_v0_1/adapters/token_clip_seed20261117/checkpoints/step_0512/adapter"
+    },
+    {
+      "name": "base_initial_lora",
+      "adapter": "outputs/experiments/research_reset_v0_1/matched_training_v1_1/ordinary/produce/checkpoints/step_0000/adapter"
+    }
+  ],
+  "operations": ["produce", "judge", "choose", "change"],
+  "families": ["reading_qa_exact_control", "source_multiple_choice", "synthetic_constraint_table", "synthetic_python_repair", "chinese_counterfactual_edit"],
+  "train_groups_per_family": 500,
+  "development_groups_per_family": 100,
+  "role_by_operation": {"produce": "answer", "judge": "conclusion", "choose": "decision", "change": "modified_content"},
+  "global_sketch_dimensions": 4096,
+  "layer_sketch_dimensions": 1024,
+  "sketch_seed": 20261119,
+  "ordering_seed": "neuron-channel-gradient-2026-11-19-v1",
+  "anchor_groups_per_family_split": 1,
+  "gpu_min_free_gib": 15.5,
+  "gpu_max_memory_fraction": 0.4,
+  "progress_groups": 10,
+  "limitations": [
+    "Shared-state teacher-forced gradients are not stochastic training updates or measurements of reasoning.",
+    "A channel-gate derivative is a local sensitivity, not a gradient of a trained base parameter or proof of neuron ownership.",
+    "Task family, output format, label words, prompt text and target length remain confounded with operation.",
+    "Candidate references and automatic span labels have not undergone full independent human review.",
+    "Missing strict span tokens are unavailable, not zero.",
+    "No final test, model update or optimizer intervention occurs during observation."
+  ]
+}

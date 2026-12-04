@@ -1,0 +1,12 @@
+{
+  "protocol_id": "expanded_judge_then_choose_skill_v0_1",
+  "purpose": "Explore the existing Judge-to-Choose composition using the larger v0.2 specialist adapters and additional candidate-validation table cases.",
+  "status": "post-hoc development addendum; not part of the original frozen test protocol",
+  "data": "Deterministically select up to 1000 convertible synthetic constrained-choice cases from candidate-validation components. Exclude known group keys in the v0.2 train and validation views, and project final-test group identifiers. Report counts and any shortfall; never select cases using model outcomes.",
+  "conditions": {
+    "direct": "Apply the existing Choose SFT adapter, Skill instruction, input-derived constraint checker and at most one retry.",
+    "combined": "Use the existing Judge SFT adapter to inspect four deterministic preflight statements from the same table. If their format, labels and cited values pass the existing input-derived checker, append the judgments and apply the identical Choose Skill; otherwise return needs_review."
+  },
+  "evaluation": "Reuse eval_scale_composition_v0_1.py unchanged, with the v0.2 adapters and newly frozen development view. Save both predictions for each case, preflight pass rate, verified/proxy successes, model calls and token costs. Compare paired outcomes. Project final-test answer contents are not read or used.",
+  "limits": "The table tasks and preflight statements are synthetic; the deterministic checker can calculate the answer from the input. Judge explanation semantics and natural-language transfer are not established. This is a post-hoc development experiment based on an earlier 160-case result, not a fresh blind test. One model seed and fixed flow cannot establish general benefits of composition."
+}

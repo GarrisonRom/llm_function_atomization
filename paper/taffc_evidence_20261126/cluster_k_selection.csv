@@ -1,0 +1,5 @@
+﻿k,median_pairwise_ari,development_silhouette,development_coverage,converged_initializations,initializations,source_file,status,caveat
+4,0.3581,0.03446,1.0,1,5,docs/research/20261123_2037_全流程实验进度与结构阶段诊断.md,exploratory_posthoc_threshold_not_met,All k had median ARI below 0.7; 19/20 fits did not meet exact assignment convergence within 50 rounds.
+8,0.5463,0.03232,1.0,0,5,docs/research/20261123_2037_全流程实验进度与结构阶段诊断.md,exploratory_posthoc_threshold_not_met,All k had median ARI below 0.7; 19/20 fits did not meet exact assignment convergence within 50 rounds.
+16,0.6652,0.04175,1.0,0,5,docs/research/20261123_2037_全流程实验进度与结构阶段诊断.md,exploratory_posthoc_threshold_not_met,All k had median ARI below 0.7; 19/20 fits did not meet exact assignment convergence within 50 rounds.
+32,0.5231,0.04114,1.0,0,5,docs/research/20261123_2037_全流程实验进度与结构阶段诊断.md,exploratory_posthoc_threshold_not_met,All k had median ARI below 0.7; 19/20 fits did not meet exact assignment convergence within 50 rounds.

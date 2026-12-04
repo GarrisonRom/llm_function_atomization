@@ -1,0 +1,8 @@
+{
+  "protocol_id": "scale_program_only_v0_1",
+  "purpose": "On task contracts where the answer follows from executable input rules, compare a deterministic program without any model call against model and Skill predictions on the same eligible examples.",
+  "eligible_task_kinds": ["table_judge", "table_choice", "redact"],
+  "construction": "Read only the table, statements and constraints in the input, or the original text and requested replacement. Never use target labels or held-out reference answers to construct an output.",
+  "evaluation": "Score the program output against the same frozen reference contract. The program is evaluated only on eligible examples; do not extrapolate to other strata or open-ended language tasks.",
+  "limitations": "These are deliberately program-friendly synthetic contracts. Matching a checker does not establish semantic explanation quality or real-world reliability. Prior limited assistant access to test references is recorded in the parent protocol."
+}

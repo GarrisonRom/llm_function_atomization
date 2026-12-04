@@ -1,0 +1,23 @@
+{
+  "experiment_id": "a1_scm_expansion_v0_1",
+  "output_dir": "outputs/experiments/a1_scm_expansion_v0_1",
+  "parent_local_config": "configs/training/a1_scm_local_intervention_v0_1.json",
+  "parent_precision_config": "configs/training/a1_scm_local_intervention_v0_2.json",
+  "parent_selection": "outputs/experiments/a1_scm_local_intervention_v0_1/selection.json",
+  "parent_result": "outputs/experiments/a1_scm_local_intervention_v0_2/main/result.json",
+  "target_pairs_per_operation": 200,
+  "existing_pairs_per_operation": 64,
+  "generation_pairs_per_operation_in_addition": 4,
+  "selection_seed": 20261116,
+  "selection_policy": "Preserve the original 64 pairs per operation, then select 136 more per operation using hash-ranked, globally distinct connected source components and deterministic maximum bipartite matching.",
+  "limitations": [
+    "The extension sample and its 200-per-operation target were chosen after examining the existing candidate pools and preliminary micro results; the combined study is exploratory, not a preregistered confirmatory study.",
+    "All observations in this extension and the parent 64-per-operation study use one common pilot SFT checkpoint and a fresh single clipped SGD update, not 800 independent model training runs.",
+    "Independent known source components do not guarantee distinct underlying templates, unseen pretraining data, or the absence of semantic duplicates.",
+    "Most Produce, Judge and Choose records are synthetic English tables; Change is restricted code or multilingual exact replacements. Results cannot establish broad natural-task or multilingual generalization.",
+    "Development probes were previously available in the project, are not final blind tests, and must not be used as independent final confirmation.",
+    "Teacher-forced candidate margins and reference NLL are local proxy diagnostics rather than free-generation accuracy; generated examples and automatic assessments are illustrative.",
+    "Comparing A1, F1 and A1T changes multiple properties of the objective; total-gradient norm matching does not identify a unique causal mediation effect.",
+    "Case-level paired bootstrap intervals condition on one fixed checkpoint and one-to-one training/probe source pairing, and do not account for training seed variation or unknown source dependence."
+  ]
+}

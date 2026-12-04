@@ -1,0 +1,29 @@
+{
+  "run_id": "paper_pipeline_exploratory_20261123_v0_1",
+  "data_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/data_manifest",
+  "sft_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/sft",
+  "output_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/gradient_capture",
+  "model": "models/base/qwen3_1_7b",
+  "seed": 20261123,
+  "selection_seed": "paper-pipeline-capture-selection-20261123",
+  "operations": ["produce", "judge", "choose", "change"],
+  "samples_per_operation": {
+    "gradient_discovery": 600,
+    "gradient_development": 200,
+    "gradient_confirmation": 400
+  },
+  "batch_size": 8,
+  "trainable_parameter_count_expected": 57344,
+  "gradient_dtype": "float32",
+  "min_window_tokens": 5,
+  "max_window_tokens": 15,
+  "include_eos_in_training_and_gradient_file": true,
+  "include_eos_in_span": false,
+  "max_relative_batch_gradient_reconstruction_error": 0.01,
+  "gpu_max_memory_fraction": 0.45,
+  "gpu_min_free_gib": 15.5,
+  "disk_min_remaining_gib": 35,
+  "disk_extra_headroom_gib": 5,
+  "checkpoint_semantics": "each batch is a real ordinary SFT update branching from the same saved warm model and AdamW state; branches are independent, not one continuous training trajectory",
+  "gradient_semantics": "preclip single-target-token NLL gradient in the exact same teacher-forced training graph, before batch-token scaling and AdamW, on selected trainable LoRA coordinates"
+}

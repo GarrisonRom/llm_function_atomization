@@ -1,0 +1,12 @@
+{
+  "capture_directory": "outputs/experiments/research_reset_v0_1/overlapping_span_sft_scaled_v0_2",
+  "model_directory": "models/base/qwen3_1_7b",
+  "output_directory": "outputs/experiments/research_reset_v0_1/overlapping_span_analysis_scaled_v0_2",
+  "operations": ["produce", "judge", "choose", "change"],
+  "min_span_tokens": 5,
+  "max_span_tokens": 15,
+  "max_selected_overlap": 2,
+  "sketch_dimensions": 512,
+  "sketch_seed": 20261120,
+  "min_direction_norm": 1e-20
+}

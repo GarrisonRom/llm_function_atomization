@@ -1,0 +1,35 @@
+{
+  "repository": "https://github.com/Julia-LiuJ/NLFT",
+  "commit": "ef88576ac685c2ecd12f7471985340bc08180832",
+  "license": "Apache-2.0",
+  "files": {
+    "LICENSE": {
+      "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "README.md": {
+      "git_blob_sha1": "014ed552ba146db4ec50f4b377f3e2aad2346885",
+      "sha256": "90b7a68a34bae179b674a1fd63b8a231d18bcbbfc1dafe70568ffddac6d76cfa"
+    },
+    "finetune-correct.sh": {
+      "git_blob_sha1": "8422eeeb0d6e40331c1ba66dab0f547313f01f7c",
+      "sha256": "f872a2b74f34f841d5c00d5b710096a5dd984c0a9f71f5eab3b2f1d64cfa15bf"
+    },
+    "prompter.py": {
+      "git_blob_sha1": "33f8af8db06e563ea55762901984d85732a28d62",
+      "sha256": "db83616b86e430c6db8199e5a3210e820ebc2d9d2ded9f88c608e63c48d8fdc5"
+    },
+    "finetune_unlikelihood_dynamic_correct.py": {
+      "git_blob_sha1": "fca3648410fb5e67c3c70a3814f0c51bca7883fb",
+      "sha256": "693274b08c0d629ecb92233e52452527f2d639d0150742c2301ed7cd556eb8d5"
+    },
+    "modeling_llama_unlikelihood_dynamic_correct.py": {
+      "git_blob_sha1": "ee9c2c1bbe7695b570b7362b9bab5963947955fb",
+      "sha256": "be2103eaf7c56d78b9cab9b8e3cd8d46ed8f9142b7f374f623b3174dcd99ce74"
+    },
+    "templates/alpaca.json": {
+      "git_blob_sha1": "7f05139d6504975c44ef531e9f738f02faeaf3c6",
+      "sha256": "78bc7c0b10ade736a4b3516399996ac39475836a7b15f55c068edee28670b96a"
+    }
+  }
+}

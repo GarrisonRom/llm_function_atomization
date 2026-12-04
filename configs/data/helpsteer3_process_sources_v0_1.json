@@ -1,0 +1,22 @@
+{
+  "id": "helpsteer3_process",
+  "repo": "nvidia/HelpSteer3",
+  "revision": "f6d145777bcbde96137596340fab89793acd1031",
+  "source_url": "https://huggingface.co/datasets/nvidia/HelpSteer3",
+  "download_endpoint": "https://hf-mirror.com",
+  "declared_license": "CC BY 4.0, source dataset card",
+  "files": [
+    "README.md",
+    "preference/train.jsonl.gz",
+    "feedback/train.jsonl.gz",
+    "edit/train.jsonl.gz",
+    "edit_quality/train.jsonl.gz",
+    "principle/train.jsonl.gz"
+  ],
+  "notes": [
+    "Preference and feedback are human annotations according to the source card; edit responses were made by a separate pool of annotators. Individual annotations can be wrong or disagree.",
+    "Principles are converted from natural language feedback by DeepSeek V3 and carry a separate model-derived provenance.",
+    "Only upstream train files are downloaded. Source validation and project held-out material must remain isolated.",
+    "Dataset license and underlying source rights must be checked before publication. Download is not a claim of quality or a training authorization."
+  ]
+}

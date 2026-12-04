@@ -1,0 +1,17 @@
+{
+  "protocol_id": "strong_ai_feedback_qwen3_8b_v0_1",
+  "purpose": "Compare Qwen3-8B with the earlier Qwen3-1.7B judge and explore a stronger local feedback source for four operations. This is AI feedback and a post-hoc development experiment, not human feedback or RLHF.",
+  "judge": "Use Qwen/Qwen3-8B at revision b968826d9c46dd6066d109eabc6255188de91218. Greedy, thinking disabled, batch size 2, at most 96 new tokens, with the same task, source reference and verdict-plus-reason instruction as the 1.7B judge. Save all raw judgments and explanations. The 8B and 1.7B models share a family; stronger capability is not assumed or established in advance.",
+  "natural_diagnostic": "Judge each of the same 512 model-generated training responses per operation as the 1.7B primary-run judge. Compare both judges' errors against the same automatic reference, including error recall and precision. The natural-response samples are highly imbalanced, and their rules are not human judgments. Do not train from this diagnostic.",
+  "synthetic_data": "Judge the same 1024 source answers and 1024 synthetic rule-failing answers per operation used by balanced_synthetic_nlft_v0_1. This balanced pool is artificial and may exaggerate natural error detection.",
+  "judge_gate": {
+    "parse_rate_at_least": 0.9,
+    "agreement_with_rule_at_least": 0.7,
+    "rule_error_recall_at_least": 0.5,
+    "rule_error_precision_at_least": 0.7,
+    "description": "Unknown outputs count as disagreement and missed errors. Retain all judgments and skip reward-model fitting for any failed operation."
+  },
+  "reward_and_policy": "Only after the 8B judge gate passes, fit the same 1.7B frozen-feature linear reward head from 8B-labeled candidate/reference pairs. Require at least 10 held-out pairs, held-out preference accuracy at least 0.6, and held-out AI-error/rule agreement at least 0.7 before training the Qwen3-1.7B policy from the v0.2 SFT adapter. Compare the same-start continued SFT and rule reward on the unchanged validation cases. No KL penalty.",
+  "evaluation": "Keep this run separate from the weak-judge addendum and compare AI verdicts on identical input IDs. Evaluate trained policies on candidate validation only, never the existing project final test. Report raw evidence, tokens, runtime, gates and failures.",
+  "limitations": "Seeing the reference and easy synthetic negatives can create shortcuts. A gate does not establish explanation quality, reliability on natural errors, or agreement with human preferences. Judgments from two Qwen models are not independent human review. Single-seed and reused development data limit generalization; reserve fresh testing and human audit for later."
+}

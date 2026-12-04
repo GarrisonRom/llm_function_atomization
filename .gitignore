@@ -1,0 +1,58 @@
+# Python and development tools
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+.deps/
+venv/
+build/
+dist/
+*.egg-info/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local one-off transfer, inspection and connection materials
+/tmp/
+
+# Credentials and private configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local data, model weights and experiment outputs; keep the scaffold
+/data/**
+!/data/**/
+!/data/README.md
+!/data/**/.gitkeep
+/models/**
+!/models/**/
+!/models/README.md
+!/models/**/.gitkeep
+/outputs/**
+!/outputs/**/
+!/outputs/README.md
+!/outputs/**/.gitkeep
+
+# Common model weight formats, wherever they appear
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.gguf
+
+# Simulation runs and local simulation environments. Keep the source scripts
+# and design documents in simulations/, but do not commit generated runs.
+/simulations/**/run_*/
+/simulations/**/tmp/
+/simulations/**/.venv/
+/simulations/**/__pycache__/
+*.npy
+*.npz
+*.pkl

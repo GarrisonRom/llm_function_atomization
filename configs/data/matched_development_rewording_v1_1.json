@@ -1,0 +1,52 @@
+{
+  "version": "matched_development_rewording_v1_1",
+  "description": "New task-directive wording, retaining the original output contract. Development only; not a new task family.",
+  "rules": {
+    "reading_qa_exact_control": {
+      "en": {
+        "produce": ["Locate in the passage the words that answer the question and copy that span exactly.", "Return only the answer text."],
+        "judge": ["Determine whether the proposed string appears anywhere in the passage without any character changes.", "Return JSON string fields verdict and evidence. For an exact occurrence use verdict present and copy the quote as evidence; otherwise use verdict absent and evidence \"not present in passage\"."],
+        "choose": ["Inspect the passage and identify which candidate matches a passage substring character for character.", "Return JSON with string fields choice (candidate ID) and answer (the exact quote)."],
+        "change": ["Replace the draft with the correct answer copied character for character from the passage.", "Return only the corrected answer text."]
+      }
+    },
+    "source_multiple_choice": {
+      "en": {
+        "produce": ["Decide which candidate best answers the question and reproduce its full wording.", "Return only the text of the best option."],
+        "judge": ["Determine whether the suggested option is the question's best candidate, and identify the best one.", "Return JSON with string fields verdict (correct or incorrect) and answer_id (best candidate ID)."],
+        "choose": ["Among the given options, identify the candidate that best answers the question.", "Return JSON with string fields choice (best candidate ID) and answer (the option text)."],
+        "change": ["Revise the proposed choice to the most suitable answer from the listed candidates.", "Return JSON with string fields choice (corrected candidate ID) and answer (the option text)."]
+      },
+      "zh": {
+        "produce": ["先确定题目最合适的候选答案，再完整抄写该选项。", "只返回最佳选项的完整内容。"],
+        "judge": ["判断题目中建议的选项是否最佳，同时指出最佳选项编号。", "返回 JSON 字符串字段 verdict（正确填 correct，错误填 incorrect）和 answer_id（最佳选项编号）。"],
+        "choose": ["比较给出的候选项，确定最符合题意的一项。", "返回 JSON 字符串字段 choice（最佳选项编号）和 answer（选项全文）。"],
+        "change": ["把原先的草稿选项修正为候选项中最符合题意的一项。", "返回 JSON 字符串字段 choice（修正后的选项编号）和 answer（选项全文）。"]
+      }
+    },
+    "synthetic_constraint_table": {
+      "en": {
+        "produce": ["For every listed candidate, report its recorded fields without changing their order.", "Output each candidate on its own line as ID: field=value; field=value; field=value, with the fields in their listed order."],
+        "judge": ["Individually verify the proposed field claims against the table. Provide the verdict, cited value and reason for every claim.", "For each claim output one line as ID | conclusion: LABEL | evidence: CANDIDATE.FIELD=VALUE | reason: EXPLANATION."],
+        "choose": ["Check every constraint. If a candidate with missing data could qualify, or no candidate qualifies, abstain; otherwise select the eligible candidate with the lowest cost.", "For cost ties choose the lowest candidate ID. Return JSON string fields decision, reason, and assessments. Use reason insufficient_data, no_eligible_candidate, or lowest_cost_eligible_then_id. Format assessments as ID=status separated by semicolons in table order, with status eligible, ineligible, or unknown. Use ABSTAIN for no decision."],
+        "change": ["Substitute the marked field value with the table value, leaving every other draft character unchanged.", "Return only the corrected draft."]
+      }
+    },
+    "synthetic_python_repair": {
+      "en": {
+        "produce": ["Implement the specification and use the supplied examples to guide the function.", "Return only the complete function named solve."],
+        "judge": ["Evaluate the proposed function on every provided case with the restricted interpreter, then report whether all cases pass.", "Return JSON string fields verdict and evidence. For a failure set evidence to a JSON-encoded object containing args, expected and actual for the first failed case. If all pass, use the evidence text N/N supplied cases passed."],
+        "choose": ["Identify the candidate implementation that satisfies all supplied cases under the restricted Python verifier.", "Return JSON with string field choice containing the candidate ID."],
+        "change": ["Fix the given implementation so it follows the specification and supplied examples.", "Return only the complete corrected function named solve."]
+      }
+    },
+    "chinese_counterfactual_edit": {
+      "zh": {
+        "produce": ["定位材料中指定的字符串，按原字符顺序完整复制。", "Return only the exact target string. 只输出指定字符串。"],
+        "judge": ["逐字比较建议值与指定的替换值，判断两者是否相同。", "Return JSON string fields verdict (match or mismatch) and reference. 用 JSON 返回 verdict 和 reference。"],
+        "choose": ["找出与指定替换值在每个字符上均相同的候选项。", "Return JSON string fields choice (candidate ID) and replacement. 用 JSON 返回 choice 和 replacement。"],
+        "change": ["把原文中唯一的目标字符串按要求替换一次，确保其他所有字符原样保留。", "Return only the edited passage. 只输出修改后的全文。"]
+      }
+    }
+  }
+}

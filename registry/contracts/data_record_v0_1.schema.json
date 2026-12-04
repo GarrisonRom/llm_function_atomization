@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Functional operation dataset record v0.1 (draft)",
+  "description": "A draft task record with supervision, provenance and split metadata. Semantic and cross-record checks are defined separately.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "sample_id", "task_id", "operation", "auxiliary_operations", "domain", "language", "split", "input", "target", "verification", "provenance", "lineage", "construction", "quality"],
+  "properties": {
+    "schema_version": {"const": "0.1.0-draft"},
+    "sample_id": {"type": "string", "minLength": 1},
+    "task_id": {"type": "string", "minLength": 1},
+    "operation": {"enum": ["produce", "judge", "choose", "change"]},
+    "auxiliary_operations": {"type": "array", "uniqueItems": true, "items": {"enum": ["produce", "judge", "choose", "change"]}},
+    "domain": {"type": "string", "minLength": 1},
+    "language": {"type": "string", "minLength": 2},
+    "split": {"enum": ["unassigned", "train", "validation", "test"]},
+    "input": {"$ref": "#/$defs/task_input"},
+    "target": {"type": "object"},
+    "verification": {"$ref": "#/$defs/verification"},
+    "provenance": {"$ref": "#/$defs/provenance"},
+    "lineage": {"$ref": "#/$defs/lineage"},
+    "construction": {"$ref": "#/$defs/construction"},
+    "quality": {"$ref": "#/$defs/quality"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"split": {"enum": ["train", "validation", "test"]}}, "required": ["split"]},
+      "then": {"properties": {"lineage": {"properties": {"group_id": {"type": "string", "minLength": 1}}}}}
+    },
+    {
+      "if": {"properties": {"operation": {"const": "produce"}}, "required": ["operation"]},
+      "then": {"properties": {"target": {"$ref": "#/$defs/produce_target"}}}
+    },
+    {
+      "if": {"properties": {"operation": {"const": "judge"}}, "required": ["operation"]},
+      "then": {"properties": {"input": {"required": ["subject", "references"]}, "target": {"$ref": "#/$defs/judge_target"}}}
+    },
+    {
+      "if": {"properties": {"operation": {"const": "choose"}}, "required": ["operation"]},
+      "then": {"properties": {"input": {"required": ["candidates"]}, "target": {"$ref": "#/$defs/choose_target"}}}
+    },
+    {
+      "if": {"properties": {"operation": {"const": "change"}}, "required": ["operation"]},
+      "then": {"properties": {"input": {"required": ["current_object", "constraints"]}, "target": {"$ref": "#/$defs/change_target"}}}
+    }
+  ],
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "source_key"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "text": {"type": "string"},
+        "source_key": {"type": "string", "minLength": 1}
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text"],
+      "properties": {"id": {"type": "string", "minLength": 1}, "text": {"type": "string"}}
+    },
+    "constraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "value"],
+      "properties": {"kind": {"enum": ["preserve", "scope", "format", "other"]}, "value": {"type": "string"}}
+    },
+    "current_object": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "content"],
+      "properties": {
+        "kind": {"enum": ["text", "code", "other"]},
+        "content": {"type": "string"},
+        "filename": {"type": "string"}
+      }
+    },
+    "task_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instruction"],
+      "properties": {
+        "instruction": {"type": "string", "minLength": 1},
+        "source_text": {"type": "string"},
+        "subject": {"type": "string"},
+        "references": {"type": "array", "items": {"$ref": "#/$defs/reference"}},
+        "candidates": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/candidate"}},
+        "current_object": {"$ref": "#/$defs/current_object"},
+        "constraints": {"type": "array", "items": {"$ref": "#/$defs/constraint"}}
+      }
+    },
+    "produce_target": {
+      "type": "object", "additionalProperties": false, "required": ["output_text"],
+      "properties": {"output_text": {"type": "string"}}
+    },
+    "judge_target": {
+      "type": "object", "additionalProperties": false, "required": ["label_scheme", "label", "evidence_ids"],
+      "properties": {
+        "label_scheme": {"type": "string", "minLength": 1},
+        "label": {"type": "string", "minLength": 1},
+        "evidence_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "evidence_annotation_status": {"enum": ["source_annotated", "human_annotated", "heuristic", "not_annotated", "illustration"]},
+        "explanation": {"type": "string"}
+      },
+      "allOf": [{
+        "if": {"properties": {"evidence_annotation_status": {"const": "not_annotated"}}, "required": ["evidence_annotation_status"]},
+        "then": {"properties": {"evidence_ids": {"maxItems": 0}}}
+      }]
+    },
+    "choose_target": {
+      "type": "object", "additionalProperties": false, "required": ["action", "candidate_ids"],
+      "properties": {
+        "action": {"enum": ["select", "rank", "abstain"]},
+        "candidate_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      },
+      "allOf": [{
+        "if": {"properties": {"action": {"const": "abstain"}}, "required": ["action"]},
+        "then": {"properties": {"candidate_ids": {"maxItems": 0}}},
+        "else": {"properties": {"candidate_ids": {"minItems": 1}}}
+      }]
+    },
+    "change_target": {
+      "type": "object", "additionalProperties": false, "required": ["format", "value", "edit_status"],
+      "properties": {
+        "format": {"enum": ["full_text", "unified_diff"]},
+        "value": {"type": "string"},
+        "edit_status": {"enum": ["changed", "no_change"]}
+      }
+    },
+    "verification": {
+      "type": "object", "additionalProperties": false, "required": ["method", "version", "parameters"],
+      "properties": {"method": {"type": "string"}, "version": {"type": "string"}, "parameters": {"type": "object"}}
+    },
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_key", "dataset_id", "revision", "record_id", "source_split", "license_declared", "rights_review"],
+      "properties": {
+        "source_key": {"type": "string", "minLength": 1},
+        "dataset_id": {"type": "string", "minLength": 1},
+        "revision": {"type": "string", "minLength": 1},
+        "record_id": {"type": "string", "minLength": 1},
+        "source_split": {"type": "string", "minLength": 1},
+        "license_declared": {"type": "string", "minLength": 1},
+        "rights_review": {"enum": ["not_reviewed", "reviewed", "restricted", "rejected"]},
+        "source_url": {"type": ["string", "null"]}
+      }
+    },
+    "provenance": {
+      "type": "object", "additionalProperties": false, "required": ["sources"],
+      "properties": {"sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/source"}}}
+    },
+    "lineage": {
+      "type": "object", "additionalProperties": false, "required": ["group_id", "parent_sample_ids"],
+      "properties": {
+        "group_id": {"type": ["string", "null"], "minLength": 1},
+        "parent_sample_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      }
+    },
+    "construction": {
+      "type": "object", "additionalProperties": false, "required": ["method", "transform_id", "transform_version"],
+      "properties": {
+        "method": {"enum": ["original", "manual", "rule", "model", "illustration"]},
+        "transform_id": {"type": ["string", "null"]},
+        "transform_version": {"type": ["string", "null"]}
+      }
+    },
+    "quality": {
+      "type": "object", "additionalProperties": false, "required": ["label_origin", "review_status"],
+      "properties": {
+        "label_origin": {"enum": ["source", "rule", "model", "human", "illustration"]},
+        "review_status": {"enum": ["not_reviewed", "reviewed", "rejected"]},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

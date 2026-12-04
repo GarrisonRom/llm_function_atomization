@@ -1,0 +1,20 @@
+{
+  "run_id": "paper_pipeline_blind_review_v2_pilot_20261123",
+  "review_model": "models/base/qwen3_8b_judge",
+  "generation_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/task_development_generation",
+  "data_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/data_manifest",
+  "output_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/ai_review_v2_paired_calibration_v0_1",
+  "operations": ["produce", "judge", "choose", "change"],
+  "modes": ["raw_base", "shared", "expert", "shared_skill", "expert_skill"],
+  "materials_per_operation": 8,
+  "selection_seed": "v2-blind-calibration-20261123",
+  "shuffle_seed": "v2-blind-order-20261123",
+  "unicode_characters_per_segment": 240,
+  "criterion_groups": [["completion", "format"], ["conclusion", "evidence"], ["reasoning", "preservation"]],
+  "max_input_tokens": 4096,
+  "output_token_caps": [384, 768],
+  "gpu_max_memory_fraction": 0.40,
+  "gpu_min_free_gib": 12,
+  "disk_min_remaining_gib": 35,
+  "note": "Development calibration only. The weak source reference is excluded. Segment-ID checks establish origin, not semantic support or evaluator correctness."
+}

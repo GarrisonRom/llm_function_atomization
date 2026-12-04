@@ -1,0 +1,51 @@
+{
+  "experiment_id": "lora_location_pilot_v0_1",
+  "scope": "exploratory candidate validation only; no final test",
+  "model": "models/base/qwen3_1_7b",
+  "dataset_manifest": "outputs/experiments/scale_four_operations_v0_1/data/manifest.json",
+  "seed": 20261117,
+  "sampling_salt": "location-pilot-v1",
+  "examples_per_operation": 1024,
+  "train_epochs": 2,
+  "micro_batch_size": 4,
+  "gradient_accumulation_steps": 2,
+  "learning_rate": 0.0002,
+  "weight_decay": 0.01,
+  "max_grad_norm": 1.0,
+  "lora_dropout": 0.05,
+  "max_prompt_tokens": 768,
+  "max_target_tokens": 255,
+  "max_total_tokens": 1024,
+  "eval_batch_size": 8,
+  "eval_max_new_tokens": 256,
+  "train_strata_quotas": {
+    "produce/squad": 256,
+    "produce/math": 512,
+    "judge/table": 512,
+    "judge/anli": 480,
+    "judge/scifact": 32,
+    "choose/table": 512,
+    "choose/arc": 171,
+    "choose/mmlu": 171,
+    "choose/halueval": 170,
+    "change/python": 512,
+    "change/redact/en": 128
+  },
+  "distributed_strata_quotas": {
+    "produce/tydi/": 256,
+    "change/redact/non_english": 384
+  },
+  "conditions": {
+    "qv_r8": {"target_modules": ["q_proj", "v_proj"], "rank": 8, "alpha": 16},
+    "qkvo_r4": {"target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"], "rank": 4, "alpha": 8},
+    "qkvo_r8": {"target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"], "rank": 8, "alpha": 16},
+    "attention_mlp_r8": {"target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"], "rank": 8, "alpha": 16}
+  },
+  "limitations": [
+    "One exploratory seed, no independent confirmation.",
+    "Candidate training labels and references are not independently human reviewed.",
+    "The four conditions share data, order, SFT and nominal settings; optimizer randomness is not identical across different parameter shapes.",
+    "Q+V r8 vs QKVO r4 changes coverage and rank jointly; same-rank comparisons also change parameter count.",
+    "The four operations cover narrow proxies and the final test is not opened."
+  ]
+}

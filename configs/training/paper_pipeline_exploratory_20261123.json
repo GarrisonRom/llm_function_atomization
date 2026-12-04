@@ -1,0 +1,47 @@
+{
+  "run_id": "paper_pipeline_exploratory_20261123_v0_1",
+  "status": "exploratory_candidate_data_not_final_paper_test",
+  "model": "models/base/qwen3_1_7b",
+  "output": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1",
+  "seed": "paper-pipeline-20261123-v1",
+  "sources": {
+    "helpsteer": "data/processed/gradient_process_candidates/v0.4_helpsteer_sft_views_review/candidate_train.jsonl.gz",
+    "natural_decision": "data/processed/gradient_process_candidates/v0.7_natural_decision_review/candidate_train.jsonl.gz",
+    "master": "data/processed/functional_atoms/candidate_task_scope_views_20261122_v0_3/train_remaining_candidates.jsonl",
+    "hold_index": "outputs/data_audits/random_semantic_review_gate_20261122_v0_14"
+  },
+  "source_caps": {
+    "helpsteer:produce": 9000,
+    "helpsteer:judge": 9000,
+    "helpsteer:choose": 9000,
+    "helpsteer:change": 9000,
+    "natural_decision:choose": 1500,
+    "master:coedit": 7500,
+    "master:cnn_dailymail_1_0_subset_v0_7": 6000,
+    "master:dolly_15k": 1500,
+    "master:anli_itemized": 6000,
+    "master:scifact_itemized": 500
+  },
+  "split_upper_bounds_exclusive": {
+    "expert_train": 45,
+    "gradient_discovery": 65,
+    "gradient_development": 73,
+    "gradient_confirmation": 85,
+    "task_development": 92,
+    "candidate_task_test": 100
+  },
+  "max_total_tokens_including_eos": 1536,
+  "min_answer_tokens_excluding_eos": 5,
+  "max_answer_tokens_excluding_eos": 384,
+  "known_hold_column": "known_hold_combined_v16",
+  "require_no_math_cue": true,
+  "limitations": [
+    "Candidates and source references have not all been semantically validated; known-hold exclusions are not quality approval.",
+    "Source license statements and constituent rights remain unverified; licensed noncommercial research data is included.",
+    "Keyword-routed decision tasks can include general comparison without an actual decision; source-generated responses may be wrong.",
+    "Itemized ANLI labels and source annotator reasons may disagree; no rationale is independently verified.",
+    "Materials are grouped only by available keys and exact canonical input; cross-dataset paraphrase and translations can remain.",
+    "Grouping within the sampled candidates cannot rule out a missing bridge through unsampled records.",
+    "The candidate test is not a frozen, independently reviewed final paper test and may overlap earlier development use."
+  ]
+}

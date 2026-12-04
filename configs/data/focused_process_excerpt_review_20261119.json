@@ -1,0 +1,55 @@
+{
+  "status": "assistant_excerpt_review_not_an_adjudicated_dataset",
+  "review_scope": "An assistant read up to 1600 characters of a prompt and up to 1100 characters of only the first original completion. Other completions, full prompts and source rights were not reviewed. Decisions below are review leads, not final labels or accepted references.",
+  "reviewed_utc_date": "2026-11-19",
+  "source": "data/processed/gradient_process_candidates/v0.10_focused_process_review/review_queue.jsonl",
+  "review_entries": [
+    {
+      "sample_id": "ultrafeedback:evol_instruct.jsonl:7642",
+      "assessment": "false_positive_for_decision_route_in_excerpt",
+      "evidence": "The request asks how to implement an R Shiny interface; selectInput and its options refer to UI elements, not selection between plans.",
+      "reference_status": "first completion not checked for code correctness"
+    },
+    {
+      "sample_id": "ultrafeedback:ultrachat.jsonl:6308",
+      "assessment": "false_positive_for_decision_route_in_excerpt",
+      "evidence": "The request asks for a brochure link; descriptions of product choices in the background triggered the route.",
+      "reference_status": "no preferred completion selected"
+    },
+    {
+      "sample_id": "ultrafeedback:evol_instruct.jsonl:676",
+      "assessment": "task_or_evidence_not_sufficiently_specified_in_excerpt",
+      "evidence": "The prompt requests a modified task and a classification of the Rook, but the excerpt does not provide a usable account of what the item is. The first completion makes historical claims without supplied evidence.",
+      "reference_status": "first completion not accepted"
+    },
+    {
+      "sample_id": "ultrafeedback:evol_instruct.jsonl:3990",
+      "assessment": "planning_or_generation_more_prominent_than_decision_in_excerpt",
+      "evidence": "The request asks for ideas for an anniversary plan; the first completion sketches several plans rather than applying explicit priorities to eliminate or select one.",
+      "reference_status": "no preferred completion selected"
+    },
+    {
+      "sample_id": "ultrafeedback:evol_instruct.jsonl:3553",
+      "assessment": "possible_judgment_but_missing_support_in_first_completion",
+      "evidence": "The user asks for a claim to be supported by three scientific sources; none is supplied in the prompt excerpt and the first completion excerpt does not provide three citations.",
+      "reference_status": "first completion not accepted; other completions not checked"
+    },
+    {
+      "sample_id": "ultrafeedback:evol_instruct.jsonl:1926",
+      "assessment": "possible_judgment_with_missing_material_requires_full_review",
+      "evidence": "The request asks to judge a script but supplies a story concept in the excerpt. The first completion acknowledges that the actual script is missing, then discusses the concept.",
+      "reference_status": "not accepted; inspect entire source and all candidate completions before use"
+    },
+    {
+      "sample_id": "ultrafeedback:evol_instruct.jsonl:6227",
+      "assessment": "comparison_candidate_not_yet_a_constrained_final_choice",
+      "evidence": "The request compares three business models and asks for risks and mitigations; no case-specific selection priority is visible in the excerpt. The first completion has general claims that require evidence checking.",
+      "reference_status": "not accepted; comparison may be useful after review"
+    }
+  ],
+  "limitations": [
+    "The reviewed excerpts were a small convenience subset of a stratified queue, not a representative random sample or a measured dataset error rate.",
+    "Each observation refers only to the excerpt and first completion; full-context review can change the assessment.",
+    "No excerpt review modifies the original record, assigns a training split, selects a reference, or provides privacy clearance."
+  ]
+}

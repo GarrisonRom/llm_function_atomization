@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "created_date": "2026-11-14",
+  "models": [
+    {
+      "id": "qwen3_0_6b",
+      "repo": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "stage": "pretraining plus post-training",
+      "license": "Apache-2.0",
+      "purpose": "Small post-trained comparison at 0.6B"
+    },
+    {
+      "id": "qwen3_1_7b",
+      "repo": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "stage": "pretraining plus post-training",
+      "license": "Apache-2.0",
+      "purpose": "Primary shared starting model"
+    },
+    {
+      "id": "qwen3_1_7b_base",
+      "repo": "Qwen/Qwen3-1.7B-Base",
+      "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+      "stage": "pretrained base",
+      "license": "Apache-2.0",
+      "purpose": "Same-size pretrained comparison to study the role of post-training"
+    }
+  ]
+}

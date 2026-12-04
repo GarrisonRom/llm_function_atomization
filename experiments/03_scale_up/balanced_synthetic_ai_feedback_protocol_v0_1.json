@@ -1,0 +1,15 @@
+{
+  "protocol_id": "balanced_synthetic_ai_feedback_addendum_v0_1",
+  "purpose": "Investigate whether a balanced reference/synthetic-negative candidate pool provides usable AI feedback when near-perfect SFT-generated candidates produced too few negative judgments. This is a separate post-hoc development experiment.",
+  "data": "For each operation use the 1024 training cases and 2048 response records in balanced_synthetic_nlft_v0_1. Each case contains one source/reference answer and one automatically rejected synthetic answer. The local Qwen3-1.7B judge sees the task, candidate and reference and returns a verdict with a brief reason. Save every raw judgment. No validation or test references are shown to the judge.",
+  "judge_gate": {
+    "parse_rate_at_least": 0.9,
+    "agreement_with_rule_at_least": 0.7,
+    "rule_error_recall_at_least": 0.5,
+    "rule_error_precision_at_least": 0.7,
+    "description": "Unknown outputs count as incorrect for agreement and as missed rule errors for recall. These thresholds are diagnostic proxies, not proof of semantic correctness or human agreement. If a gate fails, retain judgments and skip reward-model fitting and AI-RL for that operation."
+  },
+  "reward_and_policy": "For operations passing the judge gate, fit a reward head using source references versus AI-declared incorrect candidates and retain all pairs. Run AI-feedback REINFORCE only if the separately predeclared reward gate is met: at least 10 held-out pairs, held-out preference accuracy at least 0.6, and held-out AI-error/rule agreement at least 0.7. Start from the v0.2 full-data specialist SFT adapter; use the same 1024 training inputs and starting adapter as v0.2 continued SFT. This is AI feedback, not human feedback.",
+  "evaluation": "Evaluate any completed AI-RL adapter only on the unchanged v0.2 candidate-validation IDs and scorer, and compare with the v0.2 same-start continued SFT and rule-reward RL where available. Report judge accuracy, error recall/precision, reward gate, number of distinct prompt groups and reward variation, all token and time costs, and failures. Do not use the existing final test for this post-hoc addendum.",
+  "limitations": "The small judge sees source answers and may copy or hallucinate. Synthetic negatives are generally easier than natural model errors, and both rule checks and source labels can be wrong. Passing diagnostic gates does not prove reliability of explanations or establish human preference. No KL penalty is used, allowing reward exploitation. Only one seed is planned. A fresh test and independent human review are needed before final claims."
+}

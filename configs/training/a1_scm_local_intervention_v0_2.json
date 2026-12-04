@@ -1,0 +1,22 @@
+{
+  "experiment_id": "a1_scm_local_intervention_v0_2",
+  "output_dir": "outputs/experiments/a1_scm_local_intervention_v0_2",
+  "parent_config": "configs/training/a1_scm_local_intervention_v0_1.json",
+  "parent_config_sha256": "5e2b3bdebb89b44125594f4930efabd27b19b1263e710aab4b78ee088a3b9598",
+  "selection_path": "outputs/experiments/a1_scm_local_intervention_v0_1/selection.json",
+  "branches": ["F0", "A1", "F1", "A1T", "F1N", "A1TN"],
+  "precision": "float32",
+  "minimum_norm_for_matching": 1e-12,
+  "micro_generation_pairs_per_operation": 0,
+  "normalization": "F1N and A1TN rescale the full branch gradient to the F0 full gradient norm before the same clipping. This matches total update magnitude, not auxiliary gradient magnitude.",
+  "limitations": [
+    "One fixed SFT checkpoint and fresh one-step clipped SGD, not a continuation of pilot AdamW training or a full-training result.",
+    "FP32 evaluates the stored checkpoint and computes new gradients in float32, unlike the original pilot's BF16 training; stored BF16 weight precision cannot be recovered.",
+    "Norm matching compares the direction of the full combined update at the SFT update magnitude; it does not isolate a unique causal mediator or match the auxiliary term alone.",
+    "The FP32 rerun and norm-matched branches were chosen after observing part of the BF16 micro run and one precision probe; they are exploratory, not a preregistered confirmation.",
+    "The known-source-disjoint development probes are reused exploratory data, not final blind tests; known keys do not rule out semantic overlap.",
+    "Teacher-forced candidate margins and reference NLL are not free-generation accuracy; few generated examples and automated assessments are illustrative, not an independently verified evaluation.",
+    "The selected data mostly contain narrow synthetic English templates or restricted code and exact replacements; results cannot establish broad or multilingual generalization.",
+    "Case bootstrap conditional on this checkpoint and pairing does not measure training-seed, model, or unknown template variation."
+  ]
+}

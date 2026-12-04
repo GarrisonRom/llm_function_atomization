@@ -1,0 +1,15 @@
+{
+  "run_id": "blind_regrade_calibration_20261125_v2",
+  "source_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/blind_regrade_calibration_20261125_v1",
+  "output_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/blind_regrade_calibration_20261125_v2",
+  "review_model": "models/base/qwen3_8b_judge",
+  "blind_order_seed": "regrade-v2-blinded-order-20261125",
+  "criteria": ["completion", "format", "conclusion", "evidence", "reasoning", "preservation"],
+  "max_input_tokens": 4096,
+  "max_new_tokens": 384,
+  "max_attempts": 2,
+  "gpu_max_memory_fraction": 0.30,
+  "gpu_min_free_gib": 9,
+  "disk_min_remaining_gib": 35,
+  "note": "Development calibration only on the same 64 previously inspected tasks and 320 paired answers. One-criterion prompts, schema retry and exact adjacent-segment quote matching are being explored; scoring judgments and task drafts require AI semantic audit. Not an independent test, not a method-ranking result."
+}

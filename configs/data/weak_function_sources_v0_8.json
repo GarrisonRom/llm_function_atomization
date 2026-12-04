@@ -1,0 +1,44 @@
+{
+  "datasets": [
+    {
+      "id": "ragtruth_de_translated",
+      "repo": "KRLabsOrg/ragtruth-de-translated",
+      "revision": "63267a9381204f55a422bcbe793e1344368bd122",
+      "license": "MIT (repository metadata; source and translation rights require review)",
+      "note": "RAGTruth responses and span labels machine-translated into German using Gemma 3 27B according to the data card. Verify translated spans and original dataset terms. Source test is held out; do not mix with English translations without group-level isolation.",
+      "patterns": ["README.md", "data/*.parquet"]
+    },
+    {
+      "id": "absinth_german_faithfulness",
+      "repo": "mtc/absinth_german_faithfulness_detection_dataset",
+      "revision": "7bdfc406b96a21bfa689d4c8b602f710755ffe2b",
+      "license": "Apache-2.0 (data card and repository LICENSE)",
+      "note": "Human-annotated German summary sentences. Original articles are NOT in this dataset and need separate licensed access. Card warns that some source article IDs cross train/validation/test; group or exclude those before any use.",
+      "patterns": ["README.md", "LICENSE.txt", "data/*.parquet"]
+    },
+    {
+      "id": "halueval_mirror",
+      "repo": "pminervini/HaluEval",
+      "revision": "12a856119f03975a94509091e8cada3e6be6ead7",
+      "license": "Apache-2.0 (mirror card metadata; upstream and constituent rights require review)",
+      "note": "Model-generated positive/negative dialogue, QA and summary responses. Source is a mirror and labels are not independently verified. Some source passages may overlap existing project evaluation; do not mix before source/translation/near-duplicate audit.",
+      "patterns": ["README.md", "NOTES.md", "dialogue/data-*.parquet", "qa/data-*.parquet", "summarization/data-*.parquet"]
+    },
+    {
+      "id": "vitaminc_eval_subset",
+      "repo": "tals/vitaminc",
+      "revision": "be6febb761b0b2807687e61e0b5282e459df2fa0",
+      "license": "CC BY-SA 3.0 (data card)",
+      "note": "Only original dev/test are requested in this separately named subset. Contrastive claims and Wikipedia revision evidence, including synthetic edits; preserve original grouping and all source/ShareAlike conditions. Keep test held out.",
+      "patterns": ["README.md", "LICENSE", "README.txt", "dev.jsonl", "test.jsonl"]
+    },
+    {
+      "id": "vitaminc_train_subset",
+      "repo": "tals/vitaminc",
+      "revision": "be6febb761b0b2807687e61e0b5282e459df2fa0",
+      "license": "CC BY-SA 3.0 (data card)",
+      "note": "Original train only, separately downloaded from dev/test. Contrastive Wikipedia revisions and some synthetic edits; verify evidence, revision grouping, rights and overlap against the project's frozen tests before inclusion.",
+      "patterns": ["README.md", "LICENSE", "README.txt", "train.jsonl"]
+    }
+  ]
+}

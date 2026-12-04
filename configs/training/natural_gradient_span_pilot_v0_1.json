@@ -1,0 +1,29 @@
+{
+  "experiment_id": "natural_gradient_span_pilot_v0_1",
+  "source_capture": "outputs/experiments/research_reset_v0_1/natural_sft_online_gradients_pilot_v0_1",
+  "output_directory": "outputs/experiments/research_reset_v0_1/natural_gradient_span_pilot_v0_1",
+  "model_tokenizer": "models/base/qwen3_1_7b",
+  "boundary_layers": [0, 13],
+  "heldout_parameter_layers": [9, 24],
+  "relative_norm_floor": 0.00001,
+  "absolute_norm_floor": 1e-12,
+  "boundary_penalty": 1.0,
+  "minimum_reliable_tokens_per_segment": 2,
+  "random_control_repeats": 32,
+  "permutation_control_repeats": 8,
+  "random_seed": "natural-gradient-span-pilot-20261119-v1",
+  "gpu_max_memory_fraction": 0.2,
+  "gpu_min_free_gib": 5.0,
+  "disk_min_remaining_gib": 35,
+  "exclude_terminal_eos": true,
+  "notes": [
+    "This is a tiny chain-validation pilot, not a statistical validation or a learned feature extractor.",
+    "Only gradients of original source references during actual SFT enter segmentation; no operation, token text or semantic role is supplied to segmentation.",
+    "Boundary penalty 1.0 was previously selected on a different exploration dataset and is reused without tuning on this pilot.",
+    "Random controls permute the proposed segment lengths; they preserve length multiset, not the exact boundaries.",
+    "The held-out layers belong to the same model and are coordinate holdouts, not independent data or an independent model.",
+    "Low-norm token gaps make the precise boundary uncertain; displayed boundaries are provisional midpoints.",
+    "Within-step cross-sample comparisons use the same model parameter state but have different inputs, functions, formats, lengths and dropout draws.",
+    "The method only reads four recorded LoRA layers, not full model parameter gradients; observations are not evidence of thinking steps."
+  ]
+}

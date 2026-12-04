@@ -1,0 +1,11 @@
+{
+  "dataset_id": "functional_atoms",
+  "version": "v0.9",
+  "parent": "data/processed/functional_atoms/v0.8",
+  "seed": "functional-atoms-response-pairs-2026-11-15",
+  "source": "halueval_mirror",
+  "configs": ["qa", "dialogue"],
+  "split_percentages": {"candidate_train": 80, "candidate_validation": 10, "final_test": 10},
+  "groups": ["normalized_knowledge", "normalized_question_or_dialogue"],
+  "policy": "Group by knowledge and request before deriving source-designated response labels and pairs. Quarantine known overlap with inherited holdouts; summary config is excluded because it overlaps CNN test. Source labels are unreviewed, not independently verified correctness or explanations."
+}

@@ -1,0 +1,18 @@
+{
+  "dataset_id": "function_gradient_matched",
+  "version": "v1.0",
+  "seed": "function-gradient-matched-v1.0-2026-11-18",
+  "output_directory": "data/processed/function_gradient_matched/v1.0",
+  "inputs": [
+    {"version": "v0.9.1", "split": "candidate_train", "path": "data/processed/functional_atoms/v0.9.1/master/candidate_train.jsonl", "sha256": "f87e66af73f480ca57a3245aa0fe37a9a2c867aaa51026a24dcd523abc1e147e", "expected_rows": 1148059},
+    {"version": "v0.9.1", "split": "candidate_validation", "path": "data/processed/functional_atoms/v0.9.1/master/candidate_validation.jsonl", "sha256": "3ff0325f606b70119324e8c86559ed5eb1c7ff7e283a5cc01a24bc470d9b22a3", "expected_rows": 134920},
+    {"version": "v0.10.1", "split": "candidate_train", "path": "data/processed/functional_atoms/v0.10.1/master/candidate_train.jsonl", "sha256": "e899e00857468195266046d6bcc433fdd16a1630bf04743b313070b07d4b19e6", "expected_rows": 54793},
+    {"version": "v0.10.1", "split": "candidate_validation", "path": "data/processed/functional_atoms/v0.10.1/master/candidate_validation.jsonl", "sha256": "d462c6d00589169723466b1fc1f5232de2d8133b106cd4e69400ef8875b9bad8", "expected_rows": 4283}
+  ],
+  "parent_final_test_requests": "data/processed/functional_atoms/v0.10.2/final_test/requests.jsonl",
+  "parent_final_test_references": "data/processed/functional_atoms/v0.10.2/final_test/references.jsonl",
+  "required_operations": ["produce", "judge", "choose", "change"],
+  "batch_rows": 2048,
+  "minimum_free_bytes": 10737418240,
+  "sample_cap": null
+}

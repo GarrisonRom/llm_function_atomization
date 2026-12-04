@@ -1,0 +1,17 @@
+{
+  "run_id": "paper_pipeline_exploratory_20261123_v0_1",
+  "sft_config": "configs/training/paper_pipeline_sft_20261123.json",
+  "data_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/data_manifest",
+  "sft_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/sft",
+  "capture_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/gradient_capture/capture_fp32_v0_2",
+  "direction_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/span_directions_v0_1",
+  "output_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/fp32_direction_intervention_v0_1",
+  "operations": ["produce", "judge", "choose", "change"],
+  "conditions": ["ordinary", "joint", "structure_only", "matched_random", "other_function"],
+  "other_function_map": {"produce": "judge", "judge": "choose", "choose": "change", "change": "produce"},
+  "eta": 0.1,
+  "gpu_max_memory_fraction": 0.45,
+  "gpu_min_free_gib": 13,
+  "disk_min_remaining_gib": 35,
+  "note": "All arms use float32 base computations from the same bf16-warmed LoRA and AdamW state; this is an exploratory single-seed matched experiment."
+}

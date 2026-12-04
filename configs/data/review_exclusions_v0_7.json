@@ -1,0 +1,39 @@
+{
+  "schema_version": "sample_review_decisions_v1",
+  "review_type": "assistant_manual_inspection_not_human_validation",
+  "review_date": "2026-11-14",
+  "source": "hash-sampled v0.6 audit records",
+  "policy": "Exclude these sample IDs from v0.7 train, validation and derived test. These observations do not prove source-wide error rates or replace independent review.",
+  "decisions": [
+    {
+      "sample_id": "coedit:train.jsonl:19467",
+      "decision": "exclude",
+      "issue": "A grammar correction introduces a duplicate 'however' into a sentence that already contains it.",
+      "evidence": "Input: 'To our surprise, however, four pizzas were served!'; reference: 'However, to our surprise, however, four pizzas were served!'"
+    },
+    {
+      "sample_id": "coedit:train.jsonl:68020",
+      "decision": "exclude",
+      "issue": "A clarity edit replaces the stated goal of preserving comprehensibility and fulfilling requests with a claim of guaranteed convergence, changing meaning.",
+      "evidence": "Input describes comprehensibility and user requests; reference adds 'theoretically guarantee their convergence to a local maximizer'."
+    },
+    {
+      "sample_id": "coedit:train.jsonl:25114",
+      "decision": "exclude",
+      "issue": "A neutralization retains the loaded 'more controversially' wording and changes 're-conversion' to 'conversion'.",
+      "evidence": "The reference retains 'more controversially' and removes the 're-' prefix."
+    },
+    {
+      "sample_id": "coedit:train.jsonl:39822",
+      "decision": "exclude",
+      "issue": "The simplification appears to extend a superlative about holding the Prince of Wales title to being heir to the throne, which the input does not establish.",
+      "evidence": "Input limits 'for longer than any of his predecessors' to the held title; the reference applies 'for longer' to both roles."
+    },
+    {
+      "sample_id": "dolly_15k:databricks-dolly-15k.jsonl:6673",
+      "decision": "exclude",
+      "issue": "The reference introduces people and a related programme not present in the supplied material, so it is unsuitable as a grounded summarization example.",
+      "evidence": "Material mentions the show, channel, broadcast dates and US inspiration; reference additionally describes a spin-off and named presenters."
+    }
+  ]
+}

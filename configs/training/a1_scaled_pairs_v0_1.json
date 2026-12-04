@@ -1,0 +1,26 @@
+{
+  "experiment_id": "a1_scaled_pairs_v0_1",
+  "source_experiment": "outputs/experiments/scale_four_operations_v0_2/data",
+  "natural_development": "outputs/experiments/scale_four_operations_v0_1/data",
+  "dataset_manifest": "data/processed/functional_atoms/v0.10.2/manifest.json",
+  "validation_component": "data/processed/functional_atoms/v0.10.1/master/candidate_validation.jsonl",
+  "base_model": "models/base/qwen3_1_7b",
+  "output_dir": "outputs/experiments/a1_scaled_pairs_v0_1",
+  "seed": 20261116,
+  "operations": ["produce", "judge", "choose", "change"],
+  "train_pairs_per_operation": 512,
+  "validation_pairs_target_per_operation": 256,
+  "validation_pairs_minimum_per_operation": 200,
+  "change_train_code_pairs": 256,
+  "change_validation_code_pairs": 64,
+  "max_prompt_tokens": 768,
+  "max_answer_tokens_including_eos": 255,
+  "max_total_tokens": 1024,
+  "limitations": [
+    "Pairs are program-derived and are not independently human reviewed.",
+    "Produce, Judge and Choose are synthetic table templates; Change is restricted affine Python and exact marker replacement, including natural-text sources.",
+    "Data volume does not establish template diversity or natural-task generalization.",
+    "Test sample/group identifiers are used only to prevent known group overlap; test answers are not used for model selection.",
+    "Known group IDs do not detect unknown semantic duplicates, translations or base-model pretraining contamination."
+  ]
+}

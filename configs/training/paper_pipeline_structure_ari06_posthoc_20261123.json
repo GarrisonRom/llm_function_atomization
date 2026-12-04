@@ -1,0 +1,13 @@
+{
+  "run_id": "paper_pipeline_ari06_posthoc_20261123",
+  "source_structure_config": "configs/training/paper_pipeline_structure_20261123.json",
+  "source_structure_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/blind_structure_v0_1",
+  "capture_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/gradient_capture/capture_fp32_v0_2",
+  "output_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/blind_structure_ari06_posthoc_v0_2",
+  "minimum_median_ari": 0.6,
+  "expected_original_minimum_median_ari": 0.7,
+  "gpu_max_memory_fraction": 0.4,
+  "gpu_min_free_gib": 12,
+  "disk_min_remaining_gib": 35,
+  "threshold_change_context": "User requested 0.6 after seeing the original 0.7 selection results; this is exploratory post hoc re-evaluation, not a predeclared validation. Existing original structure centers and all model-selection metrics are reused without refitting."
+}

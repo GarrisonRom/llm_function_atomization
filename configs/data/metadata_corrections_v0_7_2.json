@@ -1,0 +1,7 @@
+{
+  "source_dataset": "functional_atoms/v0.7.1",
+  "source_id": "cnn_dailymail_1_0_subset_v0_7",
+  "issue": "The source card describes versions 1.0.0 and 2.0.0 as anonymized, but sampled 1.0.0 article text in this downloaded Parquet contains recognizable personal names. Do not treat this copy as anonymized; why the card and files differ has not been independently resolved.",
+  "corrected_note": "The source card describes version 1.0.0 as anonymized, but the downloaded text contains recognizable names. Treat the text as not reliably anonymized. Source highlights and article rights remain unreviewed.",
+  "review_method": "assistant_manual_sample_inspection_not_human_validation"
+}

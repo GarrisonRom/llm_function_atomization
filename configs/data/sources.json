@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "created_date": "2026-11-14",
+  "note": "Pinned public dataset revisions; read each source card and provenance note before reuse. Files are stored outside Git.",
+  "datasets": [
+    {
+      "id": "dolly_15k",
+      "repo": "databricks/databricks-dolly-15k",
+      "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+      "patterns": [
+        "README.md",
+        "databricks-dolly-15k.jsonl"
+      ],
+      "license": "CC BY-SA 3.0",
+      "use": "Generate, extract, classify and grounded question answering",
+      "note": "Attribution and share-alike; source card identifies Wikipedia material."
+    },
+    {
+      "id": "oasst1",
+      "repo": "OpenAssistant/oasst1",
+      "revision": "fdf72ae0827c1cda404aff25b6603abec9e3399b",
+      "patterns": [
+        "README.md",
+        "LICENSE",
+        "*.jsonl.gz",
+        "data/*.parquet"
+      ],
+      "license": "Apache-2.0",
+      "use": "Multilingual generation and preference-style dialogue",
+      "note": "Use the publisher's data card and license; respect the original data splits."
+    },
+    {
+      "id": "alpaca",
+      "repo": "tatsu-lab/alpaca",
+      "revision": "dce01c9b08f87459cf36a430d809084718273017",
+      "patterns": [
+        "README.md",
+        "data/*.parquet"
+      ],
+      "license": "CC BY-NC 4.0",
+      "use": "Instruction-following generation baseline",
+      "note": "Noncommercial only. Generated data; inspect the original data card."
+    },
+    {
+      "id": "ultrachat_200k",
+      "repo": "HuggingFaceH4/ultrachat_200k",
+      "revision": "8049631c405ae6576f93f445c6b8166f76f5505a",
+      "patterns": [
+        "README.md",
+        "data/*.parquet"
+      ],
+      "license": "MIT (dataset card)",
+      "use": "Multi-turn generation",
+      "note": "Model-generated dataset; review provenance and applicable source terms."
+    },
+    {
+      "id": "snli",
+      "repo": "stanfordnlp/snli",
+      "revision": "cdb5c3d5eed6ead6e5a341c8e56e669bb666725b",
+      "patterns": [
+        "README.md",
+        "plain_text/*.parquet"
+      ],
+      "license": "CC BY-SA 4.0",
+      "use": "Judge entailment, contradiction and neutral relations",
+      "note": "Maintain attribution and share-alike terms."
+    },
+    {
+      "id": "anli",
+      "repo": "facebook/anli",
+      "revision": "8e4813d81f46d313dac7892e1c28076917cfcdf9",
+      "patterns": [
+        "README.md",
+        "plain_text/*.parquet"
+      ],
+      "license": "CC BY-NC 4.0",
+      "use": "Judge adversarial natural-language inference",
+      "note": "Noncommercial only."
+    },
+    {
+      "id": "ai2_arc",
+      "repo": "allenai/ai2_arc",
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "patterns": [
+        "README.md",
+        "ARC-Challenge/*.parquet",
+        "ARC-Easy/*.parquet"
+      ],
+      "license": "CC BY-SA 4.0 (card metadata)",
+      "use": "Choose science multiple-choice evaluation",
+      "note": "Data card license field says CC BY-SA 4.0; detailed licensing section is incomplete and source rights need review."
+    },
+    {
+      "id": "mmlu_all",
+      "repo": "cais/mmlu",
+      "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+      "patterns": [
+        "README.md",
+        "all/*.parquet"
+      ],
+      "license": "MIT (card and linked repository)",
+      "use": "Choose multi-domain benchmark; all configuration",
+      "note": "Respect held-out evaluation splits and inspect upstream question-source rights before redistribution."
+    },
+    {
+      "id": "hh_rlhf",
+      "repo": "Anthropic/hh-rlhf",
+      "revision": "09be8c5bbc57cb3887f3a9732ad6aa7ec602a1fa",
+      "patterns": [
+        "README.md",
+        "harmless-base/*.jsonl.gz",
+        "helpful-base/*.jsonl.gz",
+        "helpful-online/*.jsonl.gz",
+        "helpful-rejection-sampled/*.jsonl.gz",
+        "red-team-attempts/*.jsonl.gz"
+      ],
+      "license": "MIT (dataset card)",
+      "use": "Choose pairwise preference and safety-oriented comparison",
+      "note": "Preference labels reflect collection conditions; consult card and source terms."
+    },
+    {
+      "id": "ultrafeedback",
+      "repo": "HuggingFaceH4/ultrafeedback_binarized",
+      "revision": "3949bf5f8c17c394422ccfab0c31ea9c20bdeb85",
+      "patterns": [
+        "README.md",
+        "data/*.parquet"
+      ],
+      "license": "MIT (dataset card)",
+      "use": "Choose pairwise preferences and generation",
+      "note": "Model-generated mixture; inspect source and derivation terms."
+    },
+    {
+      "id": "wikitext",
+      "repo": "Salesforce/wikitext",
+      "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "patterns": [
+        "README.md",
+        "wikitext-103-raw-v1/*.parquet",
+        "wikitext-2-raw-v1/*.parquet"
+      ],
+      "license": "CC BY-SA / GFDL (version needs review)",
+      "use": "Source text for grounding and synthetic perturbations",
+      "note": "Card metadata lists CC BY-SA 3.0 and GFDL while its licensing section says CC BY-SA 4.0; review underlying article terms and attribution."
+    },
+    {
+      "id": "coedit",
+      "repo": "grammarly/coedit",
+      "revision": "e9a255c33ef910bc33a9d2b522653fa87521583e",
+      "patterns": [
+        "README.md",
+        "train.jsonl",
+        "validation.jsonl"
+      ],
+      "license": "Apache-2.0 (public release card)",
+      "use": "Change instruction-driven text editing",
+      "note": "Public release has about 69k records, with restricted-source examples removed; inspect constituent dataset terms."
+    },
+    {
+      "id": "gsm8k",
+      "repo": "openai/gsm8k",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "patterns": [
+        "README.md",
+        "main/*.parquet",
+        "socratic/*.parquet"
+      ],
+      "license": "MIT",
+      "use": "Generate mathematical solutions and evaluate verifier/selection",
+      "note": "Do not train on the held-out test split."
+    },
+    {
+      "id": "numinamath_cot",
+      "repo": "project-numina/NuminaMath-CoT",
+      "revision": "9d8d210c9f6a36c8f3cd84045668c9b7800ef517",
+      "patterns": [
+        "README.md",
+        "data/*.parquet"
+      ],
+      "license": "Apache-2.0 (dataset card)",
+      "use": "Produce mathematical reasoning and candidate solutions",
+      "note": "Mixed contest-derived source material; inspect per-source provenance and held-out contamination."
+    },
+    {
+      "id": "aya_dataset",
+      "repo": "CohereLabs/aya_dataset",
+      "revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "patterns": [
+        "README.md",
+        "data/*.parquet"
+      ],
+      "license": "Apache-2.0",
+      "use": "Multilingual instruction following, including Chinese",
+      "note": "Main train/test data only; separate demographics files are not included."
+    },
+    {
+      "id": "ceval",
+      "repo": "ceval/ceval-exam",
+      "revision": "617524a00b307ff6f9933702f724131fe12ca7ce",
+      "patterns": [
+        "README.md",
+        "*/*.parquet"
+      ],
+      "license": "CC BY-NC-SA 4.0 (dataset card)",
+      "use": "Choose Chinese multi-domain examinations",
+      "note": "Noncommercial and share-alike; official test split may omit gold answers."
+    },
+    {
+      "id": "squad",
+      "repo": "rajpurkar/squad",
+      "revision": "7b6d24c440a36b6815f21b70d25016731768db1f",
+      "patterns": [
+        "README.md",
+        "plain_text/*.parquet"
+      ],
+      "license": "CC BY-SA 4.0",
+      "use": "Grounding, evidence extraction and question answering",
+      "note": "Preserve attribution and original split boundaries."
+    },
+    {
+      "id": "belebele_zh_en",
+      "repo": "facebook/belebele",
+      "revision": "7899cdfa4e1e0d733fd77c848e2c273cb1d32be2",
+      "patterns": [
+        "README.md",
+        "data/README",
+        "data/zho_Hans.jsonl",
+        "data/zho_Hant.jsonl",
+        "data/eng_Latn.jsonl"
+      ],
+      "license": "CC BY-SA 4.0 (benchmark card)",
+      "use": "Choose multilingual reading comprehension in Chinese and English",
+      "note": "Only the three stated benchmark languages; training mixtures have separate licenses and are not included."
+    },
+    {
+      "id": "mmlu_pro",
+      "repo": "TIGER-Lab/MMLU-Pro",
+      "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+      "patterns": [
+        "README.md",
+        "data/*.parquet"
+      ],
+      "license": "MIT (dataset card)",
+      "use": "Choose more difficult multi-domain benchmark",
+      "note": "Validation and test data are for evaluation; inspect upstream question-source rights."
+    },
+    {
+      "id": "commitpackft_python",
+      "repo": "bigcode/commitpackft",
+      "revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+      "patterns": [
+        "README.md",
+        "data/python/data.jsonl"
+      ],
+      "license": "Mixed by source repository; inspect each record",
+      "use": "Change Python commit and code editing",
+      "note": "Only Python. Card label MIT does not replace individual license fields, including unknown and copyleft entries; filter before reuse."
+    },
+    {
+      "id": "wikipedia_zh_20231101",
+      "repo": "wikimedia/wikipedia",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+      "patterns": [
+        "README.md",
+        "20231101.zh/*.parquet"
+      ],
+      "license": "CC BY-SA 3.0 / GFDL (snapshot card)",
+      "use": "Chinese grounding corpus and source text for perturbations",
+      "note": "Only 20231101.zh; maintain article-level provenance, attribution and applicable licensing."
+    },
+    {
+      "id": "tydiqa_primary",
+      "repo": "google-research-datasets/tydiqa",
+      "revision": "da78f23f9119363459acbaf46bf89426ff26c259",
+      "patterns": [
+        "README.md",
+        "primary_task/*.parquet"
+      ],
+      "license": "Apache-2.0 (card metadata); source terms require review",
+      "use": "Multilingual grounding and evidence-based question answering",
+      "note": "Primary task only; detailed card licensing section is incomplete and Wikipedia source terms need review."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "experiment_id": "pilot_four_operations_v0_1",
+  "dataset_manifest": "data/processed/functional_atoms/v0.10.2/manifest.json",
+  "parent": "data/processed/functional_atoms/v0.9.1",
+  "supplement": "data/processed/functional_atoms/v0.10.1",
+  "model": "models/base/qwen3_1_7b",
+  "seed": 20261115,
+  "train_per_operation": 256,
+  "validation_per_operation": 48,
+  "max_prompt_tokens": 720,
+  "max_total_tokens": 896,
+  "train_epochs": 2,
+  "micro_batch_size": 4,
+  "gradient_accumulation_steps": 2,
+  "learning_rate": 0.0002,
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.05,
+  "dpo_beta": 0.1,
+  "eval_batch_size": 8,
+  "max_new_tokens": {"produce": 40, "judge": 160, "choose": 32, "change": 160},
+  "split_use": "training and validation only; v0.10.2 final test is not accessed",
+  "limitations": [
+    "Pilot uses one specific task per operation, not full functional coverage.",
+    "Judge and Choose use synthetic structured cases; Change uses synthetic one-expression repairs.",
+    "DPO uses deterministic artificial negatives and does not claim human preference feedback.",
+    "SFT and DPO use separate adapters from the same Qwen3-1.7B starting point.",
+    "Prompt and Skill conditions use different instructions; Skill can retry once using input and public checks.",
+    "No NLFT or RLHF is inferred when reviewed feedback or human preferences are missing."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "experiment_id": "scale_four_operations_v0_2",
+  "dataset_manifest": "data/processed/functional_atoms/v0.10.2/manifest.json",
+  "model": "models/base/qwen3_1_7b",
+  "seed": 20261115,
+  "split_use": "candidate_train for updates; candidate_validation for exploratory evaluation; project test references were previously sampled by an assistant",
+  "train_epochs": 2,
+  "micro_batch_size": 4,
+  "gradient_accumulation_steps": 2,
+  "learning_rate": 0.0002,
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.05,
+  "max_prompt_tokens": 768,
+  "max_target_tokens": 255,
+  "max_total_tokens": 1024,
+  "eval_batch_size": 8,
+  "eval_max_new_tokens": 256,
+  "quotas": {
+    "candidate_train": {
+      "produce/squad": 20000,
+      "produce/tydi/ar": 400, "produce/tydi/bn": 400, "produce/tydi/fi": 400,
+      "produce/tydi/id": 400, "produce/tydi/ja": 400, "produce/tydi/ko": 400,
+      "produce/tydi/ru": 400, "produce/tydi/sw": 400, "produce/tydi/te": 400, "produce/tydi/th": 400,
+      "produce/math": 4000,
+      "judge/table": 10000, "judge/anli": 4200, "judge/scifact": 120,
+      "choose/table": 10000, "choose/arc": 2500, "choose/mmlu": 10000, "choose/halueval": 3000,
+      "change/python": 7000, "change/redact/en": 1500,
+      "change/redact/ar": 200, "change/redact/bn": 200, "change/redact/fi": 200,
+      "change/redact/id": 200, "change/redact/ja": 200, "change/redact/ko": 200,
+      "change/redact/ru": 200, "change/redact/sw": 200, "change/redact/te": 200, "change/redact/th": 200
+    },
+    "candidate_validation": {
+      "produce/squad": 100,
+      "produce/tydi/ar": 20, "produce/tydi/bn": 20, "produce/tydi/fi": 20,
+      "produce/tydi/id": 20, "produce/tydi/ja": 20, "produce/tydi/ko": 20,
+      "produce/tydi/ru": 20, "produce/tydi/sw": 20, "produce/tydi/te": 20, "produce/tydi/th": 20,
+      "produce/math": 100,
+      "judge/table": 160, "judge/anli": 100, "judge/scifact": 20,
+      "choose/table": 160, "choose/arc": 100, "choose/mmlu": 100, "choose/halueval": 100, "choose/ceval": 100,
+      "change/python": 160, "change/redact/en": 30,
+      "change/redact/ar": 20, "change/redact/bn": 20, "change/redact/fi": 20,
+      "change/redact/id": 20, "change/redact/ja": 20, "change/redact/ko": 20,
+      "change/redact/ru": 20, "change/redact/sw": 20, "change/redact/te": 20, "change/redact/th": 20
+    }
+  },
+  "limitations": [
+    "A source label or generated rule is not independent human review.",
+    "Natural explanation quality requires human review; label agreement is not sufficient.",
+    "Source documents can contain personal names and upstream rights remain to be reviewed.",
+    "Synthetic code and tables use limited templates; multilingual redaction is not general translation or editing.",
+    "Dataset construction uses only project candidate train/validation components. Earlier assistants sampled project test references."
+  ]
+}

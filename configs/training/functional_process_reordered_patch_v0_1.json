@@ -1,0 +1,18 @@
+{
+  "experiment_id": "functional_process_reordered_patch_v0_1",
+  "source_data_directory": "outputs/experiments/research_reset_v0_1/functional_skill_composition_v0_1/data",
+  "model": "models/base/qwen3_1_7b",
+  "adapter": "outputs/experiments/research_reset_v0_1/matched_training_v1_1/ordinary/judge/checkpoints/step_0626/adapter",
+  "output_directory": "outputs/experiments/research_reset_v0_1/functional_process_reordered_patch_v0_1",
+  "families": ["reading_qa_exact_control", "synthetic_python_repair", "chinese_counterfactual_edit"],
+  "groups_per_family": 100,
+  "discovery_groups_per_family": 70,
+  "aligned_position_bins": 4,
+  "top_mlp_locations": 256,
+  "top_attention_head_locations": 32,
+  "random_controls": 3,
+  "ordering_seed": "process-patch-20261119-v1",
+  "random_seed": 20261119,
+  "gpu_min_free_gib": 15.5,
+  "gpu_max_memory_fraction": 0.4
+}

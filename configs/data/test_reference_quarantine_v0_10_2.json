@@ -1,0 +1,26 @@
+{
+  "policy_version": "test_reference_quarantine_v0.10.2",
+  "origin": "assistant inspection of deterministic stratified v0.9.1 and v0.10.1 project test sample",
+  "review": "outputs/data_audits/functional_atoms_v0_10_1/test_reference_review.json",
+  "reviewer_limit": "Assistant inspection, not an independent human or external adjudicator. Exclusion does not establish all remaining labels are correct.",
+  "parent_sample_ids": [
+    "anli:plain_text/test_r3-00000-of-00001.parquet:788",
+    "anli:plain_text/test_r3-00000-of-00001.parquet:923",
+    "commitpackft_python:data/processed/commitpackft_python_permissive/data.jsonl:44408",
+    "coedit:train.jsonl:12838",
+    "coedit:train.jsonl:49447",
+    "scifact:train:claim:1223:doc:5289038",
+    "gsm8k:main/test-00000-of-00001.parquet:403",
+    "cnn_dailymail_1_0_subset_v0_7:1.0.0/test-00000-of-00001.parquet:8789"
+  ],
+  "parent_source_records": [
+    {"dataset_id": "halueval_mirror", "source_file": "qa/data-00000-of-00001.parquet", "source_row_index": 9705},
+    {"dataset_id": "halueval_mirror", "source_file": "qa/data-00000-of-00001.parquet", "source_row_index": 3333},
+    {"dataset_id": "tydiqa_primary", "source_file": "primary_task/train-00011-of-00012.parquet", "source_row_index": 104}
+  ],
+  "supplement_sample_ids": [
+    "v010:anli:c8420937abbc6376b0260d40",
+    "tydiqa_primary:primary_task/train-00011-of-00012.parquet:104:v010:redact"
+  ],
+  "descendant_rule": "Exclude supplement test records that name any excluded parent sample; parent source-record exclusions remove all derived parent tasks for that source row."
+}

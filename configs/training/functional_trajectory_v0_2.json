@@ -1,0 +1,15 @@
+{
+  "experiment_id": "functional_trajectory_v0_2",
+  "source_config": "configs/training/neuron_channel_gradient_v0_1.json",
+  "output_directory": "outputs/experiments/research_reset_v0_1/functional_trajectory_v0_2",
+  "checkpoint": "base_initial_lora",
+  "families": ["reading_qa_exact_control", "synthetic_constraint_table", "synthetic_python_repair", "chinese_counterfactual_edit"],
+  "groups_per_family": 10,
+  "max_new_tokens": 1024,
+  "target_window_tokens": 32,
+  "context_window_tokens": 64,
+  "projected_weight_rows": 8,
+  "projection_seed": 20261119,
+  "gpu_min_free_gib": 15.5,
+  "gpu_max_memory_fraction": 0.4
+}

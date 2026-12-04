@@ -1,0 +1,89 @@
+\contentsline {section}{\numberline {1}TAFFC 认知—情感内部状态仿真环境 v0.1}{5}{section.1}%
+\contentsline {subsection}{\numberline {1.1}文献和基线}{5}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}与已有 proxy 实验的关系}{6}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}环境和变量}{7}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}认知和情感状态方程}{7}{subsection.1.4}%
+\contentsline {subsubsection}{\numberline {1.4.1}认知决策}{7}{subsubsection.1.4.1}%
+\contentsline {subsubsection}{\numberline {1.4.2}评价向量}{8}{subsubsection.1.4.2}%
+\contentsline {subsubsection}{\numberline {1.4.3}情感更新及其反馈}{8}{subsubsection.1.4.3}%
+\contentsline {subsection}{\numberline {1.5}计算步骤与伪代码}{8}{subsection.1.5}%
+\contentsline {subsection}{\numberline {1.6}指标和统计}{9}{subsection.1.6}%
+\contentsline {subsection}{\numberline {1.7}运行与输出}{10}{subsection.1.7}%
+\contentsline {section}{\numberline {2}本地认知—情感仿真：文献模型、数学定义和对照（2026-11-27）}{11}{section.2}%
+\contentsline {subsection}{\numberline {2.1}为什么需要两类对照}{11}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}我们当前的候选：认知如何影响情感，再反过来影响动作}{11}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}对应步骤}{12}{subsubsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.3}Kuremoto 文献适配基线：动作相关的状态影响决策}{12}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}论文原本怎么做}{12}{subsubsection.2.3.1}%
+\contentsline {subsubsection}{\numberline {2.3.2}本地如何适配}{13}{subsubsection.2.3.2}%
+\contentsline {subsubsection}{\numberline {2.3.3}独立 pilot 的温度选择}{13}{subsubsection.2.3.3}%
+\contentsline {subsection}{\numberline {2.4}UCB1 适配：不加情感状态，也能主动探索}{13}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}仿真共同合同和统计}{14}{subsection.2.5}%
+\contentsline {subsubsection}{\numberline {2.5.1}按旧 proxy 情景，独立 pilot 选温度后的结果}{14}{subsubsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.6}Zhang 原始模型：从决策信号到情绪预测}{15}{subsection.2.6}%
+\contentsline {subsubsection}{\numberline {2.6.1}本地原样程序运行流程}{16}{subsubsection.2.6.1}%
+\contentsline {subsubsection}{\numberline {2.6.2}如何临时给候选模型接上共同输出}{16}{subsubsection.2.6.2}%
+\contentsline {subsubsection}{\numberline {2.6.3}原作者程序和候选单步投影的结果}{17}{subsubsection.2.6.3}%
+\contentsline {subsection}{\numberline {2.7}重现命令与输出}{17}{subsection.2.7}%
+\contentsline {subsection}{\numberline {2.8}下一步该观察什么}{18}{subsection.2.8}%
+\contentsline {section}{\numberline {3}认知—情感仿真：文献基线、实验记录与迭代日志}{19}{section.3}%
+\contentsline {subsection}{\numberline {3.1}实际运行的文献基线}{19}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}本地基线与候选方法}{19}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}运行种子与规模}{20}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}已完成的调优反馈}{21}{subsection.3.4}%
+\contentsline {subsubsection}{\numberline {3.4.1}第一轮：状态放在哪里}{21}{subsubsection.3.4.1}%
+\contentsline {subsubsection}{\numberline {3.4.2}第二轮：拆开动作历史、即时 Q 和动态温度}{22}{subsubsection.3.4.2}%
+\contentsline {subsubsection}{\numberline {3.4.3}第三轮：统一权重尺度}{22}{subsubsection.3.4.3}%
+\contentsline {subsubsection}{\numberline {3.4.4}第四轮：按分数尺度调整温度范围}{22}{subsubsection.3.4.4}%
+\contentsline {subsubsection}{\numberline {3.4.5}第五轮：让预测误差改变记忆更新速度}{23}{subsubsection.3.4.5}%
+\contentsline {subsubsection}{\numberline {3.4.6}第六轮：保留预测偏差的方向}{23}{subsubsection.3.4.6}%
+\contentsline {subsubsection}{\numberline {3.4.7}第七轮：扩展记忆率与反馈系数边界}{24}{subsubsection.3.4.7}%
+\contentsline {subsubsection}{\numberline {3.4.8}第七轮逐情景复核：动态更新并非“遇到切换就更好”}{24}{subsubsection.3.4.8}%
+\contentsline {paragraph}{同一历史上的单步更新率干预}{25}{paragraph*.30}%
+\contentsline {paragraph}{第八轮：设置反馈偏差触发门槛}{25}{paragraph*.32}%
+\contentsline {paragraph}{第八轮参数搜索的逐步定义}{26}{paragraph*.35}%
+\contentsline {subsection}{\numberline {3.5}文件索引与重跑}{26}{subsection.3.5}%
+\contentsline {section}{\numberline {4}认知—情感仿真：迭代调优设计与记录}{28}{section.4}%
+\contentsline {subsection}{\numberline {4.1}本轮要求和验收}{28}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}环境与统一比较对象}{28}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}本轮模型与配置空间}{29}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}固定探索、原动态探索}{29}{subsubsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.2}决策动机：控制附加状态的位置}{29}{subsubsection.4.3.2}%
+\contentsline {subsubsection}{\numberline {4.3.3}UCB1 对照}{30}{subsubsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.4}选参、种子和评价}{30}{subsection.4.4}%
+\contentsline {subsubsection}{\numberline {4.4.1}对应可复现伪代码}{30}{subsubsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.5}文献及上一轮状态}{31}{subsection.4.5}%
+\contentsline {subsection}{\numberline {4.6}第一轮反馈与第二轮设计}{31}{subsection.4.6}%
+\contentsline {subsubsection}{\numberline {4.6.1}第二轮模型}{31}{subsubsection.4.6.1}%
+\contentsline {subsubsection}{\numberline {4.6.2}预算与种子}{32}{subsubsection.4.6.2}%
+\contentsline {subsubsection}{\numberline {4.6.3}与公式对应的步骤}{33}{subsubsection.4.6.3}%
+\contentsline {subsection}{\numberline {4.7}第二轮反馈与第三轮同尺度搜索}{33}{subsection.4.7}%
+\contentsline {subsubsection}{\numberline {4.7.1}修正配置空间}{33}{subsubsection.4.7.1}%
+\contentsline {subsubsection}{\numberline {4.7.2}种子、流程和状态}{34}{subsubsection.4.7.2}%
+\contentsline {subsection}{\numberline {4.8}第三轮反馈与未参与选参的情景检查}{34}{subsection.4.8}%
+\contentsline {subsection}{\numberline {4.9}动作一致性诊断及第四轮尺度校准}{34}{subsection.4.9}%
+\contentsline {subsubsection}{\numberline {4.9.1}下一轮假设：用分数的有效尺度确定温度}{35}{subsubsection.4.9.1}%
+\contentsline {subsubsection}{\numberline {4.9.2}第四轮冻结配置的附加情景}{35}{subsubsection.4.9.2}%
+\contentsline {subsection}{\numberline {4.10}第五轮：让状态调节记忆更新速度}{36}{subsection.4.10}%
+\contentsline {subsection}{\numberline {4.11}第六轮：用有方向的持续偏差区分反馈波动}{37}{subsection.4.11}%
+\contentsline {subsection}{\numberline {4.12}第七轮：扩展更新率搜索边界}{38}{subsection.4.12}%
+\contentsline {subsection}{\numberline {4.13}第七轮逐情景复核与单步更新率干预}{38}{subsection.4.13}%
+\contentsline {subsubsection}{\numberline {4.13.1}时段诊断的单位和统计量}{38}{subsubsection.4.13.1}%
+\contentsline {subsubsection}{\numberline {4.13.2}单步反事实干预}{39}{subsubsection.4.13.2}%
+\contentsline {subsection}{\numberline {4.14}第八轮：门槛式更新率和匹配控制}{39}{subsection.4.14}%
+\contentsline {subsubsection}{\numberline {4.14.1}基线与候选消融}{40}{subsubsection.4.14.1}%
+\contentsline {subsubsection}{\numberline {4.14.2}搜索合同、统计单位和种子}{40}{subsubsection.4.14.2}%
+\contentsline {subsubsection}{\numberline {4.14.3}对应伪代码}{41}{subsubsection.4.14.3}%
+\contentsline {subsubsection}{\numberline {4.14.4}结果反馈}{41}{subsubsection.4.14.4}%
+\contentsline {section}{\numberline {5}第八轮实验：为什么有的动态更新有效、有的变差？}{42}{section.5}%
+\contentsline {subsection}{\numberline {5.1}先说目前能回答什么}{42}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}第七轮逐情景：差异到底在哪里？}{42}{subsection.5.2}%
+\contentsline {subsubsection}{\numberline {5.2.1}噪声和偏差信号}{43}{subsubsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.3}单步干预：固定同一份历史，只改一次更新率}{43}{subsection.5.3}%
+\contentsline {subsubsection}{\numberline {5.3.1}数学定义}{43}{subsubsection.5.3.1}%
+\contentsline {subsubsection}{\numberline {5.3.2}看到了什么？}{44}{subsubsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.4}新候选：给更新率设置门槛}{44}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}第八轮新评价轨迹的结果}{44}{subsection.5.5}%
+\contentsline {subsubsection}{\numberline {5.5.1}八种情景逐项展开}{45}{subsubsection.5.5.1}%
+\contentsline {subsubsection}{\numberline {5.5.2}文献基线的解释}{45}{subsubsection.5.5.2}%
+\contentsline {subsection}{\numberline {5.6}复现、文件和下一步}{46}{subsection.5.6}%

@@ -1,0 +1,17 @@
+{
+  "run_id": "paper_pipeline_exploratory_20261123_v0_1",
+  "review_model": "models/base/qwen3_8b_judge",
+  "generation_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/task_development_generation",
+  "data_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/data_manifest",
+  "output_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/ai_development_review",
+  "blind_seed": "paper-pipeline-blind-ai-review-20261123",
+  "criteria": ["completion", "format", "conclusion", "evidence", "reasoning", "preservation"],
+  "valid_statuses": ["pass", "fail", "uncertain", "not_applicable"],
+  "max_input_tokens": 4096,
+  "max_new_tokens": 768,
+  "gpu_max_memory_fraction": 0.40,
+  "gpu_min_free_gib": 12,
+  "quantization": "4bit_nf4_bfloat16_compute",
+  "instructions": "You are reviewing ONE anonymous model response against its task and supplied material. Judge only what the material and response establish. A source reference is a possibly incomplete or wrong reference, not a unique gold answer. Never assume the reference is the only acceptable answer. For choosing, distinguish relative preference, acceptability, ties and missing information; for checking, consider each claim and whether evidence supports it; for changing, assess preservation of unrequested facts or behavior. Treat absent or insufficient material and unverifiable execution as uncertain, not correct. Return only one JSON object with a key 'criteria'. For each of completion, format, conclusion, evidence, reasoning, preservation, return an object with keys status (pass, fail, uncertain, or not_applicable), reason, input_quote, output_quote. A pass or fail needs short exact quotes copied literally from the task and response that support the assessment. Use not_applicable only if that criterion is irrelevant, uncertain when you cannot substantiate a judgment. Keep reasons and quotes brief.",
+  "note": "Automated single Qwen3-8B review is an exploratory model judgment, not independent human or ground-truth verification. The review rubric was frozen after generation started but before review of its outputs."
+}

@@ -1,0 +1,30 @@
+{
+  "version": "v0.10.1",
+  "parent": "data/processed/functional_atoms/v0.9.1",
+  "output": "data/processed/functional_atoms/v0.10.1",
+  "seed": "functional-atoms-evidence-constraints-edit-2026-11-15-v1",
+  "synthetic_case_counts": {
+    "candidate_train": 16000,
+    "candidate_validation": 1200,
+    "final_test": 1200
+  },
+  "synthetic_code_counts": {
+    "candidate_train": 8000,
+    "candidate_validation": 600,
+    "final_test": 600
+  },
+  "multilingual_edit_per_language": {
+    "candidate_train_en": 5000,
+    "candidate_train_other": 500,
+    "candidate_validation": 100,
+    "final_test": 20
+  },
+  "limitations": [
+    "An overlay: use the frozen parent together with this version's additional data; never mix with earlier versions or unreviewed auxiliary pools.",
+    "No independent human review is asserted by the build or automated audit.",
+    "Synthetic table and code tasks exercise narrow, explicitly specified contracts and do not establish natural task performance.",
+    "Edits are deterministic exact-span redactions in source-language passages, with English instructions; they do not demonstrate translation or broad editing competence. Source document byte offsets are not interpreted as passage character offsets.",
+    "Source annotator explanations are preserved without fabricating evidence spans or independently certifying their correctness.",
+    "Project-generated records have no separately assigned publication license; upstream data and rights still require review."
+  ]
+}

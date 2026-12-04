@@ -1,0 +1,9 @@
+{
+  "protocol_id": "prompt_parity_for_skill_v0_1",
+  "purpose": "Separate the contribution of Skill guidance text from the contribution of the additional checker-and-retry step.",
+  "condition": "base_guidance_prompt uses exactly the same task-specific guidance and original instruction as the first model call in base_skill, but makes no checker-triggered retry.",
+  "expected_comparisons": ["base_guidance_prompt vs base", "base_skill vs base_guidance_prompt", "base_guidance_prompt vs specialist sft", "base_skill vs specialist sft"],
+  "evaluation": "Use the same frozen validation and project test cases, original greedy generation and scoring. No answer or reference is included in the inference prompt. Report generation count and token costs.",
+  "predeclared_before_final_model_scores": true,
+  "limitations": "Does not tune all prompts or equalize training costs; base and Skill use the same model and guidance but the Skill additionally sees checker feedback. Only one model and seed are used."
+}

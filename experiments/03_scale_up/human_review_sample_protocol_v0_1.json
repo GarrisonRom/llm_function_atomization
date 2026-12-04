@@ -1,0 +1,9 @@
+{
+  "protocol_id": "training_ai_feedback_human_review_v0_1",
+  "scope": "Training candidate responses only, never final-test model outputs; this queue does not become training feedback until independent human review is completed and versioned.",
+  "sampling": "For each operation select up to 50 records by sha256 rank, with up to 25 program-correct and up to 25 program-incorrect candidates, filling unused slots from remaining ranked candidates. This is deliberately stratified rather than representative.",
+  "blind_fields": "Show instruction and model response only; do not show program correctness, standard answers, local-model verdicts or assistant judgments in the human queue.",
+  "review_request": "Record correct, incorrect, or uncertain; explain evidence for each decision; where applicable check factual support, every item and citation, output constraints, and whether edits preserve protected text. Record reviewer identity, date and independence.",
+  "adjudication": "Keep AI and program labels in a separate key. Compare after human review and resolve disagreements with documented evidence; do not silently reinterpret source references.",
+  "limits": "An over-sample of errors and 50 cases per operation are unsuitable for estimating overall error rates. Single-rater review cannot measure inter-rater reliability."
+}

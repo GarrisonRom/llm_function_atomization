@@ -1,0 +1,33 @@
+{
+  "experiment_id": "a1_pilot_v0_1",
+  "method_id": "A1",
+  "base_model": "models/base/qwen3_1_7b",
+  "source_experiment": "outputs/experiments/scale_four_operations_v0_1/data",
+  "output_dir": "outputs/experiments/a1_pilot_v0_1",
+  "seed": 20261116,
+  "operations": ["produce", "judge", "choose", "change"],
+  "train_pairs_per_operation": 64,
+  "validation_pairs_per_operation": 16,
+  "change_code_fraction": 0.5,
+  "max_prompt_tokens": 768,
+  "max_answer_tokens_including_eos": 255,
+  "max_total_tokens": 1024,
+  "epochs": 2,
+  "gradient_accumulation_pairs": 4,
+  "learning_rate": 0.0002,
+  "max_grad_norm": 1.0,
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.0,
+  "lora_targets": ["q_proj", "v_proj"],
+  "auxiliary_weight": 0.1,
+  "eval_max_new_tokens": 255,
+  "eval_batch_size": 4,
+  "diagnostic_every_steps": 32,
+  "limitations": [
+    "Exploratory single-seed feasibility pilot, not a final independent test.",
+    "Produce, Judge and Choose use derived synthetic tables; Change uses restricted synthetic code and source-derived exact redaction.",
+    "Labels and explanations are rule generated or source derived, not independently human reviewed.",
+    "Cross-input negatives and same-input ranking use identical verified candidate pairs."
+  ]
+}

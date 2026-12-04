@@ -1,0 +1,17 @@
+{
+  "run_id": "paper_pipeline_exploratory_20261123_v0_1",
+  "gradient_output_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/gradient_capture",
+  "capture_name": "capture_fp32_v0_2",
+  "sft_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/sft",
+  "structure_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/blind_structure_v0_1",
+  "classification_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/weak_supervision_v0_1",
+  "classification_config": "configs/training/paper_pipeline_classification_20261123.json",
+  "output_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/coordinate_ablation_v0_1",
+  "operations": ["produce", "judge", "choose", "change"],
+  "partition": "gradient_confirmation",
+  "random_seeds": [20261122, 20261123],
+  "window_batch_size": 256,
+  "gpu_max_memory_fraction": 0.35,
+  "gpu_min_free_gib": 8,
+  "disk_min_remaining_gib": 35
+}

@@ -1,0 +1,5 @@
+﻿weak_label,support,precision,recall,f1,false_positive,false_positive_denominator,false_negative,false_negative_denominator,source_file,status,caveat
+produce,400,0.9055,0.91,0.908,38,1200,36,400,docs/research/20261123_回答级分类扩展指标与误判分析.md,exploratory_weak_label_confirmation_reused,These classify answer-level weak labels; they are not task-success scores or span truth.
+judge,400,0.9826,0.99,0.986,7,1200,4,400,docs/research/20261123_回答级分类扩展指标与误判分析.md,exploratory_weak_label_confirmation_reused,These classify answer-level weak labels; they are not task-success scores or span truth.
+choose,400,0.9895,0.945,0.967,4,1200,22,400,docs/research/20261123_回答级分类扩展指标与误判分析.md,exploratory_weak_label_confirmation_reused,These classify answer-level weak labels; they are not task-success scores or span truth.
+change,400,0.9104,0.94,0.925,37,1200,24,400,docs/research/20261123_回答级分类扩展指标与误判分析.md,exploratory_weak_label_confirmation_reused,These classify answer-level weak labels; they are not task-success scores or span truth.

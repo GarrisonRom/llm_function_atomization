@@ -1,0 +1,20 @@
+{
+  "run_id": "blind_regrade_calibration_20261125_v1",
+  "generation_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/intervention_development_generation_ari06_20261124_v1",
+  "data_file": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/data_manifest/task_development.jsonl",
+  "output_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/blind_regrade_calibration_20261125_v1",
+  "review_model": "models/base/qwen3_8b_judge",
+  "operations": ["produce", "judge", "choose", "change"],
+  "modes": ["ordinary", "joint", "structure_only", "matched_random", "other_function"],
+  "materials_per_operation": 16,
+  "selection_seed": "blind-regrade-calibration-selection-20261125-v1",
+  "blind_seed": "blind-regrade-calibration-blinding-20261125-v1",
+  "segment_characters": 240,
+  "criterion_groups": [["completion", "format"], ["conclusion", "evidence"], ["reasoning", "preservation"]],
+  "max_input_tokens": 4096,
+  "output_caps": [512, 1024],
+  "gpu_max_memory_fraction": 0.30,
+  "gpu_min_free_gib": 9,
+  "disk_min_remaining_gib": 35,
+  "note": "Exploratory blinded development calibration: 64 tasks and 320 paired answers. Draft task requirements and model judgments require separate AI semantic audit; no winner or final task correctness claim. Weak references and condition names are never sent to reviewer."
+}

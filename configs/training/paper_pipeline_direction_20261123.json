@@ -1,0 +1,17 @@
+{
+  "run_id": "paper_pipeline_exploratory_20261123_v0_1",
+  "gradient_output_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/gradient_capture",
+  "capture_name": "capture_fp32_v0_2",
+  "structure_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/blind_structure_v0_1",
+  "classification_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/weak_supervision_v0_1",
+  "sft_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/sft",
+  "output_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/span_directions_v0_1",
+  "operations": ["produce", "judge", "choose", "change"],
+  "direction_partition": "gradient_discovery",
+  "association_coefficient": 0.2,
+  "max_spans_per_answer": 3,
+  "maximum_overlap_tokens": 2,
+  "random_seed": 20261122,
+  "random_matching_restarts": 128,
+  "disk_min_remaining_gib": 35
+}

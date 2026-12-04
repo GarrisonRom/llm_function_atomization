@@ -1,0 +1,55 @@
+{
+  "experiment_id": "nlft_author_style_qwen_v0_1",
+  "base_training_config": "configs/training/scale_four_operations_v0_2.json",
+  "base_training_config_sha256": "4ce815f2274e234215ef77a5863c3fc3cf5f562d80a3dcafb6bef23b80dc4835",
+  "data_experiment": "outputs/experiments/balanced_synthetic_nlft_v0_1",
+  "output_experiment": "outputs/experiments/nlft_upstream_objective_qwen_v0_1",
+  "upstream": {
+    "repository": "https://github.com/Julia-LiuJ/NLFT",
+    "commit": "ef88576ac685c2ecd12f7471985340bc08180832",
+    "loss_methods": [
+      "correct_loss",
+      "unlikelihood",
+      "token_cluster",
+      "measure_hidden_state_distance"
+    ],
+    "unlikelihood_threshold": 1.5,
+    "gama_argument": 0.25,
+    "gama_used_by_pinned_loss": false
+  },
+  "qwen_adapter": {
+    "model_loader": "AutoModelForCausalLM",
+    "tokenizer_loader": "AutoTokenizer",
+    "reason": "The pinned upstream training wrapper constructs a LLaMA-specific model; Qwen needs its native Transformers AutoModel loader while retaining the pinned NLFT loss methods."
+  },
+  "training": {
+    "optimizer": "AdamW",
+    "epochs": 2,
+    "micro_batch_size": 1,
+    "gradient_accumulation_steps": 4,
+    "seed_offset": 23,
+    "max_grad_norm": 1.0
+  },
+  "lora": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "bias": "none"
+  },
+  "pinned_objective_constants": {
+    "correct_probability_threshold": 0.95,
+    "hidden_state_cluster_distance": 0.4,
+    "loss_multiplier": 10.0,
+    "probability_clamping": false
+  },
+  "scope": [
+    "This profile adapts the pinned author loss to Qwen3-1.7B; it does not claim to run the upstream LLaMA model wrapper unchanged.",
+    "Model path, learning rate and sequence limits are inherited from the SHA-pinned base config; the base seed is offset by training.seed_offset.",
+    "Project learning rate, LoRA rank and targets, and epoch count are retained for comparison with the project's SFT baseline; they differ from the upstream paper example.",
+    "The selected data are the frozen balanced NLFT development records, not the complete scale training view."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "run_id": "deepseek_thinking_calibration_20261125_v3",
+  "source_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/blind_regrade_calibration_20261125_v1",
+  "output_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/deepseek_thinking_calibration_20261125_v3",
+  "base_url": "https://api.deepseek.com",
+  "model": "deepseek-flash",
+  "thinking": {"type": "enabled"},
+  "reasoning_effort": "high",
+  "max_tokens": 8192,
+  "timeout_seconds": 300,
+  "max_schema_attempts": 2,
+  "max_http_attempts": 3,
+  "max_request_chars": 120000,
+  "max_total_reported_output_tokens": 3000000,
+  "order_seed": "deepseek-blind-calibration-20261125-v1",
+  "criteria": ["completion", "format", "conclusion", "evidence", "reasoning", "preservation"],
+  "pilot_blind_id_prefixes": ["332b79e5", "4d88f6ec", "7c49cce7", "51cc5fd5"]
+}

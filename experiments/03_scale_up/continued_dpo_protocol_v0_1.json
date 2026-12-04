@@ -1,0 +1,14 @@
+{
+  "protocol_id": "continued_dpo_from_specialist_sft_v0_1",
+  "purpose": "Explore whether DPO after a full-data specialist SFT adapter behaves differently from continuing that same adapter with SFT. Earlier project DPO began directly from the base model.",
+  "status": "post-hoc development addendum; not part of the original frozen test protocol",
+  "data": "For each operation use the 4000 previously frozen v0.2 automatic preference pairs and the unchanged v0.2 candidate-validation cases. The pairs come from the full SFT training view and are synthetic/source-reference preferences, not human preference judgments.",
+  "conditions": {
+    "starting_sft": "Use the already trained v0.2 specialist SFT adapter and its existing validation predictions.",
+    "continued_pair_sft": "Start from exactly that specialist SFT adapter and train on the chosen answer of each pair.",
+    "continued_pair_dpo": "Start from exactly that specialist SFT adapter; use an independent frozen copy of the same SFT model as the DPO reference, with beta 0.1."
+  },
+  "training": "Use the same ordered 4000 pairs, seed, one epoch, microbatch size 2, gradient accumulation 4 and learning rate 1e-5 for both continuations. Use the existing Qwen3-1.7B, tokenizer and length bounds. The methods consume different information and computation. Before DPO, check identical reference and initial policy sequence log probabilities in eval mode on the first batch; stop on non-finite values or gradients.",
+  "evaluation": "Greedy generation on the existing candidate-validation examples and scorer only, with identical sample IDs. Compare the two continuations and the starting SFT condition, and record per-task/language performance, token counts, wall time and GPU memory. Do not evaluate this post-hoc addendum on the existing project final test.",
+  "limits": "One seed and one beta/learning-rate setting; selection on an already-used validation set; automatic proxy labels and synthetic errors may be wrong or easy. The 4000 preference pairs include records already used during the initial specialist SFT. Intervals resample examples, not independently trained models. Fresh data and independent human review remain necessary for strong claims."
+}

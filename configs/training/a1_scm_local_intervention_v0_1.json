@@ -1,0 +1,33 @@
+{
+  "experiment_id": "a1_scm_local_intervention_v0_1",
+  "output_dir": "outputs/experiments/a1_scm_local_intervention_v0_1",
+  "base_model": "models/base/qwen3_1_7b",
+  "checkpoint_dir": "outputs/experiments/a1_pilot_v0_1/adapters/F0",
+  "scaled_experiment_config": "configs/training/a1_scaled_experiment_v0_1.json",
+  "operations": ["produce", "judge", "choose", "change"],
+  "branches": ["F0", "A1", "F1", "A1T"],
+  "selection_seed": 20261116,
+  "pairs_per_operation": 64,
+  "micro_pairs_per_operation": 1,
+  "generation_pairs_per_operation": 2,
+  "bootstrap_replicates": 2000,
+  "learning_rate": 0.0002,
+  "max_grad_norm": 1.0,
+  "auxiliary_weight": 0.1,
+  "temperature": 10.0,
+  "max_prompt_tokens": 768,
+  "max_answer_tokens_including_eos": 255,
+  "max_total_tokens": 1024,
+  "max_new_tokens": 255,
+  "cpu_threads": 4,
+  "limitations": [
+    "One pilot SFT checkpoint and a fresh single clipped SGD step: the pilot AdamW optimizer state was not saved, so this is not continuation of that training trajectory.",
+    "The same checkpoint, train pair, learning rate and clipping policy are used for all branches of each controlled local intervention; different losses can have different gradient norms.",
+    "The paired development probes use known-disjoint source groups, but they are reused exploratory development data, not a final blind test.",
+    "Per-branch teacher-forced reference scores are diagnostics, not free-generation accuracy. Only a fixed small subset has generated outputs and automated proxy scoring.",
+    "Comparisons estimate local one-step effects conditional on one checkpoint, data and SGD settings, not the long-run causal effect of full training or a unique causal mediation effect.",
+    "Different temperatures alter both gradient strength and relative example weighting; A1T versus A1 does not isolate saturation as the sole mechanism.",
+    "Most data are short synthetic English tables or restricted code and exact replacements; semantic and human verification is incomplete.",
+    "Bootstrap intervals describe sampled known source groups conditional on this fixed checkpoint, not training-seed variation or unknown semantic overlap."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "capture_directory": "outputs/experiments/research_reset_v0_1/overlapping_span_sft_capture_v0_1",
+  "model_directory": "models/base/qwen3_1_7b",
+  "output_directory": "outputs/experiments/research_reset_v0_1/overlapping_span_analysis_v0_1",
+  "operations": ["produce", "judge", "choose", "change"],
+  "min_span_tokens": 5,
+  "max_span_tokens": 15,
+  "max_selected_overlap": 2,
+  "sketch_dimensions": 512,
+  "sketch_seed": 20261120,
+  "partition_seed": "overlap-sample-split-20261120",
+  "holdout_groups_per_operation": 1,
+  "minimum_distinct_samples_per_core": 2,
+  "max_cores_per_operation": 4,
+  "kmeans_iterations": 30,
+  "max_plot_points_per_sample": 150,
+  "min_direction_norm": 1e-20
+}

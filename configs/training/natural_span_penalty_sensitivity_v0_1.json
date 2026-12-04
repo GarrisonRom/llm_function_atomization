@@ -1,0 +1,14 @@
+{
+  "experiment_id": "natural_span_penalty_sensitivity_v0_1",
+  "feature_config": "configs/training/natural_gradient_span_pilot_v0_1.json",
+  "output_directory": "outputs/experiments/research_reset_v0_1/natural_span_penalty_sensitivity_v0_1",
+  "penalties": [0.5, 1.0, 2.0, 4.0, 8.0, 16.0],
+  "step_roles": {"1": "exploration", "2": "comparison_after_one_update"},
+  "notes": [
+    "Sensitivity analysis for a fixed 16-sequence mixed-SFT run; no model is retrained.",
+    "Only recorded training token gradients and separate subsets of recorded LoRA layers enter segmentation and coordinate holdout scoring.",
+    "The penalty values are prespecified; no automatic selection is made on these few examples.",
+    "Step 2 occurs after step 1 trained the same model; it is not an independent run or untouched capability test.",
+    "Shorter or longer spans are not automatically better and are not necessarily cognition steps."
+  ]
+}

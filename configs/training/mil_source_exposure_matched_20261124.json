@@ -1,0 +1,12 @@
+{
+  "run_id": "mil_source_exposure_matched_20261124_v1",
+  "parent_config": "configs/training/mil_source_holdout_20261123.json",
+  "parent_output": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/mil_source_holdout_20261123_v0_1",
+  "output_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/mil_source_exposure_matched_20261124_v1",
+  "sources": ["anli", "coedit"],
+  "selection_seed": "matched-exposure-20261124-v1",
+  "replacement_fraction": 0.5,
+  "bootstrap_seed": 20261124,
+  "bootstrap_repeats": 2000,
+  "scope": "Supervised source exposure with matched class counts, no claim of fully unseen source or task quality."
+}

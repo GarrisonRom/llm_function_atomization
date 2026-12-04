@@ -1,0 +1,31 @@
+{
+  "dataset_id": "functional_atoms",
+  "version": "v0.7",
+  "seed": "functional-atoms-frozen-2026-11-14",
+  "baseline": "data/processed/functional_atoms_scale/v0.6",
+  "audit_exclusions": "configs/data/review_exclusions_v0_7.json",
+  "local_test": {
+    "group_fraction": 0.05,
+    "sources": ["squad", "tydiqa_primary", "scifact", "coedit", "commitpackft_python", "wikipedia_zh_20231101"],
+    "source_group_fractions": {"scifact": 0.15},
+    "max_per_function_language": 200
+  },
+  "official_test_max_per_source": {
+    "snli": 600,
+    "anli": 600,
+    "ai2_arc": 600,
+    "cnn_dailymail_1_0_subset_v0_7": 600,
+    "gsm8k": 600,
+    "belebele_zh_en_per_language": 200,
+    "mgsm_official": "all 250 aligned problems in 11 languages, held out from GSM8K-only sample",
+    "humaneval_official": "all 164 test-only code completion tasks; no code is executed"
+  },
+  "training_additions": {
+    "cnn_dailymail_1_0_subset_v0_7": "usable rows from the first of three original training shards and the original validation file; original test held out",
+    "gsm8k": "original train hash-split by question; original test held out",
+    "quote_matching": "deterministic exact-quote Judge and Choose tasks derived only after parent groups are assigned; no factual entailment claim",
+    "quote_parent_sample_percent": 20
+  },
+  "status": "frozen_project_partition_references_unreviewed",
+  "contamination_policy": "exclude matching held-out identities, normalized text and representative 13-word anchors, then quarantine parent groups; paraphrase and pretraining contamination remain unmeasured"
+}

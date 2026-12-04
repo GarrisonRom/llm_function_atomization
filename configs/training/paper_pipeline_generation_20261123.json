@@ -1,0 +1,22 @@
+{
+  "run_id": "paper_pipeline_exploratory_20261123_v0_1",
+  "model": "models/base/qwen3_1_7b",
+  "data_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/data_manifest",
+  "sft_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/sft",
+  "output_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/task_development_generation",
+  "selection_seed": "paper-pipeline-task-development-20261123",
+  "samples_per_operation": 200,
+  "operations": ["produce", "judge", "choose", "change"],
+  "modes": ["raw_base", "shared", "expert", "shared_skill", "expert_skill"],
+  "max_new_tokens_each_call": 256,
+  "generation": "greedy_do_sample_false_num_beams_1",
+  "gpu_max_memory_fraction": 0.35,
+  "gpu_min_free_gib": 12,
+  "skill_revision_prompts": {
+    "produce": "Review your draft against the request and supplied material. Correct unsupported claims, omissions, and requirement violations. If information is insufficient, say so. Return only your final answer.",
+    "judge": "Recheck each judgment against the supplied request and material. Distinguish the conclusion, evidence, reasoning, and insufficient information. Correct any unsupported assessment. Return only your final answer.",
+    "choose": "Recheck the alternatives against the stated goals and constraints. Explain eliminations and tradeoffs, allow more than one acceptable option, and state uncertainty when the material does not settle a choice. Return only your final answer.",
+    "change": "Review the requested change against the original material and constraints. Correct the modification while preserving unrequested facts or behavior. If the requested change is underspecified, state the limitation. Return only your final answer."
+  },
+  "note": "A fixed two-call self-review workflow without external tools or an independent verifier; it is an operational Skill baseline, not a guarantee of correctness."
+}

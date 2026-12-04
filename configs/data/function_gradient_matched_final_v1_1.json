@@ -1,0 +1,15 @@
+{
+  "dataset_id": "function_gradient_matched_final_candidate",
+  "version": "v1.1",
+  "seed": "function-gradient-matched-v1.0-2026-11-18",
+  "base_dataset": "data/processed/function_gradient_matched/v1.1",
+  "base_manifest_sha256": "9d1b7d60807d88eec72213641a70d5833043e71dc577c4a2fcc713c6a4ff0123",
+  "output_directory": "data/processed/function_gradient_matched/v1.1_final_test_candidate",
+  "final_test_requests": "data/processed/functional_atoms/v0.10.2/final_test/requests.jsonl",
+  "final_test_requests_sha256": "3160000799868f9c1dac66a26c13c109f7817fcc9cde87f57805733bb1f93315",
+  "final_test_references": "data/processed/functional_atoms/v0.10.2/final_test/references.jsonl",
+  "final_test_references_sha256": "55c9fdb8ed4d58dd22ea47d7bef6bbf52eecb6b3b672c39e64218fca56fec82f",
+  "expected_final_source_rows": 22094,
+  "batch_rows": 1024,
+  "sample_cap": null
+}

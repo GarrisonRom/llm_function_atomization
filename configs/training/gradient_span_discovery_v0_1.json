@@ -1,0 +1,32 @@
+{
+  "experiment_id": "gradient_span_discovery_v0_1",
+  "source_capture": "outputs/experiments/research_reset_v0_1/online_sft_token_gradients_v0_1",
+  "output_directory": "outputs/experiments/research_reset_v0_1/gradient_span_discovery_v0_1",
+  "model_tokenizer": "models/base/qwen3_1_7b",
+  "boundary_layers": [0, 9, 13, 24],
+  "heldout_parameter_layers": [4, 11, 20],
+  "relative_norm_floor": 0.00001,
+  "absolute_norm_floor": 1e-12,
+  "sensitivity_relative_norm_floor": 0.0000001,
+  "candidate_boundary_penalties": [0.25, 0.5, 1.0, 2.0, 4.0],
+  "minimum_reliable_tokens_per_segment": 2,
+  "discovery_steps_per_family_cycle": 6,
+  "random_control_repeats": 16,
+  "permutation_control_repeats": 8,
+  "selection_seed": "gradient-span-groups-20261119-v1",
+  "random_seed": "gradient-span-control-20261119-v1",
+  "gpu_max_memory_fraction": 0.4,
+  "gpu_min_free_gib": 5.0,
+  "disk_min_remaining_gib": 35,
+  "exclude_terminal_eos": true,
+  "notes": [
+    "All signals are recorded target-token SFT gradients, not activations or gradients of generated answers.",
+    "Segmentation is unsupervised and receives no operation, answer-role, or token-text labels.",
+    "The second layer subset is a coordinate holdout, not an independent model or source of training data.",
+    "Material groups and whole training steps are assigned together to discovery or held-out analysis.",
+    "Held-out materials were still used in the original SFT trajectory; this is not an untouched final test.",
+    "A small norm is flagged as uncertain by a heuristic; it is not proven to be noise.",
+    "Boundary location inside a gap with unreliable gradients is uncertain.",
+    "Span gradients and random-control gradients are observational summaries; training is not reweighted."
+  ]
+}

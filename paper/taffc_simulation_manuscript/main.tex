@@ -1,0 +1,332 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{url}
+\usepackage{cite}
+\usepackage{tabularx}
+
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\softmax}{\operatorname{softmax}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\1}{\mathbb{I}}
+
+\definecolor{PaperNavy}{HTML}{13344C}
+\definecolor{PaperPaleBlue}{HTML}{D2E4F2}
+\definecolor{PaperPaleGold}{HTML}{F6DCA2}
+
+\title{When Should a Feedback Memory Adapt? An Appraisal-Inspired Simulation with Noisy and Shifting Task Cues}
+
+\author{Author Name(s) to Be Inserted}% Replace with the authors' names and affiliations.
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Computational affect models provide a formal way to study how task evaluation and action selection may interact, but an adaptive state update is not automatically better than a fixed update rule. This paper reports a controlled synthetic simulation of an agent that repeatedly selects among four task operations from noisy cues. The agent maintains an action-contingent feedback memory and a signed prediction-discrepancy trace. Our candidate policy uses the magnitude of that trace to increase the feedback-memory update rate only after a threshold is crossed. We compare it with a global mean-rate-matched fixed policy, a fixed-rate policy selected independently, a same-parameter ungated ablation, and adapted Q-learning, UCB1, and softmax baselines. The environment crosses stationary versus mid-episode cue--target remapping, low versus high cue reliability, and ideal versus historical-proxy outcome generation. On 4,096 evaluation episodes per condition, the threshold-gated policy reaches a macro-averaged simulated pass rate of 64.6291\%, slightly below the globally rate-matched fixed policy (64.6807\%; paired difference, $-0.0517$ percentage points, 95\% bootstrap interval $[-0.0718,-0.0316]$). It exceeds the adapted Q-softmax, UCB1, and Kuremoto-style baselines in this particular simulator, but its advantage over an independently tuned fixed rate is inconclusive. A single shifted, low-noise proxy condition is favorable, while all four stationary conditions are unfavorable relative to the matched fixed policy. These findings do not establish a general benefit of affective adaptation. They show that the proposed discrepancy signal does not reliably distinguish environmental change from noisy feedback under the tested assumptions. All state variables are computational constructs in a synthetic agent; the study does not model subjective feeling, inspect a language model's internals, or include human participants.
+\end{abstract}
+
+\begin{IEEEkeywords}
+affective computing, computational appraisal, cognitive-affective simulation, feedback memory, nonstationary decision making, reinforcement learning, synthetic environment.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{I}{nteractive} and autonomous agents routinely act on incomplete cues and update their expectations from noisy feedback. In robotics, online decision systems, and interactive software, adapting too slowly after a real change delays recovery, while adapting to every noisy outcome can destabilize behavior. Designing a reliable update rule therefore requires distinguishing persistent environmental change from ordinary feedback variation.
+
+Appraisal-based models represent event evaluation relative to goals and coping resources, and affect-aware reinforcement learning uses internal evaluation signals to shape action selection or exploration \cite{Ortony1988CognitiveStructure,Scherer2001AppraisalSequential,Marsella2009EMA,Moerland2018EmotionRLsurvey}. A closer learning-theoretic line already uses prediction error, surprise, or inferred volatility to regulate how new outcomes influence beliefs: Pearce--Hall associability increases with surprising outcomes, while Bayesian and approximate-Bayesian accounts adapt learning to environmental uncertainty and change \cite{PearceHall1980PavlovianLearning,Behrens2007ValueInformation,Nassar2010BayesianDeltaRule}. Thus, adaptive learning rates are established prior art. The question here is narrower: does a thresholded, smoothed outcome residual improve an action-conditioned feedback-memory update when its average update rate is controlled? Because the same discrepancy can rise after a mapping change and under stationary noisy feedback, an unmatched fixed-rate comparison cannot isolate the contribution of the gate. Reward-learning methods also adapt action values or exploration from observed outcomes, including in nonstationary settings \cite{Watkins1992Qlearning,Auer2002UCB1,Garivier2011NonstationaryUCB,Besbes2014NonstationaryBandits}.
+
+We address this question with a controlled synthetic simulation of an agent choosing among four operation classes under noisy cues and stationary or remapped cue--target relationships. The agent stores action-conditioned feedback and a smoothed signed discrepancy; a threshold on the discrepancy controls the feedback-memory update rate. Our contributions are threefold:
+\begin{itemize}
+  \item We formalize a local feedback-memory mechanism in which the magnitude of a smoothed, signed outcome residual gates the recency rate of the selected cue--action memory. Prediction-error and volatility-sensitive learning rules are established precedents \cite{PearceHall1980PavlovianLearning,Behrens2007ValueInformation,Nassar2010BayesianDeltaRule}; our contribution is to test this specific local threshold gate and its selectivity, distinct from cue-associability or latent-volatility models, appraisal and emotion-inference models \cite{Marsella2009EMA,Zhang2023AppraisalRL}, affect-aware policies that change action scores \cite{Kuremoto2013AffectiveRL,Barthet2022PlayEmotion}, and gradient-history methods that adapt optimizer step sizes \cite{Sutton1992DeltaBarDelta}.
+  \item We isolate the incremental role of the threshold with a same-parameter ungated control, a global mean-rate-matched fixed control, and a condition-matched diagnostic, then cross cue noise, target volatility, mapping remapping, and outcome assumptions in a common-random-number simulation.
+  \item We find that threshold gating does not improve the macro result over the global mean-rate-matched fixed rule: the difference is $-0.0517$ percentage points (95\% paired interval $[-0.0718,-0.0316]$). Its only clearly positive condition is remapping with low cue noise under the historical-proxy outcome assumption; this pattern does not establish a general change-detection benefit.
+\end{itemize}
+
+The remainder of the paper reviews appraisal, affective-control, and reward-learning models; specifies the synthetic environment and implemented policies; presents the evaluation protocol and results; and discusses the scope of the findings.
+
+\section{Related Work}
+\subsection{Appraisal and computational emotion models}
+Appraisal accounts describe how an agent evaluates events against goals, consequences, and coping resources. The OCC account formalizes emotion categories through the appraisal of events, agents, and objects \cite{Ortony1988CognitiveStructure}; Scherer describes appraisal as a sequence of checks that updates as a situation unfolds \cite{Scherer2001AppraisalSequential}. Gratch and Marsella's domain-independent framework and the later EMA process model operationalize appraisal dynamics in computational agents \cite{Gratch2004DomainIndependentEmotion,Marsella2009EMA}. More recently, Zhang \emph{et al.} connect reinforcement-learning quantities to appraisal checks and use the representation to predict emotion ratings for narrative vignettes \cite{Zhang2023AppraisalRL}. This line motivates computational state variables for event evaluation. Its principal targets are emotion representation, appraisal dynamics, or emotion inference; the present study instead asks whether an outcome-derived discrepancy should regulate the update rate of an action-conditioned feedback memory.
+
+\subsection{Affective signals in learning and action selection}
+The survey by Moerland \emph{et al.} organizes affective reinforcement learning by how emotion-related processes influence learning and action in agents and robots \cite{Moerland2018EmotionRLsurvey}. Representative systems couple affective variables to action values or behavior: Kuremoto \emph{et al.} incorporate affective factors into reinforcement learning for a robot task \cite{Kuremoto2013AffectiveRL}, while Barthet \emph{et al.} study affect-driven reinforcement learning in a game setting \cite{Barthet2022PlayEmotion}. FAtiMA provides a broader toolkit for combining appraisal, decision-making, and interaction components \cite{Mascarenhas2022FAtiMA}. These systems differ in state definitions and application settings, but make action selection or exploration the point at which affect-related signals enter the policy. Our Kuremoto-form comparator preserves an action-value-plus-factor score structure, substituting the original task-specific signals with simulator feedback; it is an adaptation, not a reproduction. The candidate instead places the signal in the memory-learning rule: the discrepancy gates how quickly stored feedback changes.
+
+\subsection{Adaptive updates and nonstationary reward learning}
+Adaptive step-size methods establish that update rates themselves can be learned or adjusted. Sutton's Delta-Bar-Delta changes parameter-specific optimizer step sizes using the history of gradient signs \cite{Sutton1992DeltaBarDelta}. That mechanism changes gradient-descent steps on model parameters. The present simulator has no gradient optimizer: $\eta_t$ is a scalar recency coefficient for one selected memory cell, controlled by a smoothed outcome-prediction residual. The distinction is the updated object and control signal, not the general idea that an update rate can vary.
+
+Prediction-error and volatility-sensitive learning are closer precedents for adapting the influence of new outcomes. Pearce and Hall's account updates cue associability as a function of outcome surprise, making a surprising cue more influential in subsequent learning \cite{PearceHall1980PavlovianLearning}. Behrens \emph{et al.} relate human learning to estimates of environmental volatility, so learning is sensitive to whether outcome contingencies are expected to change \cite{Behrens2007ValueInformation}. Nassar \emph{et al.} develop an approximately Bayesian delta-rule account in which outcome influence depends on prediction error together with evidence about uncertainty and the probability of environmental change \cite{Nassar2010BayesianDeltaRule}. These studies establish that prediction error and inferred uncertainty can regulate learning; the present candidate does not introduce that principle. It instead applies a smoothed signed residual local to a cue--action memory cell, thresholds its magnitude, and uses it to set that cell's exponential recency coefficient without estimating latent volatility or a change-point posterior. The experiment asks whether this deliberately local gate is selective to cue--target remapping rather than stationary noisy feedback, under a mean-rate-matched fixed control. The cited learning rules are mechanistic precedents, not implemented head-to-head baselines in this study.
+
+Tabular Q-learning updates action values from observed reward and bootstrapped future value \cite{Watkins1992Qlearning}; UCB1 combines empirical reward estimates with an exploration bonus in the classical stationary bandit setting \cite{Auer2002UCB1}. For changing rewards, discounted and sliding-window UCB policies track recent observations, while variation-budget formulations analyze learning under bounded nonstationarity \cite{Garivier2011NonstationaryUCB,Besbes2014NonstationaryBandits}. Work on nonstationary contextual bandits and adaptive deep reinforcement learning extends this problem to richer context and function-approximation settings \cite{Wu2018ContextualBanditsNonstationary,Zhu2022AdaptiveNonstationaryRL}. These methods address adaptation to changing reward processes; the current experiment does not implement discounted-UCB, sliding-window UCB, or a nonstationary contextual learner, and therefore makes no claim of outperforming that literature. Its implemented reward-learning references are Q-softmax and cue-conditioned UCB1, alongside a task-level Kuremoto-form adaptation.
+
+\subsection{Positioning and contribution boundary}
+The cited lines locate the contribution along five distinct dimensions. Appraisal models specify event-evaluation constructs and emotion-related outputs \cite{Ortony1988CognitiveStructure,Scherer2001AppraisalSequential,Gratch2004DomainIndependentEmotion,Marsella2009EMA}; Zhang \emph{et al.} connect reinforcement-learning quantities to appraisal and emotion inference \cite{Zhang2023AppraisalRL}. Affective reinforcement-learning systems use affect-related states to shape action selection or exploration \cite{Moerland2018EmotionRLsurvey,Kuremoto2013AffectiveRL,Barthet2022PlayEmotion}. Prediction-error and volatility-based accounts already adapt cue associability or the influence of new evidence on beliefs \cite{PearceHall1980PavlovianLearning,Behrens2007ValueInformation,Nassar2010BayesianDeltaRule}. Delta-Bar-Delta adapts gradient-descent step sizes from parameter-gradient history \cite{Sutton1992DeltaBarDelta}. Nonstationary bandit and reinforcement-learning methods track changing reward distributions or bound performance under reward variation \cite{Garivier2011NonstationaryUCB,Besbes2014NonstationaryBandits,Wu2018ContextualBanditsNonstationary,Zhu2022AdaptiveNonstationaryRL}.
+
+Against these lines, the study's contribution is a controlled test of a specific mechanism placement: the magnitude of a smoothed local outcome residual changes the recency weight of one cue--action feedback-memory cell. Unlike cue-associability or volatility-inference accounts, this candidate uses no latent uncertainty or change-point estimate; unlike affect-aware policies, the signal does not directly alter action scores; and unlike Delta-Bar-Delta, the update rate is not an optimizer step size. Same-parameter ungated and mean-rate-matched fixed controls test whether thresholding adds value beyond the underlying memory and average update rate, while crossed stationary-noise and remapping conditions test whether the signal responds selectively to change. The resulting contribution is the mechanism-specific evaluation and its observed boundary conditions, not the first adaptive learning rule or a claim of superiority over prior Bayesian or nonstationary-bandit algorithms.
+
+\section{Synthetic Environment and State Model}
+\subsection{Episode, target, and observation}
+An episode is indexed by $i$ and contains $H=120$ steps indexed by $t=0,\ldots,H-1$. The operation/target set is $\mathcal{A}=\mathcal{F}=\{0,1,2,3\}$, corresponding in order to Produce, Judge, Choose, and Change. These are four categorical labels in the simulator, not natural-language tasks or model outputs. The hidden target at step $t$ is $z_{i,t}\in\mathcal{F}$. Initial targets are sampled uniformly. At each subsequent step, the target remains unchanged with probability $1-\nu$; otherwise it is redrawn uniformly from all four targets, including the possibility of redrawing the same target. With $U^z_{i,t}\sim\operatorname{Unif}[0,1)$ and independent $\widetilde z_{i,t}\sim\operatorname{Unif}(\mathcal{F})$:
+\begin{align}
+ z_{i,0}&\sim\operatorname{Unif}(\mathcal{F}),\\
+ z_{i,t+1}&=\begin{cases}
+ z_{i,t},&U^{z}_{i,t}\geq\nu,\\
+ \widetilde z_{i,t},&U^{z}_{i,t}<\nu.
+ \end{cases}
+ \label{eq:target}
+\end{align}
+
+The cue mapping is $\pi_t(z)=z$ in stationary conditions. In remapping conditions, it changes at $t=60$ to $\pi_t(z)=(z+1)\bmod 4$ and remains there. The agent is not told whether a remapping occurs or when. Let $s_{i,t}\in\mathcal{F}$ be the observed cue. For reliability $p$:
+\begin{equation}
+ \begin{aligned}
+ \Pr(s_{i,t}=\pi_t(z_{i,t}))&=p,\\
+ \Pr(s_{i,t}=j)&=\frac{1-p}{3},\quad j\in\mathcal{F}\setminus\{\pi_t(z_{i,t})\}.
+ \end{aligned}
+ \label{eq:cue}
+\end{equation}
+
+Two reliability/target-volatility settings are used: low-noise, $p=0.82$ and target redraw probability $\nu=0.04$; high-noise, $p=0.58$ and $\nu=0.12$. The symbol $\eta_t$ is reserved for the agent's memory update rate. Combining stationary/remapping, low/high noise, and two outcome modes gives eight fixed evaluation conditions.
+
+\subsection{Outcome and proxy assumption}
+The agent chooses $a_{i,t}\in\mathcal{A}$ and receives a binary outcome $b_{i,t}$. Under the ideal mode, the conditional pass probability is one for every correctly selected operation. Under the historical-proxy mode, the simulator uses rates extracted from a prior project summary:
+\begin{equation}
+ \begin{aligned}
+ q&=\left(\frac{1037}{2076},\frac{1201}{1216},\frac{2610}{2686},\frac{700}{703}\right)\\
+  &\approx(0.4995,0.9877,0.9717,0.9957),
+ \end{aligned}
+\end{equation}
+in Produce, Judge, Choose, Change order. These correspond to 1037/2076, 1201/1216, 2610/2686, and 700/703 proxy passes in the project-internal file \url{outputs/experiments/scale_four_operations_v0_2/summary_final_test_v0_2.json}; its hash is recorded in the simulation metadata. The per-step outcome rule is
+\begin{equation}
+ b_{i,t}=\1[a_{i,t}=z_{i,t}]\1[U^{b}_{i,t}<q_{z_{i,t}}],
+ \label{eq:outcome}
+\end{equation}
+where $q_f=1$ for all $f$ in the ideal mode. If the action is incorrect, the simulated pass is zero. In the proxy mode, $q_f$ is treated as a conditional success probability given a correct action. The historical summary did not estimate that conditional probability: using it this way is an additional simulator assumption, not an empirical estimate of the current agent's accuracy. The resulting outcome is not a text-quality judgment and does not validate the quality of the source proxy.
+
+\subsection{Action-conditioned computational states}
+For each episode, the candidate stores $P_t,Z_t\in\mathbb{R}^{4\times4}$, initialized to zero. Entry $(s,a)$ is the feedback memory and signed discrepancy associated with cue $s$ and action $a$. Both are dimensionless. Before feedback at time $t$, the candidate samples an action from a numerically stable softmax over the row of $P_t$:
+\begin{equation}
+ \pi_{i,t}(a\mid s_{i,t})=
+ \frac{\exp(P_{i,t}(s_{i,t},a)/T)}
+ {\sum_{j=0}^{3}\exp(P_{i,t}(s_{i,t},j)/T)},\qquad T>0.
+ \label{eq:policy}
+\end{equation}
+The implementation subtracts the largest row score before exponentiation and uses a shared inverse-CDF random number to sample each compared policy. The selected state is read before the current outcome; no future target or cue is available to the policy.
+
+After observing $b_{i,t}$, the simulator computes a signed prediction residual against the prior memory mapped from $[-1,1]$ to $[0,1]$:
+\begin{equation}
+ d_{i,t}=b_{i,t}-\frac{P_{i,t}(s_{i,t},a_{i,t})+1}{2}.
+ \label{eq:residual}
+\end{equation}
+The candidate update rate uses the pre-feedback discrepancy $Z_t(s_t,a_t)$:
+\begin{equation}
+ \eta_{i,t}=\clip\!\left(\eta_0+\kappa\max\{ |Z_{i,t}(s_{i,t},a_{i,t})|-\tau,0\},\;0.02,\;0.95\right).
+ \label{eq:gate}
+\end{equation}
+Only the selected cell is updated:
+\begin{align}
+ P_{i,t+1}(s_{i,t},a_{i,t})&=(1-\eta_{i,t})P_{i,t}(s_{i,t},a_{i,t})+\eta_{i,t}(2b_{i,t}-1),\\
+ Z_{i,t+1}(s_{i,t},a_{i,t})&=0.8Z_{i,t}(s_{i,t},a_{i,t})+0.2d_{i,t}.
+ \label{eq:stateupdate}
+\end{align}
+All other 15 cells remain unchanged. Equations~\eqref{eq:residual}--\eqref{eq:stateupdate} use the state before feedback on their right-hand sides; action selection precedes outcome generation and state update. The candidate setting selected in pilot is $(\eta_0,\kappa,\tau,T)=(0.5,0.5,0.1,0.003125)$.
+
+The terms ``appraisal-inspired'' and ``affective'' refer only to the intended computational role of an internal evaluation signal regulating memory plasticity. $P$ is an action-conditioned outcome memory and $Z$ is a smoothed signed prediction residual; neither is a validated psychological affect measure. This Round 8 candidate does not use the earlier episode-global valence/arousal variables or an epsilon-greedy affect gate.
+
+\subsection{Stepwise procedure}
+The following pseudocode is one-to-one with (1)--(5) and defines the exact order of operations. Token indices are not applicable: one time step is one synthetic cue--action--outcome event. The state has shape $4\times4$; each episode starts from all-zero state.
+\begin{figure*}[t]
+\centering
+\begin{minipage}{0.94\textwidth}\small
+\textbf{Procedure 1: one episode under threshold-gated feedback memory.} Set $P\leftarrow0_{4\times4}$ and $Z\leftarrow0_{4\times4}$. For $t=0,\ldots,119$:
+\begin{enumerate}
+ \item Read the already generated pair $(s_t,z_t)$; do not expose $z_t$ to the policy.
+ \item Form four probabilities from row $P(s_t,:)$ using (\ref{eq:policy}); sample $a_t$ using the prescribed shared uniform random number.
+ \item Generate $b_t$ from (\ref{eq:outcome}) using the current target, action, mode-specific $q$, and outcome random number.
+ \item Read the pre-update scalars $p_0=P(s_t,a_t)$ and $z_0=Z(s_t,a_t)$; compute $d_t$ by (\ref{eq:residual}) and $\eta_t$ by (\ref{eq:gate}).
+ \item Replace only $P(s_t,a_t)$ and $Z(s_t,a_t)$ with the right-hand sides of (\ref{eq:stateupdate}); leave every other table cell unchanged.
+ \item Record $\1[a_t=z_t]$, $b_t$, $\eta_t$, and the state/action/outcome trace. After step 119, compute episode-level metrics using denominator $H=120$.
+\end{enumerate}
+\end{minipage}
+\caption{Reproducible update order for the threshold-gated candidate. Each numbered step refers directly to the corresponding equation.}
+\label{fig:algorithm}
+\end{figure*}
+
+\section{Baselines and Experimental Protocol}
+\subsection{Compared policies}
+Table~\ref{tab:policy-matrix} separates the mechanism controls from the implemented learning-algorithm baselines. The primary mechanism comparison is the candidate against its globally mean-rate-matched fixed policy; the remaining controls diagnose the gate, the feedback-memory representation, or performance against reward-learning alternatives.
+
+\begin{table*}[t]
+\centering
+\caption{Implemented policy comparisons, grouped by the question each contrast answers. Numerical settings and their independent pilot or calibration procedure are given in the accompanying text.}
+\label{tab:policy-matrix}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}p{2.65cm}p{3.2cm}X@{}}
+\toprule
+\rowcolor{PaperNavy}\color{white}\textbf{Comparison role} & \color{white}\textbf{Implemented policy} & \color{white}\textbf{What the contrast tests} \\
+\midrule
+\rowcolor{PaperPaleGold}Candidate mechanism & Threshold-gated feedback memory & Signed discrepancy $Z_t$ controls the update rate $\eta_t$ after threshold $\tau$. \\
+\rowcolor{PaperPaleBlue}Gate ablation & Same-parameter signed dynamic memory & Set $\tau=0$ and keep the remaining candidate settings fixed; isolates the threshold term. \\
+Primary rate control & Global mean-rate-matched fixed memory & Replace the dynamic rate by the independently calibrated global mean; tests state dependence at matched average rate. \\
+\rowcolor{PaperPaleBlue}Scenario diagnostic & Scenario-matched fixed memory & Use a separately calibrated fixed rate for each known condition; diagnostic only because condition identity is supplied. \\
+Rate controls & Global- and scenario-matched signed rules & Apply the corresponding fixed-rate replacements to the ungated signed rule. \\
+\rowcolor{PaperPaleBlue}Fixed-policy reference & Independently tuned fixed memory & Select one constant update rate on the common pilot objective. \\
+Reward-learning references & Tabular Q-softmax; cue-conditioned UCB1 & Compare with reward-value learning and cue-specific exploration. \\
+\rowcolor{PaperPaleBlue}Affect-form reference & Kuremoto-form adaptation & Retain an action-value-plus-factor score, adapted to this simulator rather than reproducing the robot setting. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Selected parameters and their pilot/calibration procedure are specified below. All policies in Table~\ref{tab:policy-matrix} were implemented for Round 8; cited methods that were not implemented appear only in Related Work. The primary comparison is against a feedback-memory policy with a globally matched fixed update rate. It uses (\ref{eq:policy}) and the $P$ update in (\ref{eq:stateupdate}), but replaces $\eta_t$ with the independent-calibration mean $\bar\eta=0.5053004$. It retains $T=0.003125$. A scenario-matched fixed rate is an additional diagnostic control; it uses each condition's calibration mean and therefore has information about scenario identity unavailable to an unknown deployment.
+
+The same-parameter ungated ablation sets $\tau=0$ in (\ref{eq:gate}), with all other selected parameters unchanged. This is algebraically the signed dynamic-rate rule. An independently tuned fixed memory-rate policy selects $\eta=0.75$ and $T=0.003125$.
+
+Three additional methods use tabular Q-learning \cite{Watkins1992Qlearning}, with $r_t=1$ for a simulated pass and $r_t=-0.25$ otherwise, learning rate $\alpha=0.15$, and discount $\gamma=0.90$:
+\begin{align}
+ \delta_t&=\alpha\left[r_t+\gamma V_{t+1}(s_{t+1})-Q_t(s_t,a_t)\right],\\
+ Q_{t+1}(s_t,a_t)&=Q_t(s_t,a_t)+\delta_t,
+ \label{eq:qlearn}
+\end{align}
+where $V_{t+1}(s')=\max_a Q_t(s',a)$ except at the terminal step, when $V=0$. For all Q-learning baselines, $Q_t\in\mathbb{R}^{4\times4}$ is initialized to zero and only $Q_t(s_t,a_t)$ is updated. The Kuremoto-style local adaptation stores $P_t,A_t\in\mathbb{R}^{4\times4}$, both initially zero, uses scores $M_t(s,a)=Q_t(s,a)+wP_t(s,a)A_t(s,a)$, and samples from $\softmax(M_t/T)$. After feedback, only the selected $P,A$ entries update:
+\begin{align}
+ P_{t+1}(s_t,a_t)&=0.8P_t(s_t,a_t)+0.2(2b_t-1),\\
+ A_{t+1}(s_t,a_t)&=0.8A_t(s_t,a_t)+0.2\min(1,|\delta_t|/0.2).
+ \label{eq:kuremoto}
+\end{align}
+It is a task-level adaptation of the action-value-plus-affective-factor form, not a reproduction of the original robot setting. Q-softmax uses $M=Q$ with the same Q-learning update. The adapted UCB1 maintains integer attempt and pass counts $n_t,k_t\in\mathbb{N}^{4\times4}$ for each cue/action pair, initially zero. It selects uniformly among untried actions if one exists; otherwise it maximizes
+\begin{equation}
+ \frac{k_t(s,a)}{n_t(s,a)}+c\sqrt{\frac{\log n_t(s)}{n_t(s,a)}},\qquad n_t(s)=\sum_a n_t(s,a),
+ \label{eq:ucb}
+\end{equation}
+and updates only the chosen counts as $n_{t+1}(s_t,a_t)=n_t(s_t,a_t)+1$ and $k_{t+1}(s_t,a_t)=k_t(s_t,a_t)+b_t$. Ties within $10^{-12}$ are resolved uniformly with the shared action random number. This is a discrete cue-conditioned adaptation, not a contextual bandit over text features.
+
+The full pilot grids were: gated, $\eta_0\in\{0.2,0.5,0.75\}$, $\kappa\in\{0.5,2\}$, $\tau\in\{0.1,0.2\}$, $T\in\{0.003125,0.0125\}$; signed, $\eta_0\in\{0.05,0.2,0.5,0.75\}$, $\kappa\in\{0.5,2,4\}$, with the same two temperatures; fixed memory, $\eta\in\{0.1,0.35,0.5,0.75,0.9,0.95\}$ and $T\in\{0.003125,0.00625,0.0125,0.025\}$; Kuremoto-style, $w\in\{0.5,2,8,16\}$ and $T\in\{0.003125,0.0125,0.05,0.1,0.2,0.4\}$. Each Cartesian product contains 24 configurations. Q-softmax uses $T\in\operatorname{geomspace}(0.0125,0.64,24)$. UCB1 uses the sorted set formed by adjoining $\sqrt{2}$ to $\operatorname{geomspace}(0.05,4,23)$.
+
+The selected configurations were: gated $(0.5,0.5,0.1,0.003125)$; signed dynamic $(0.5,0.5,0.003125)$; independently tuned fixed $(0.75,0.003125)$; Kuremoto-style adaptation $(w,T)=(16,0.003125)$; UCB1 $c=0.54578185$; and Q-softmax $T=0.13719403$. The globally matched rates are $0.5053004$ for the gated candidate and $0.5325672$ for the signed rule. The selected Kuremoto-style weight and several temperatures are on grid boundaries. Equal grid cardinality does not make parameter-space coverage equivalent. Full selected-parameter records, source hashes, and actual world seeds are in the archived run metadata. Table~\ref{tab:policy-matrix} summarizes the implemented policies, selected parameters, and each policy's experimental role.
+
+For each policy, use Procedure 1's loop and replace only the named policy-specific steps: (i) fixed memory sets $\eta_t=\bar\eta$ or the selected constant and leaves $Z$ unused; (ii) signed memory sets $\tau=0$ in (\ref{eq:gate}); (iii) Q-softmax samples from $\softmax(Q_t(s_t,:)/T)$ and applies (\ref{eq:qlearn}); (iv) the Kuremoto-style adaptation samples from $\softmax((Q_t+wP_tA_t)(s_t,:)/T)$, then applies (\ref{eq:qlearn}) and (\ref{eq:kuremoto}); and (v) UCB1 uses (\ref{eq:ucb}), choosing only among untried actions when any exist, then increments the selected attempt/pass counts. All policies read pre-outcome state for action selection and update after the same outcome draw.
+
+\subsection{Synthetic scenario suite}
+The experiment uses procedurally generated simulator episodes rather than an external empirical dataset. Table~\ref{tab:scenario-matrix} factorizes the evaluation environment into three crossed factors, yielding eight conditions. Each condition contains 4,096 evaluation episodes of 120 steps; the two outcome modes share the same base world within each cue/remapping setting.
+
+\begin{table*}[t]
+\centering
+\caption{Factorial design of the synthetic evaluation environment. Crossing the three factors yields eight conditions; each has 4,096 evaluation episodes of 120 steps.}
+\label{tab:scenario-matrix}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}p{2.5cm}p{4.0cm}X@{}}
+\toprule
+\rowcolor{PaperNavy}\color{white}\textbf{Factor} & \color{white}\textbf{Levels} & \color{white}\textbf{Operational definition} \\
+\midrule
+\rowcolor{PaperPaleGold}Cue reliability and target volatility & Low noise: $p=0.82,\nu=0.04$; high noise: $p=0.58,\nu=0.12$ & Cue matches the mapped target with probability $p$; target is redrawn at each step with probability $\nu$. \\
+\rowcolor{PaperPaleBlue}Cue-to-target mapping & Stationary; remapping at $t=60$ & Stationary mapping is $\pi_t(z)=z$. Under remapping, $\pi_t(z)=(z+1)\bmod 4$ from step 60 onward; the policy receives no change notification. \\
+Outcome generation & Ideal; historical proxy & Ideal uses $q_f=1$. Historical proxy uses operation-specific $q_f$ from the prior project summary as a conditional pass probability after a correct action; this is an explicit simulator assumption. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Stages, randomization, and sample sizes}
+The Round 8 experiment uses four independent stage seeds: pilot 2026112731, calibration 2026112732, development 2026112733, and evaluation 2026112734. For each of the eight conditions, the stage sizes are 512, 512, 2,048, and 4,096 episodes, respectively; every episode has 120 steps. Stage-specific world seeds are derived from the recorded base seed and the SHA-256 hash of the base scenario name. Exact seeds are saved in the machine-readable metadata.
+
+Pilot selection is defined exactly by
+\begin{align}
+ \bar b_{m,c,j,i}&=\frac{1}{120}\sum_{t=0}^{119}b_{m,c,j,i,t},\\
+ J_m(c)&=\frac{1}{8}\sum_{j=1}^{8}\frac{1}{512}\sum_{i=1}^{512}\bar b_{m,c,j,i},\\
+ c_m^*&=\arg\max_{c\in\mathcal{C}_m}J_m(c),
+ \label{eq:pilot}
+\end{align}
+where $m$ indexes a method, $c$ a configuration, and $j$ one of the eight fixed conditions; ties use the earliest grid index. Calibration estimates each dynamic method's mean update rate as $\bar\eta_m=\frac18\sum_{j=1}^8\frac1{512}\sum_{i=1}^{512}\frac1{120}\sum_{t=0}^{119}\eta_{mjit}$ and creates global- and scenario-matched fixed controls. The development and evaluation worlds are separate from the pilot and calibration worlds. For base scenario name $g$, the actual world seed is $\mathrm{seed}_{\mathrm{stage}}+\mathrm{int}_{\mathrm{big}}(\mathrm{SHA256}(g)[0{:}4])$; the two outcome modes share this base world. Exact derived seeds are saved in the machine-readable metadata. The candidate's threshold family was motivated by inspection of Round 7 results, so the evaluation seed is held out from parameter selection but the overall method-design process is exploratory rather than preregistered.
+
+All methods in a condition share pre-generated target sequences, cue sequences, action uniforms, and outcome uniforms. Internal policy state is independent. This common-random-number design makes within-condition comparisons paired and reduces simulation noise. The two outcome modes share the same four base worlds: stationary/shifted crossed with low/high noise. They are not treated as eight independently sampled scenario populations.
+
+\subsection{Metrics and uncertainty}
+For episode $i$, method $m$, condition $c$, and a half-open time window $W=[l,r)$, simulated pass rate and action accuracy are
+\begin{equation}
+\begin{aligned}
+ B_{imc}^{W}&=\frac{1}{r-l}\sum_{t=l}^{r-1}b_{imct},\\
+ C_{imc}^{W}&=\frac{1}{r-l}\sum_{t=l}^{r-1}\1[a_{imct}=z_{ict}].
+\end{aligned}
+ \label{eq:metrics}
+\end{equation}
+The windows are all steps $[0,120)$, pre-change $[30,60)$, immediate post-change $[60,70)$, early post-change $[70,90)$, and late post-change $[90,120)$. In stationary conditions these windows retain the same time boundaries as matched temporal diagnostics. The logged $\texttt{mean\_eta}$ and $\texttt{mean\_abs\_z}$ summarize the realized update rate and the absolute discrepancy at visited cue--action cells; they are mechanism diagnostics, not task-success metrics. The complete condition-level matrices remain in the archived Round 8 CSV files and in a separate generated detail table; the manuscript reports macro metrics and the primary condition-specific contrast. Table~\ref{tab:scenario-matrix} gives the full condition matrix, while Table~\ref{tab:policy-matrix} defines each policy included in the comparison.
+The primary estimand is the equally weighted macro mean over the eight fixed conditions:
+\begin{equation}
+ \widehat B_m=\frac{1}{8}\sum_{c=1}^{8}\frac{1}{E_c}\sum_{i=1}^{E_c}B_{imc},\quad
+ \widehat\Delta_{m,b}=\widehat B_m-\widehat B_b.
+ \label{eq:macro}
+\end{equation}
+Reported differences are in percentage points (100 times the probability difference). For each fixed condition, the episode-level paired differences are resampled with replacement 1,000 times and percentile endpoints at 2.5\% and 97.5\% are reported. For macro intervals, episode indices are resampled jointly across the two outcome modes within each of the four base worlds; the four base-world means are then averaged equally. Windows within an episode are not independent units. The four base worlds are fixed design conditions, not a random sample of environments. Intervals quantify Monte Carlo episode variation conditional on the simulator and do not account for model misspecification, proxy uncertainty, grid-selection uncertainty, or the exploratory history of design. No multiplicity adjustment is applied to the collection of scenario-specific intervals.
+
+\section{Results}
+\subsection{RQ1: Does threshold gating improve the macro outcome?}
+Tables~\ref{tab:all-macro-metrics}--\ref{tab:mechanism-diagnostics} report all macro task metrics, paired contrasts, and mechanism summaries for the distinct implemented policies. The threshold-gated candidate has a simulated pass rate of 64.6291\%. It is 0.0517 percentage points below its global mean-rate-matched fixed comparator, with an interval entirely below zero. It is also 0.0536 points below the same-parameter ungated rule. The separately tuned fixed-rate comparison is inconclusive: the difference is $-0.0127$ points and its interval includes zero. Thus, the data do not show that threshold gating improves on a simple fixed update in this simulation.
+
+Macro action accuracy was 68.1279\% for the candidate and 68.1708\% for the global mean-rate-matched fixed policy, a difference of $-0.0429$ percentage points (95\% interval $[-0.0638,-0.0211]$). Against the independently tuned fixed-rate policy, the candidate's action-accuracy difference is $+0.0230$ points (95\% interval $[-0.0001,+0.0464]$), again inconclusive. In the proxy mode, action accuracy and simulated pass rate are nonidentical because the assumed $q_f$ values differ by operation.
+
+The gated candidate exceeds Q-softmax by 15.4442 points, UCB1 by 5.0784 points, and the Kuremoto-style adaptation by 4.6654 points. These results are conditional on this simulator, this proxy assumption, the chosen parameter grids, and the respective state/update rules. In particular, they do not establish that the candidate's affect-inspired interpretation accounts for its performance: the feedback-memory representation and comparator-specific learning dynamics also differ. The stronger and more diagnostic comparison for the threshold itself is the matched fixed rule and the same-parameter ungated ablation.
+
+\input{round8_main_tables.tex}
+
+\subsection{Condition-specific differences}
+The candidate--fixed difference is not uniform across the eight conditions (Table~\ref{tab:scenes}). The only condition with a confidence interval entirely above zero is mid-episode remapping, low noise, historical-proxy outcome: $+0.1404$ percentage points. The candidate is below the matched fixed rate in all four stationary conditions. The other three remapping conditions have intervals including zero. This pattern does not support a general claim that the threshold detects a change: the positive condition combines remapping, low cue noise, and the proxy outcome mode, and its effect is small in absolute terms.
+
+\begin{table*}[t]
+\centering
+\caption{Threshold-gated candidate versus the globally mean-rate-matched fixed policy by condition. Values are simulated pass rates and paired candidate-minus-baseline differences in percentage points.}
+\label{tab:scenes}
+\small
+\begin{tabular}{llrrl}
+\toprule
+\rowcolor{PaperNavy}\color{white}\textbf{Environment} & \color{white}\textbf{Outcome mode} & \color{white}\textbf{Gated (\%)} & \color{white}\textbf{Fixed (\%)} & \color{white}\textbf{Difference (pp; 95\% interval)}\\
+\midrule
+\rowcolors{2}{PaperPaleBlue}{white}
+Stationary, low noise & Ideal & 82.9510 & 83.2035 & $-0.2525\;[-0.2934,-0.2128]$\\
+Stationary, low noise & Historical proxy & 68.6497 & 68.6941 & $-0.0444\;[-0.0851,-0.0065]$\\
+Stationary, high noise & Ideal & 59.2871 & 59.4773 & $-0.1902\;[-0.2427,-0.1367]$\\
+Stationary, high noise & Historical proxy & 49.4340 & 49.5097 & $-0.0757\;[-0.1245,-0.0281]$\\
+Remapping, low noise & Ideal & 82.3513 & 82.3830 & $-0.0317\;[-0.0653,+0.0053]$\\
+\rowcolor{PaperPaleGold}Remapping, low noise & Historical proxy & 67.3403 & 67.1999 & $+0.1404\;[+0.0997,+0.1815]$\\
+Remapping, high noise & Ideal & 58.4605 & 58.4558 & $+0.0047\;[-0.0535,+0.0612]$\\
+Remapping, high noise & Historical proxy & 48.5586 & 48.5225 & $+0.0360\;[-0.0155,+0.0855]$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Why the discrepancy is not a reliable change detector}
+Round 7 was replayed on its original evaluation worlds before defining the threshold candidate. The signed dynamic-rate rule exceeded its global matched fixed-rate comparator in only one of eight full-episode conditions; six paired intervals were below zero and one included zero. The selected-cell statistic $|Z|>0.1$ occurred in 43.2\% of steps in a stationary high-noise ideal condition, compared with 35.8\% in a low-noise remapping condition and 11.6\% in a stationary low-noise condition. This is a path-conditioned description, not a false-positive-rate estimate: the policies visit different state/action cells, and the threshold was chosen after inspecting these results. Nonetheless, it shows that a large residual can be common under stationary noise and is not a unique signature of remapping.
+
+A one-step intervention on the Round 7 trajectory held the pre-feedback history, selected action, and current outcome fixed, temporarily changed only the update rate for the selected cell, and compared the next-step outcome using common next-step randomness. In the stationary high-noise ideal condition, the dynamic update produced a $+0.0082$ percentage-point next-step difference (95\% interval $[+0.0006,+0.0158]$) across 487,424 intervention opportunities; actions differed 831 times, with 201 next-step wins and 161 losses for the dynamic update. Yet the corresponding full-trajectory dynamic-versus-fixed difference was $-0.1225$ points (95\% interval $[-0.1483,-0.0964]$). These estimands differ: the one-step intervention discards its counterfactual state after one transition, while the full-run policies accumulate different histories. Their signs cannot be subtracted to obtain a long-term causal decomposition.
+
+For a complementary local result, during steps 60--69 in the low-noise remapping ideal condition, the one-step dynamic intervention was $-0.1465$ points (95\% interval $[-0.1978,-0.0977]$); the action changed in 241 of 40,960 opportunities, with 23 dynamic wins and 83 fixed-rate wins. This local effect is conditional on histories generated by the original dynamic policy and cannot alone explain the entire episode-level effect.
+
+\subsection{Literature-model comparison on a different output}
+The project also reran the Zhang \emph{et al.} appraisal-to-emotion pipeline on its seven vignette MDPs and compared it with a two-dimensional, single-step projection of the candidate states. That auxiliary analysis evaluates total-variation distance from human emotion-rating distributions, not action accuracy or simulated pass rate. The original-model pipeline had macro TV distances 0.2261 (free rating) and 0.1750 (limited-choice rating); the candidate projection had 0.2526 and 0.2795, respectively. These values are not included in the Round 8 tables: the inputs, output task, state dimensionality, and tuning history differ, and the human ratings had been used in the original paper's SVM parameter selection. The comparison is exploratory and does not validate or invalidate the Round 8 feedback-memory policy.
+
+\section{Discussion}
+\subsection{Interpretation}
+The central result is that an error-magnitude threshold did not outperform an average-rate-matched fixed update across the chosen conditions. This is informative because it separates the idea of a state-dependent update from the simpler effect of using a particular average learning rate. The same-parameter ungated ablation is also slightly higher in the macro mean, so the threshold term itself did not help overall. An independently tuned fixed rate performs similarly to the candidate within the reported interval.
+
+The condition-specific positive effect should be treated as a lead for follow-up, not as evidence that the mechanism has solved remapping. The positive result occurs under one combination of scenario and proxy-outcome assumptions. The ideal remapping condition does not show a clear gain; the high-noise remapping conditions are also inconclusive. Further, the historical-proxy mode assumes that the old per-operation proxy success ratio is the success probability conditional on selecting the correct operation. The source data do not identify this conditional probability. The proxy mode is therefore a stress-test setting with questionable calibration, not a realistic expected performance estimate.
+
+The discrepancy state is also not a direct environmental-change sensor. Equation~(\ref{eq:residual}) compares a stochastic binary outcome with the stored expected outcome; equation~(\ref{eq:stateupdate}) smooths this signed residual. Noise, sparse visits, and policy-induced changes in which cells are observed can all affect it. The current design has no separate uncertainty estimate, no cross-cell evidence aggregation, and no explicit change-point belief. The observed overlap between stationary-noise and remapping paths is consistent with these limitations.
+
+\subsection{What is and is not an affective claim}
+The model contains internal computational states, but the word ``affective'' here names an appraisal-inspired modeling perspective, not an ontological claim about an AI having feelings. $P$ stores a local outcome tendency, $Z$ tracks a smoothed discrepancy, and the gate modifies memory plasticity. No physiological signal, human self-report, emotional behavior label, neural activation, or LLM is observed. The study cannot claim that a human emotion is represented by $Z$, that the synthetic agent experiences affect, or that the equations describe a language model's internal mechanism.
+
+\subsection{Implications for model design}
+The comparison suggests three practical requirements for future simulations of affect-regulated learning. First, adaptive policies should be compared with a fixed policy matched on the relevant resource budget, here mean update rate, as well as with a separately tuned fixed policy. Second, change-sensitive signals should be tested under stationary noise, because a signal that reacts to surprise can respond to both stochastic outcomes and genuine shifts. Third, short-horizon interventions and full-trajectory comparisons should be reported as different estimands. A locally favorable update can have an unfavorable trajectory-level result after it changes later actions and observations.
+
+\subsection{Limitations}
+This is an early simulation study with several important limits. The environment has four discrete actions, a simple observation mapping, one scripted remapping time, and a 120-step horizon. It abstracts away language, task semantics, user interaction, and most of the dynamics represented by richer affective agent architectures. The proxy-mode conditional-success assumption is not identified by its source. The selected parameters come from finite grids; equal numbers of configurations do not guarantee equal search quality, and the Kuremoto-style solution is on the boundary of its grid. The threshold was motivated by an earlier inspected evaluation, so this is not a preregistered confirmatory test. The bootstrap intervals are conditional on four fixed base worlds and the simulator; they omit structural and parameter uncertainty and are not adjusted for multiple scenario comparisons. Finally, the auxiliary Zhang-model comparison uses a different output task and has a tuning-history limitation. No human or LLM validation is available.
+
+These limits make the current result a model-based diagnostic. Before interpreting the states as affect-related constructs beyond their computational role, future work would need independent parameter justification, richer environments, sensitivity analyses of the proxy assumption, and validation against appropriate affective or behavioral data. Such work is not part of the present experiment.
+
+\section{Conclusion}
+In this synthetic four-operation task, threshold-gated feedback memory reached a 64.6291\% macro simulated pass rate, below the global mean-rate-matched fixed policy and the same-parameter ungated rule. Only remapping with low cue noise under the historical-proxy outcome assumption favored the gate; every stationary condition favored the matched fixed update. The results show that residual magnitude alone did not reliably distinguish remapping from noisy feedback under the simulated assumptions. The internal states are mathematical constructs, with no claim about subjective AI emotion or measured LLM internals.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

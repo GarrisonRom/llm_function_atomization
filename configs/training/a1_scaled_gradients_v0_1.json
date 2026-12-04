@@ -1,0 +1,15 @@
+{
+  "experiment_id": "a1_scaled_experiment_v0_1",
+  "selection": "hash-ranked without replacement within each operation",
+  "pairs_per_operation": 64,
+  "selection_seed": 20261116,
+  "epoch_index": 0,
+  "scope": "LoRA parameters; per-pair SFT and weighted auxiliary gradients before the update",
+  "limitations": [
+    "The same 64 distinct training pairs per operation are chosen for every method and seed.",
+    "Gradients are measured during the first epoch at the current model checkpoint, not all at one fixed checkpoint.",
+    "Different methods follow different trajectories despite matched initial conditions and pair order.",
+    "The F0 baseline has no auxiliary loss and therefore no auxiliary-gradient diagnostic.",
+    "Training samples, source groups, four operations and repeated seeds must not be treated as mutually independent observations."
+  ]
+}

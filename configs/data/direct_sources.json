@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "created_date": "2026-11-14",
+  "sources": [
+    {
+      "id": "fever",
+      "license": "Wikipedia article terms; CC BY-SA 3.0 fallback (FEVER data card)",
+      "card_url": "https://huggingface.co/datasets/fever/fever",
+      "note": "Claim labels and evidence references; Wikipedia evidence corpus is not included. Shared-task test labels may be withheld. Keep split families separate.",
+      "files": [
+        {
+          "name": "train.jsonl",
+          "url": "https://fever.ai/download/fever/train.jsonl"
+        },
+        {
+          "name": "shared_task_dev.jsonl",
+          "url": "https://fever.ai/download/fever/shared_task_dev.jsonl"
+        },
+        {
+          "name": "shared_task_test.jsonl",
+          "url": "https://fever.ai/download/fever/shared_task_test.jsonl"
+        },
+        {
+          "name": "paper_dev.jsonl",
+          "url": "https://fever.ai/download/fever/paper_dev.jsonl"
+        },
+        {
+          "name": "paper_test.jsonl",
+          "url": "https://fever.ai/download/fever/paper_test.jsonl"
+        }
+      ]
+    },
+    {
+      "id": "scifact",
+      "license": "CC BY-NC 2.0",
+      "card_url": "https://huggingface.co/datasets/allenai/scifact",
+      "note": "Noncommercial only. The publisher's latest release is mutable; the local SHA-256 pins the acquired archive. Corpus abstracts may carry source-specific rights.",
+      "files": [
+        {
+          "name": "data.tar.gz",
+          "url": "https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz"
+        }
+      ]
+    },
+    {
+      "id": "squad_v2_official",
+      "license": "CC BY-SA 4.0 (dataset card)",
+      "card_url": "https://huggingface.co/datasets/rajpurkar/squad_v2",
+      "note": "Publisher URLs are mutable; local SHA-256 records the acquired train and development files. Retain Wikipedia attribution and original splits.",
+      "files": [
+        {"name": "train-v2.0.json", "url": "https://rajpurkar.github.io/SQuAD-explorer/dataset/train-v2.0.json"},
+        {"name": "dev-v2.0.json", "url": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json"}
+      ]
+    },
+    {
+      "id": "humaneval_official",
+      "license": "MIT (upstream repository and dataset card)",
+      "card_url": "https://huggingface.co/datasets/openai/openai_humaneval",
+      "note": "Held-out code benchmark only; do not train or tune on its test cases. Raw files pinned to the upstream Git commit.",
+      "files": [
+        {"name": "HumanEval.jsonl.gz", "url": "https://raw.githubusercontent.com/openai/human-eval/463c980b59e818ace59f6f9803cd92c749ceae61/data/HumanEval.jsonl.gz"},
+        {"name": "LICENSE", "url": "https://raw.githubusercontent.com/openai/human-eval/d321ec0b6c23dec317337be99f6d0c45ca73f3d5/LICENSE"}
+      ]
+    },
+    {
+      "id": "mbpp_sanitized_official",
+      "license": "CC BY 4.0 (dataset card)",
+      "card_url": "https://huggingface.co/datasets/google-research-datasets/mbpp",
+      "note": "Upstream sanitized JSON pinned to a Git commit. Preserve task IDs and recover official split membership before training/evaluation.",
+      "files": [
+        {"name": "sanitized-mbpp.json", "url": "https://raw.githubusercontent.com/google-research/google-research/f82046ba5aabbbb427dbfd38a254d26bff08b533/mbpp/sanitized-mbpp.json"}
+      ]
+    },
+    {
+      "id": "ifeval_official",
+      "license": "Apache-2.0 (dataset card)",
+      "card_url": "https://huggingface.co/datasets/google/IFEval",
+      "note": "Held-out benchmark prompts pinned to an upstream Git commit; the separate evaluator code must be obtained and reviewed independently.",
+      "files": [
+        {"name": "input_data.jsonl", "url": "https://raw.githubusercontent.com/google-research/google-research/26d8ccdab6fec61b5c83ad6327ea8bda9e580288/instruction_following_eval/data/input_data.jsonl"}
+      ]
+    },
+    {
+      "id": "mgsm_official",
+      "license": "CC BY 4.0 (upstream MGSM LICENSE); HF mirror metadata lists CC BY-SA 4.0",
+      "card_url": "https://github.com/google-research/url-nlp/tree/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm",
+      "note": "Official release has 250 GSM8K problems in English and ten translations, including Chinese. Treat as held-out evaluation and group translations by original problem. License labels differ across upstream release and HF mirror; review before reuse.",
+      "files": [
+        {"name": "README.md", "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/README.md"},
+        {"name": "LICENSE", "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/LICENSE"},
+        {"name": "mgsm_bn.tsv", "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/mgsm_bn.tsv"},
+        {"name": "mgsm_de.tsv", "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/mgsm_de.tsv"},
+        {"name": "mgsm_en.tsv", "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/mgsm_en.tsv"},
+        {"name": "mgsm_es.tsv", "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/mgsm_es.tsv"},
+        {"name": "mgsm_fr.tsv", "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/mgsm_fr.tsv"},
+        {"name": "mgsm_ja.tsv", "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/mgsm_ja.tsv"},
+        {"name": "mgsm_ru.tsv", "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/mgsm_ru.tsv"},
+        {"name": "mgsm_sw.tsv", "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/mgsm_sw.tsv"},
+        {"name": "mgsm_te.tsv", "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/mgsm_te.tsv"},
+        {"name": "mgsm_th.tsv", "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/mgsm_th.tsv"},
+        {"name": "mgsm_zh.tsv", "url": "https://raw.githubusercontent.com/google-research/url-nlp/3622039cf51f7eeffa58b957332a8e8c337981d7/mgsm/mgsm_zh.tsv"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "experiment_id": "position_structure_probe_v0_1",
+  "source_config": "configs/training/neuron_channel_gradient_v0_1.json",
+  "output_directory": "outputs/experiments/research_reset_v0_1/position_structure_probe_v0_1",
+  "checkpoint": "base_initial_lora",
+  "families": ["reading_qa_exact_control", "synthetic_constraint_table", "synthetic_python_repair", "chinese_counterfactual_edit"],
+  "train_groups_per_family": 40,
+  "development_groups_per_family": 10,
+  "contiguous_window_tokens": 64,
+  "gpu_max_memory_fraction": 0.4,
+  "gpu_min_free_gib": 15.5,
+  "seed": 20261119
+}

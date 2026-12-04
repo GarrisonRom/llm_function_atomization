@@ -1,0 +1,8 @@
+{
+  "protocol_id": "scale_four_operations_full_sft_suite_v0_1",
+  "purpose": "Measure cross-operation performance and forgetting for the original base, one mixed adapter and four specialist adapters.",
+  "evaluation": "For each frozen operation view, evaluate base and each specialist adapter on the same rows with the same unmodified prompt, greedy generation and scorer; mixed SFT is evaluated by the separate frozen mixed-adapter protocol. No Skill or test reference enters inference.",
+  "cost": "Record per-condition token counts, generations, elapsed time, adapter storage and total specialist training time.",
+  "predeclared_before_final_model_scores": true,
+  "limitations": "Single seed; unequal original specialist training counts; automatic scorer and prior limited test-reference access restrict conclusions. A 4-by-4 task matrix does not test every underlying capability or establish taxonomy optimality."
+}

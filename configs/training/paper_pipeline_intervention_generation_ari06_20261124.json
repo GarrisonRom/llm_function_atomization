@@ -1,0 +1,15 @@
+{
+  "run_id": "paper_pipeline_intervention_generation_ari06_20261124_v1",
+  "model": "models/base/qwen3_1_7b",
+  "data_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/data_manifest",
+  "selection_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/task_development_generation",
+  "intervention_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/fp32_direction_intervention_ari06_suffix_20261124_v2",
+  "output_directory": "outputs/experiments/paper_pipeline_exploratory_20261123_v0_1/intervention_development_generation_ari06_20261124_v1",
+  "operations": ["produce", "judge", "choose", "change"],
+  "modes": ["ordinary", "joint", "structure_only", "matched_random", "other_function"],
+  "max_new_tokens_each_call": 256,
+  "gpu_max_memory_fraction": 0.30,
+  "gpu_min_free_gib": 10,
+  "disk_min_remaining_gib": 35,
+  "note": "Generate paired exploratory answers only after all intervention training arms finish. These 800 already-explored development cases are not an independent test; source references and near-duplicate isolation need review. Do not auto-score or claim effectiveness."
+}
