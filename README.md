@@ -6,6 +6,10 @@ Functional Atomization and Adapter Assembly for Democratized LLM Families: A Pro
 
 本项目研究如何在资源受限的条件下组织和验证小语言模型的操作能力，并结合外置知识构建应用。**共享底座 + 功能 Adapter + 外置知识库**是待检验的候选架构；功能拆分、微调与装配是否有益，需要和 Prompt、Skill 及其他训练方法比较，不能预设 Adapter 或某种损失最好。
 
+## 课题与当前论文的关系
+
+本仓库包含一个三步课题和其中的第一篇论文。三步课题研究数据构建、功能微调方法以及可插拔 Adapter 系统；当前第一篇论文先回答“不同功能的 SFT 训练信号如何组织”，后续论文再研究如何利用已经验证的信号设计训练方向和 Adapter。不要把后续的 A1、SCM、新损失或 Adapter 收益写成第一篇论文已经证明的结论。
+
 ## 三步研究路线
 
 1. **训练数据集：** 整理来源和许可，按功能合同构造数据，建立独立的数据划分与质量评估。
@@ -14,9 +18,11 @@ Functional Atomization and Adapter Assembly for Democratized LLM Families: A Pro
 
 各阶段可以反馈修订；第三步的架构选择以第二步的实测结果为依据。详细方案见 [三步研究路线](docs/research/three_stage_plan.md)。
 
-## 当前论文主线：2026-11-23
+## 当前第一篇论文主线：2026-12-04
 
-以普通 SFT 训练中的逐 token 梯度为研究对象，先枚举 5—15 token 的全部重叠 span 并求梯度和，再依次研究无监督结构、回答级弱监督功能识别、独立 span 选择与 SFT 方向干预。四种功能用于检验跨材料迁移；功能 Adapter、Prompt 和 Skill 的组合需以质量与成本实测。完整故事线、候选算法的公式与伪代码、数据和评价方案见 [论文主线与三阶段实验设计详案](docs/research/20261123_论文主线与三阶段实验设计详案.md)。文中具体阈值与训练干预仍是候选，不代表已经确定或证明有效。
+当前第一篇论文的工作标题是《功能学习中的梯度结构：共享、分化及其序列与参数分布》。它以普通 SFT 训练中的逐 token 梯度为研究对象，枚举 5—15 token 的全部重叠 span 并求梯度和；先在功能标签不可见时发现匿名结构，再在结构冻结后分析回答级功能关联，最后定位到序列位置、层、模块和已记录参数坐标。材料 × 功能交叉分析用于区分功能相关、材料相关和交互变化。完整故事线、公式、伪代码、数据和评价方案见 [ACL 论文草稿](paper/outline/acl_functional_gradient_structure_draft_v0_1.md) 和 [论文主线与三阶段实验设计详案](docs/research/20261123_论文主线与三阶段实验设计详案.md)。
+
+第一篇论文不预先声称四种功能形成四个互斥簇，也不把匿名结构直接命名为思维过程或功能神经元。独立 span 选择、梯度方向干预、A1/SCM 和 Adapter/Prompt/Skill 的效果比较属于后续方法论文或课题实验，不能替代第一篇论文的结构证据。
 
 当前候选数据仍需语义、许可和近重复审核；此前三阶段原型样本小且有功能与来源混杂。旧 A1 SCM 扩充任务及遗留进程已结束，结果保留；实时状态以服务器记录为准。
 
@@ -33,7 +39,9 @@ Functional Atomization and Adapter Assembly for Democratized LLM Families: A Pro
 
 | 想了解的内容 | 文档 |
 | --- | --- |
-| 当前论文故事线、聚类细节和训练方向 | [论文主线与三阶段实验设计详案](docs/research/20261123_论文主线与三阶段实验设计详案.md) |
+| 当前第一篇论文故事线、梯度结构和 RQ | [ACL 论文草稿](paper/outline/acl_functional_gradient_structure_draft_v0_1.md) |
+| 三步课题总路线 | [研究路线](docs/research/three_stage_plan.md) |
+| 当前论文的公式、伪代码和证据安排 | [论文主线与三阶段实验设计详案](docs/research/20261123_论文主线与三阶段实验设计详案.md) |
 | 当前方向、真实 SFT 梯度与新数据 | [功能过程与结构定位](docs/research/functional_process_structure_protocol_20261119.md)、[数据目录](data/README.md) |
 | 评价、微调位置与旧方法研究 | [研究重置方案](docs/research/evaluation_method_reset_v0_1.md)、[实验索引](experiments/README.md)；梯度加权等旧路线作为历史对照保留 |
 | 困惑度、自然度与数据理由质量 | [PPL 评价协议](docs/research/ppl_evaluation_protocol_v0_1.md)，[PPL 结果](docs/research/ppl_development_results_v0_1.md)，[自然度和人机相似评价](related_work/human_likeness_evaluation.md)，[ANLI 理由问题](docs/research/anli_reference_conflict_20261117.md) |
@@ -44,7 +52,7 @@ Functional Atomization and Adapter Assembly for Democratized LLM Families: A Pro
 | 功能划分依据、文献、数据集和底座 | [相关研究与资源](related_work/README.md) |
 | 各实验的配置、代码、产物及状态 | [实验索引](experiments/README.md)，[脚本入口](scripts/README.md)，[运行产物](outputs/README.md) |
 
-每个目录中的 README 说明用途；研究方案、历史实验记录和文献分别保留。整理前的文档备份位于本地及服务器的 `outputs/document_archive/`，该目录默认不纳入 Git。
+每个目录中的 README 说明用途；研究方案、当前论文草稿、历史实验记录和文献分别保留。`PROJECT_OVERVIEW.md` 主要是 11 月旧汇报快照，阅读当前论文时以本节和 `paper/outline/` 为准。整理前的文档备份位于本地及服务器的 `outputs/document_archive/`，该目录默认不纳入 Git。
 
 ## 早期实验与结果索引
 
